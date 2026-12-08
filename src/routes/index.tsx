@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { withHubUtm } from "@/lib/sorLink";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -78,6 +79,25 @@ const CASE_STUDIES = [
   },
 ];
 
+const GUIDES = [
+  {
+    href: "https://sor.myproduct.life/guides/schedule-of-reductions-calculator-2026-27",
+    label: "Schedule of Reductions calculator guide",
+  },
+  {
+    href: "https://sor.myproduct.life/guides/federal-student-loan-limits-2026-27",
+    label: "Federal student loan limits for 2026-27",
+  },
+  {
+    href: "https://sor.myproduct.life/guides/less-than-full-time-student-loan-reduction",
+    label: "Less than full-time loan reduction",
+  },
+  {
+    href: "https://sor.myproduct.life/changes",
+    label: "What changed: rules and calculator updates",
+  },
+];
+
 const PRINCIPLES = [
   { title: "Cite or don't claim", body: "Every number this site produces traces back to a labelled source, and where the regulation is unsettled the tool says so instead of guessing quietly." },
   { title: "Two audiences, one engine", body: "Students and financial aid staff need opposite levels of detail from identical math. One tested engine, different surfaces, no forked logic." },
@@ -148,7 +168,7 @@ function HomePage() {
           <a href="#work" className="text-sm font-semibold hidden sm:inline">Work</a>
           <a href="#principles" className="text-sm font-semibold hidden sm:inline">How I think</a>
           <Button asChild className="bg-accent hover:bg-accent-hover text-accent-foreground">
-            <a href="https://sor.myproduct.life/">Open the calculator ↗</a>
+            <a href={withHubUtm("https://sor.myproduct.life/")}>Open the calculator ↗</a>
           </Button>
         </div>
       </nav>
@@ -196,7 +216,7 @@ function HomePage() {
               <div><div className="text-2xl font-extrabold">$3,500</div><div className="text-xs opacity-65">Annual Sub limit</div></div>
               <div><div className="text-2xl font-extrabold">$2,000</div><div className="text-xs opacity-65">Annual Unsub limit</div></div>
             </div>
-            <p className="text-sm opacity-65 mt-4">Same math, two surfaces: a full staff engine and a plain-English student estimate. <a href="https://sor.myproduct.life/" className="text-accent">Try it live ↗</a></p>
+            <p className="text-sm opacity-65 mt-4">Same math, two surfaces: a full staff engine and a plain-English student estimate. <a href={withHubUtm("https://sor.myproduct.life/")} className="text-accent">Try it live ↗</a></p>
           </div>
         </div>
       </section>
@@ -218,7 +238,7 @@ function HomePage() {
         <h6 className="text-accent text-xs font-bold uppercase tracking-wide mb-1.5">My Tools</h6>
         <h2 className="text-3xl font-extrabold max-w-[20ch] mb-9">Small tools, built for the offices and students living the reduction.</h2>
         <div className="grid sm:grid-cols-2 gap-px bg-border border">
-          <a href="https://sor.myproduct.life/" className="hover-tile bg-background p-6 flex flex-col">
+          <a href={withHubUtm("https://sor.myproduct.life/")} className="hover-tile bg-background p-6 flex flex-col">
             <div className="flex justify-between items-start mb-3"><h3 className="font-extrabold text-lg">SOR Calculator</h3><Badge className="bg-accent-hover text-accent-foreground">Live</Badge></div>
             <p className="text-sm opacity-75 flex-1">The full staff engine: SOR %, per-term Sub/Unsub/Grad PLUS, disbursement schedules — plus a plain-English student estimate on the same tested logic.</p>
             <span className="text-sm font-semibold text-accent">Open the calculator →</span>
@@ -228,7 +248,7 @@ function HomePage() {
             <p className="text-sm opacity-75 flex-1">A COD annual-update portfolio hub: schema diffs, report-change dashboards, field logic, and the product narrative behind each year's release.</p>
             <span className="text-sm font-semibold text-accent">View the hub →</span>
           </a>
-          <a href="https://sor.myproduct.life/student/advanced" className="hover-tile bg-background p-6 flex flex-col">
+          <a href={withHubUtm("https://sor.myproduct.life/student/advanced")} className="hover-tile bg-background p-6 flex flex-col">
             <div className="flex justify-between items-start mb-3"><h3 className="font-extrabold text-lg">Advanced estimate and lifecycle tracker</h3><Badge className="bg-accent-hover text-accent-foreground">Live</Badge></div>
             <p className="text-sm opacity-75 flex-1">An advanced student SOR estimate with scenario comparison, plus a lifecycle tracker for how a reduction evolves across a student's enrollment. Both run on the same engine, with no forked logic.</p>
             <span className="text-sm font-semibold text-accent">Open the advanced estimate →</span>
@@ -238,6 +258,18 @@ function HomePage() {
             <p className="text-sm opacity-75 flex-1">Ask a financial aid regulation question and get the official citation, an excerpt, and a link to the source. Refuses student-specific questions.</p>
             <span className="text-sm font-semibold text-accent">Ask a question →</span>
           </a>
+        </div>
+      </section>
+
+      <section id="guides" className="px-5 sm:px-8 py-16 max-w-[1180px] mx-auto">
+        <h2 className="text-3xl font-extrabold mb-3">Guides</h2>
+        <p className="opacity-70 max-w-[62ch] mb-9 text-sm">Plain-language guides to the 2026-27 Direct Loan rules, with the regulation text quoted and sources linked.</p>
+        <div className="grid sm:grid-cols-2 gap-px bg-border border">
+          {GUIDES.map((guide) => (
+            <a key={guide.href} href={withHubUtm(guide.href)} className="hover-tile bg-background p-6 text-sm font-semibold text-accent">
+              {guide.label}
+            </a>
+          ))}
         </div>
       </section>
 
@@ -278,7 +310,7 @@ function HomePage() {
           <h6 className="text-accent-complement text-xs font-bold uppercase tracking-wide mb-1.5">Inside the engine</h6>
           <h3 className="text-2xl font-extrabold max-w-[30ch] mb-7">The ED 5-step Schedule of Reductions, the way it actually runs.</h3>
           <StepFlow steps={ENGINE_STEPS} flowColor="var(--accent-complement)" pulseColor="var(--accent-complement-soft)" />
-          <p className="text-sm opacity-60 mt-6">Every step is source-labelled and regression-tested against published fixtures. <a href="https://sor.myproduct.life/methodology" className="text-accent-complement">Methodology &amp; sources ↗</a></p>
+          <p className="text-sm opacity-60 mt-6">Every step is source-labelled and regression-tested against published fixtures. <a href={withHubUtm("https://sor.myproduct.life/methodology")} className="text-accent-complement">Methodology &amp; sources ↗</a></p>
         </div>
       </section>
 
@@ -286,12 +318,12 @@ function HomePage() {
         <h6 className="text-accent-complement text-xs font-bold uppercase tracking-wide mb-1.5">For developers &amp; AI agents</h6>
         <h2 className="text-3xl font-extrabold max-w-[24ch] mb-8">The engine isn't just a page. It's a contract.</h2>
         <div className="grid sm:grid-cols-2 gap-px bg-border border">
-          <a href="https://sor.myproduct.life/api-docs" className="hover-tile bg-background p-6">
+          <a href={withHubUtm("https://sor.myproduct.life/api-docs")} className="hover-tile bg-background p-6">
             <h4 className="font-bold mb-2">Public SOR API</h4>
             <p className="text-sm opacity-75 mb-2.5">Versioned, read-only endpoints for staff and student SOR calculations. V1 and V2 both live and documented.</p>
             <span className="text-sm font-semibold text-accent-complement">Read the API docs →</span>
           </a>
-          <a href="https://sor.myproduct.life/mcp-guide" className="hover-tile bg-background p-6">
+          <a href={withHubUtm("https://sor.myproduct.life/mcp-guide")} className="hover-tile bg-background p-6">
             <h4 className="font-bold mb-2">Ask an AI agent (MCP)</h4>
             <p className="text-sm opacity-75 mb-2.5">An MCP server exposing 5 tools so an agent answers SOR questions off the real, tested engine — not a guess.</p>
             <span className="text-sm font-semibold text-accent-complement">Read the MCP guide →</span>
@@ -304,7 +336,7 @@ function HomePage() {
         <h2 className="text-3xl font-extrabold max-w-[26ch] mb-9">Things I have shipped, and what they cost to get right.</h2>
         <div className="flex flex-col gap-px bg-border border">
           {CASE_STUDIES.map((cs) => (
-            <a key={cs.href} href={cs.href} className="hover-tile bg-background p-7 grid sm:grid-cols-[1fr_auto] gap-5 items-center">
+            <a key={cs.href} href={withHubUtm(cs.href)} className="hover-tile bg-background p-7 grid sm:grid-cols-[1fr_auto] gap-5 items-center">
               <div>
                 <div className="text-xs opacity-55 mb-1.5">{cs.meta}</div>
                 <h3 className="font-extrabold text-lg mb-2">{cs.title}</h3>
@@ -333,7 +365,7 @@ function HomePage() {
           ))}
         </div>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button asChild variant="outline"><a href="https://sor.myproduct.life/work">Work with me — case studies</a></Button>
+          <Button asChild variant="outline"><a href={withHubUtm("https://sor.myproduct.life/work")}>Work with me — case studies</a></Button>
           <Button asChild variant="ghost" className="text-accent"><a href="https://www.linkedin.com/in/tirath-c-7228b814/">Connect on LinkedIn</a></Button>
           <Button asChild variant="ghost" className="text-accent"><a href="https://github.com/tirath5u">GitHub</a></Button>
         </div>
@@ -341,7 +373,7 @@ function HomePage() {
 
       <footer className="border-t bg-[oklch(0.129_0.042_264.695)] text-[oklch(0.9_0.01_264)] px-5 sm:px-8 py-12">
         <div className="max-w-[1180px] mx-auto">
-          <div className="grid sm:grid-cols-[1.4fr_1fr_1fr_1fr] gap-8 mb-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] gap-8 mb-8">
             <div>
               <a href="/" className="font-extrabold text-base mb-2.5 inline-block">myproduct.life</a>
               <p className="text-sm opacity-65 max-w-[32ch]">Product management in higher-education technology. Built in public and source-backed: open Schedule of Reductions calculators, a public API, and agent integrations for federal student aid.</p>
@@ -349,29 +381,37 @@ function HomePage() {
             <div>
               <div className="text-[11px] uppercase tracking-wide opacity-55 mb-3">SOR Calculators</div>
               <div className="flex flex-col gap-2 text-sm">
-                <a href="https://sor.myproduct.life/">Staff SOR calculator</a>
-                <a href="https://sor.myproduct.life/student">Student SOR estimate</a>
-                <a href="https://sor.myproduct.life/student/advanced">Advanced student estimate</a>
-                <a href="https://sor.myproduct.life/lifecycle">SOR lifecycle tracker</a>
+                <a href={withHubUtm("https://sor.myproduct.life/")}>Staff SOR calculator</a>
+                <a href={withHubUtm("https://sor.myproduct.life/student")}>Student SOR estimate</a>
+                <a href={withHubUtm("https://sor.myproduct.life/student/advanced")}>Advanced student estimate</a>
+                <a href={withHubUtm("https://sor.myproduct.life/lifecycle")}>SOR lifecycle tracker</a>
               </div>
             </div>
             <div>
               <div className="text-[11px] uppercase tracking-wide opacity-55 mb-3">Developers &amp; AI agents</div>
               <div className="flex flex-col gap-2 text-sm">
-                <a href="https://sor.myproduct.life/api-docs">Public SOR API</a>
-                <a href="https://sor.myproduct.life/mcp-guide">Ask an AI agent (MCP)</a>
+                <a href={withHubUtm("https://sor.myproduct.life/api-docs")}>Public SOR API</a>
+                <a href={withHubUtm("https://sor.myproduct.life/mcp-guide")}>Ask an AI agent (MCP)</a>
                 <a href="/ask-regs">Ask Regs (regulation citations)</a>
-                <a href="https://sor.myproduct.life/compare">Parity compare</a>
-                <a href="https://sor.myproduct.life/migration">Version migration</a>
+                <a href={withHubUtm("https://sor.myproduct.life/compare")}>Parity compare</a>
+                <a href={withHubUtm("https://sor.myproduct.life/migration")}>Version migration</a>
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] uppercase tracking-wide opacity-55 mb-3">Guides</div>
+              <div className="flex flex-col gap-2 text-sm">
+                {GUIDES.map((guide) => (
+                  <a key={guide.href} href={withHubUtm(guide.href)}>{guide.label}</a>
+                ))}
               </div>
             </div>
             <div>
               <div className="text-[11px] uppercase tracking-wide opacity-55 mb-3">Product work</div>
               <div className="flex flex-col gap-2 text-sm">
-                <a href="https://sor.myproduct.life/work">Case studies</a>
-                <a href="https://sor.myproduct.life/methodology">Methodology</a>
-                <a href="https://sor.myproduct.life/releases">Releases</a>
-                <a href="https://sor.myproduct.life/about">About Tirath</a>
+                <a href={withHubUtm("https://sor.myproduct.life/work")}>Case studies</a>
+                <a href={withHubUtm("https://sor.myproduct.life/methodology")}>Methodology</a>
+                <a href={withHubUtm("https://sor.myproduct.life/releases")}>Releases</a>
+                <a href={withHubUtm("https://sor.myproduct.life/about")}>About Tirath</a>
                 <a href="https://github.com/tirath5u">GitHub</a>
               </div>
             </div>
