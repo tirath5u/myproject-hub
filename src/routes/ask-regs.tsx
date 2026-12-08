@@ -268,7 +268,7 @@ function AskRegsPage() {
 
       <footer className="border-t px-5 sm:px-8 py-8 mt-8">
         <div className="max-w-[900px] mx-auto text-xs opacity-65 space-y-1">
-          <p>Sources: eCFR Title 34, Federal Register, Regulations.gov. Citations are the source of truth — always read the official text.</p>
+          <p>Sources: eCFR Title 34, Federal Register, Regulations.gov. Citations are the source of truth: always read the official text.</p>
           <p>Not advice. For your own aid, talk to your school's financial aid office or visit StudentAid.gov. An AI "explain" step comes later.</p>
           <p>Not affiliated with or endorsed by the U.S. Department of Education. Answers quote official sources; check the source and your school's policy.</p>
         </div>

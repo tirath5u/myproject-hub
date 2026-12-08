@@ -47,7 +47,7 @@ const CASE_STUDIES = [
   {
     href: "https://sor.myproduct.life/work/project-sor",
     meta: "2026 · Product, policy interpretation, engineering",
-    title: "Project SOR — Schedule of Reductions calculator",
+    title: "Project SOR: Schedule of Reductions calculator",
     desc: "An open calculator for the OBBBA less-than-full-time Direct Loan reduction, built for financial aid offices and the students they serve.",
     stats: [
       { k: "Audiences served", v: "4" },
@@ -182,7 +182,7 @@ function HomePage() {
           Fourteen years in product, most of them at the seam of federal student aid policy and the systems that run on it. Where I add the most value: the requirement is still regulation, the stakes are compliance, and someone has to decide what the software will actually claim.
         </p>
         <p className="text-sm max-w-[60ch] text-foreground/65 mb-8">
-          Cite or don't claim. Ship the boring parts. Make it checkable. That's the whole method — applied to a law that changed loan limits for less-than-full-time students in 2026.
+          Cite or don't claim. Ship the boring parts. Make it checkable. That's the whole method, applied to a law that changed loan limits for less-than-full-time students in 2026.
         </p>
         <div className="flex flex-wrap gap-3 mb-10">
           <Button asChild className="bg-accent hover:bg-accent-hover text-accent-foreground"><a href="#tools">See the tools</a></Button>
@@ -191,7 +191,7 @@ function HomePage() {
           <Button asChild variant="ghost" className="text-accent"><a href="https://github.com/tirath5u">GitHub</a></Button>
         </div>
         <div className="border-t pt-4 flex flex-wrap items-center gap-2.5">
-          <span className="text-xs uppercase tracking-wide opacity-60 mr-1">Start here —</span>
+          <span className="text-xs uppercase tracking-wide opacity-60 mr-1">Start here:</span>
           <a href="#tools" className="text-xs border border-accent text-accent rounded-full px-3 py-1">Financial aid staff</a>
           <a href="#work" className="text-xs border border-accent text-accent rounded-full px-3 py-1">Recruiters &amp; product leaders</a>
           <a href="#for-devs" className="text-xs border border-accent text-accent rounded-full px-3 py-1">Developers &amp; AI agents</a>
@@ -201,14 +201,14 @@ function HomePage() {
       <section className="px-5 sm:px-8 pb-16 max-w-[1180px] mx-auto">
         <div className="grid sm:grid-cols-2 gap-px bg-border border">
           <div className="p-7 bg-[oklch(0.129_0.042_264.695)] text-[oklch(0.9_0.01_264)]">
-            <div className="text-[11px] uppercase tracking-wide opacity-60 mb-3.5">The input — OBBBA, condensed</div>
+            <div className="text-[11px] uppercase tracking-wide opacity-60 mb-3.5">The input: OBBBA, condensed</div>
             <p className="font-mono text-[13px] leading-7 opacity-85">
               "...for a student enrolled on a less-than-full-time basis, the Secretary shall apply a schedule of reductions to the applicable annual loan limit, prorated by the student's enrollment intensity for the period, calculated separately for subsidized and unsubsidized amounts, net of amounts already disbursed..."
             </p>
           </div>
           <div className="p-7 bg-muted">
             <div className="text-[11px] uppercase tracking-wide opacity-60 mb-3.5 flex items-center gap-2">
-              The output — one query later
+              The output: one query later
               <span className="w-1.5 h-1.5 bg-accent inline-block" style={{ animation: "livePulse 1.8s ease-in-out infinite" }} />
             </div>
             <div className="flex gap-5 flex-wrap">
@@ -240,7 +240,7 @@ function HomePage() {
         <div className="grid sm:grid-cols-2 gap-px bg-border border">
           <a href={withHubUtm("https://sor.myproduct.life/")} className="hover-tile bg-background p-6 flex flex-col">
             <div className="flex justify-between items-start mb-3"><h3 className="font-extrabold text-lg">SOR Calculator</h3><Badge className="bg-accent-hover text-accent-foreground">Live</Badge></div>
-            <p className="text-sm opacity-75 flex-1">The full staff engine: SOR %, per-term Sub/Unsub/Grad PLUS, disbursement schedules — plus a plain-English student estimate on the same tested logic.</p>
+            <p className="text-sm opacity-75 flex-1">The full staff engine: SOR %, per-term Sub/Unsub/Grad PLUS, disbursement schedules, plus a plain-English student estimate on the same tested logic.</p>
             <span className="text-sm font-semibold text-accent">Open the calculator →</span>
           </a>
           <a href="https://cod.myproduct.life" className="hover-tile bg-background p-6 flex flex-col">
@@ -275,7 +275,7 @@ function HomePage() {
 
       <section id="ai-work" className="px-5 sm:px-8 py-16 max-w-[1180px] mx-auto">
         <h6 className="text-accent text-xs font-bold uppercase tracking-wide mb-1.5">AI Work</h6>
-        <h2 className="text-3xl font-extrabold max-w-[26ch] mb-3">AI in RegTech — grounded, cited, and it refuses when it should.</h2>
+        <h2 className="text-3xl font-extrabold max-w-[26ch] mb-3">AI in RegTech: grounded, cited, and it refuses when it should.</h2>
         <p className="opacity-70 max-w-[62ch] mb-9 text-sm">I'm building this in public, one layer at a time. Citations come first; the model comes last and has to quote its sources.</p>
         <div className="grid sm:grid-cols-3 gap-px bg-border border">
           {[
@@ -325,7 +325,7 @@ function HomePage() {
           </a>
           <a href={withHubUtm("https://sor.myproduct.life/mcp-guide")} className="hover-tile bg-background p-6">
             <h4 className="font-bold mb-2">Ask an AI agent (MCP)</h4>
-            <p className="text-sm opacity-75 mb-2.5">An MCP server exposing 5 tools so an agent answers SOR questions off the real, tested engine — not a guess.</p>
+            <p className="text-sm opacity-75 mb-2.5">An MCP server exposing 5 tools so an agent answers SOR questions off the real, tested engine, not a guess.</p>
             <span className="text-sm font-semibold text-accent-complement">Read the MCP guide →</span>
           </a>
         </div>
@@ -355,7 +355,7 @@ function HomePage() {
 
       <section id="principles" className="px-5 sm:px-8 pt-6 pb-20 max-w-[1180px] mx-auto">
         <h6 className="text-accent text-xs font-bold uppercase tracking-wide mb-1.5">How I think about product</h6>
-        <h2 className="text-3xl font-extrabold max-w-[22ch] mb-9">Four rules that hold in a regulated domain — and everywhere else.</h2>
+        <h2 className="text-3xl font-extrabold max-w-[22ch] mb-9">Four rules that hold in a regulated domain, and everywhere else.</h2>
         <div className="grid sm:grid-cols-4 gap-px bg-border border">
           {PRINCIPLES.map((p) => (
             <div key={p.title} className="bg-background p-6">
@@ -365,7 +365,7 @@ function HomePage() {
           ))}
         </div>
         <div className="mt-9 flex flex-wrap gap-3">
-          <Button asChild variant="outline"><a href={withHubUtm("https://sor.myproduct.life/work")}>Work with me — case studies</a></Button>
+          <Button asChild variant="outline"><a href={withHubUtm("https://sor.myproduct.life/work")}>Work with me: case studies</a></Button>
           <Button asChild variant="ghost" className="text-accent"><a href="https://www.linkedin.com/in/tirath-c-7228b814/">Connect on LinkedIn</a></Button>
           <Button asChild variant="ghost" className="text-accent"><a href="https://github.com/tirath5u">GitHub</a></Button>
         </div>
@@ -418,7 +418,7 @@ function HomePage() {
           </div>
           <div className="border-t border-white/15 pt-4">
             <p className="text-[11.5px] opacity-55 max-w-[80ch] mb-2">Estimates only. Not an award, approval, or guarantee. Authority is 34 CFR 685.203 and current Federal Student Aid guidance; a school must verify every figure.</p>
-            <p className="text-[11.5px] opacity-55">Copyright 2026 myproduct.life — built by Tirath Chhatriwala</p>
+            <p className="text-[11.5px] opacity-55">Copyright 2026 myproduct.life, built by Tirath Chhatriwala</p>
             <div className="mt-4">
               <LinkedInBadge />
             </div>
