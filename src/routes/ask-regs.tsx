@@ -9,13 +9,23 @@ export const Route = createFileRoute("/ask-regs")({
   component: AskRegsPage,
   head: () => ({
     meta: [
-      { title: "Ask Regs — ED Source Desk | myproduct.life" },
-      { name: "description", content: "Ask a federal student aid regulation question and get the official citation, an excerpt, and a link to eCFR, Federal Register, or Regulations.gov. No AI guessing." },
-      { property: "og:title", content: "Ask Regs — ED Source Desk" },
-      { property: "og:description", content: "Search, cite, official link. A grounded regulation lookup for financial aid, with tested refusals." },
+      { title: "Ask Regs: Cited Federal Student Aid Regulation Lookup" },
+      { name: "description", content: "Ask a federal student aid question. Get the official citation, the exact passage and a link to the source. If it cannot cite, it says so." },
+      { property: "og:title", content: "Ask Regs: Cited Federal Student Aid Regulation Lookup" },
+      { property: "og:description", content: "Ask a federal student aid question. Get the official citation, the exact passage and a link to the source. If it cannot cite, it says so." },
+      { property: "og:url", content: "https://myproduct.life/ask-regs" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Ask Regs: Cited Federal Student Aid Regulation Lookup" },
+      { name: "twitter:description", content: "Ask a federal student aid question. Get the official citation, the exact passage and a link to the source. If it cannot cite, it says so." },
+      { property: "og:image", content: "https://myproduct.life/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Ask Regs: Cited federal student aid answers" },
+      { name: "twitter:image", content: "https://myproduct.life/og-image.png" },
+      { name: "twitter:image:alt", content: "Ask Regs: Cited federal student aid answers" },
     ],
+    links: [{ rel: "canonical", href: "https://myproduct.life/ask-regs" }],
   }),
 });
 
@@ -260,6 +270,7 @@ function AskRegsPage() {
         <div className="max-w-[900px] mx-auto text-xs opacity-65 space-y-1">
           <p>Sources: eCFR Title 34, Federal Register, Regulations.gov. Citations are the source of truth — always read the official text.</p>
           <p>Not advice. For your own aid, talk to your school's financial aid office or visit StudentAid.gov. An AI "explain" step comes later.</p>
+          <p>Not affiliated with or endorsed by the U.S. Department of Education. Answers quote official sources; check the source and your school's policy.</p>
         </div>
       </footer>
     </div>

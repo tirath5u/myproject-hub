@@ -24,9 +24,6 @@ function NotFoundComponent() {
   );
 }
 
-const shortDescription =
-  "I build products and tools at the intersection of EdTech, regulatory compliance, and higher education.";
-
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -36,35 +33,14 @@ export const Route = createRootRoute({
         name: "google-site-verification",
         content: "opTE2zSCnofPyLCtrf6d5-wJMAZvJsWJLJw59hDizfM",
       },
-      { title: "tirath's - myproduct.life" },
       {
         name: "description",
         content:
           "Personal hub of Tirath Chhatriwala, Product Manager with 14+ years in EdTech, regulatory compliance, and higher education. Tools, strategy, and writing.",
       },
       { name: "author", content: "Tirath Chhatriwala" },
-      { property: "og:title", content: "tirath's - myproduct.life" },
-      {
-        property: "og:description",
-        content:
-          "Tools, strategy notes, and writing from a PM working in EdTech, regulatory compliance, and higher education.",
-      },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "tirath's - myproduct.life" },
-      { name: "description", content: shortDescription },
-      { property: "og:description", content: shortDescription },
-      { name: "twitter:description", content: shortDescription },
-      {
-        property: "og:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/3425280b-5370-445d-9a8a-6766a8b28070",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/3425280b-5370-445d-9a8a-6766a8b28070",
-      },
+      { property: "og:site_name", content: "myproduct.life" },
     ],
     links: [
       {

@@ -6,20 +6,23 @@ export const Route = createFileRoute("/")({
   component: HomePage,
   head: () => ({
     meta: [
-      { title: "Tirath Chhatriwala — Product Manager, Federal Student Aid & EdTech" },
-      {
-        name: "description",
-        content:
-          "I turn ambiguous federal financial-aid regulation into tested, versioned, publicly verifiable software — an OBBBA Schedule of Reductions calculator, an open API, and an MCP server for AI agents.",
-      },
-      { property: "og:title", content: "Tirath Chhatriwala — Product Manager, Federal Student Aid & EdTech" },
-      {
-        property: "og:description",
-        content:
-          "Regulation in, tested software out. Built in public: an OBBBA Schedule of Reductions calculator, an open API, and agent (MCP) integrations for financial aid.",
-      },
+      { title: "Tirath Chhatriwala | Product Manager, EdTech and Regulatory Compliance" },
+      { name: "description", content: "Tirath Chhatriwala, a product manager with 14+ years in EdTech, builds tools for federal student aid and regulatory compliance." },
+      { property: "og:title", content: "Tirath Chhatriwala | Product Manager, EdTech and Regulatory Compliance" },
+      { property: "og:description", content: "Tirath Chhatriwala, a product manager with 14+ years in EdTech, builds tools for federal student aid and regulatory compliance." },
+      { property: "og:url", content: "https://myproduct.life/" },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Tirath Chhatriwala | Product Manager, EdTech and Regulatory Compliance" },
+      { name: "twitter:description", content: "Tirath Chhatriwala, a product manager with 14+ years in EdTech, builds tools for federal student aid and regulatory compliance." },
+      { property: "og:image", content: "https://myproduct.life/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Ask Regs: Cited federal student aid answers" },
+      { name: "twitter:image", content: "https://myproduct.life/og-image.png" },
+      { name: "twitter:image:alt", content: "Ask Regs: Cited federal student aid answers" },
     ],
+    links: [{ rel: "canonical", href: "https://myproduct.life/" }],
   }),
 });
 
