@@ -1,12 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const BASE_URL = "https://myproduct.life";
-const SITE_LAST_UPDATED = "2026-12-08";
+
+// Per-page lastmod: the date (YYYY-MM-DD) of the most recent git commit that
+// changed that page's route file, from
+//   git log -1 --format=%cs -- src/routes/index.tsx     -> 2026-12-08
+//   git log -1 --format=%cs -- src/routes/ask-regs.tsx  -> 2026-12-08
+// Hardcoded because git history is not available in the build. Both pages
+// last changed on the same day, so both dates are currently identical.
+const HOME_LAST_UPDATED = "2026-12-08";
+const ASK_REGS_LAST_UPDATED = "2026-12-08";
 
 // One entry per public page. Add guide pages here as they are created.
 const entries: { path: string; lastmod: string }[] = [
-  { path: "/", lastmod: SITE_LAST_UPDATED },
-  { path: "/ask-regs", lastmod: SITE_LAST_UPDATED },
+  { path: "/", lastmod: HOME_LAST_UPDATED },
+  { path: "/ask-regs", lastmod: ASK_REGS_LAST_UPDATED },
 ];
 
 function buildXml(): string {
