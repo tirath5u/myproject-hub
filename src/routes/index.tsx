@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { withHubUtm } from "@/lib/sorLink";
@@ -79,7 +79,7 @@ const CASE_STUDIES = [
   },
 ];
 
-const GUIDES = [
+export const GUIDES: { href: string; label: string; description?: string }[] = [
   {
     href: "https://sor.myproduct.life/guides/schedule-of-reductions-calculator-2026-27",
     label: "Schedule of Reductions calculator guide",
@@ -95,6 +95,11 @@ const GUIDES = [
   {
     href: "https://sor.myproduct.life/changes",
     label: "What changed: rules and calculator updates",
+  },
+  {
+    href: "https://sor.myproduct.life/updates",
+    label: "Aid Rule Watch",
+    description: "New federal student aid items in plain English, each linked to the official document.",
   },
 ];
 
@@ -259,6 +264,7 @@ function HomePage() {
             <span className="text-sm font-semibold text-accent">Ask a question →</span>
           </a>
         </div>
+        <p className="text-sm mt-4"><Link to="/mcp" className="font-semibold text-accent">Connect your AI →</Link> <span className="opacity-70">Add cited 1098-T and COD schema answers to your own AI app.</span></p>
       </section>
 
       <section id="guides" className="px-5 sm:px-8 py-16 max-w-[1180px] mx-auto">
@@ -268,6 +274,7 @@ function HomePage() {
           {GUIDES.map((guide) => (
             <a key={guide.href} href={withHubUtm(guide.href)} className="hover-tile bg-background p-6 text-sm font-semibold text-accent">
               {guide.label}
+              {guide.description ? <span className="block mt-1 font-normal text-foreground opacity-75">{guide.description}</span> : null}
             </a>
           ))}
         </div>
@@ -393,6 +400,7 @@ function HomePage() {
                 <a href={withHubUtm("https://sor.myproduct.life/api-docs")}>Public SOR API</a>
                 <a href={withHubUtm("https://sor.myproduct.life/mcp-guide")}>Ask an AI agent (MCP)</a>
                 <a href="/ask-regs">Ask Regs (regulation citations)</a>
+                <Link to="/mcp">Connect your AI</Link>
                 <a href={withHubUtm("https://sor.myproduct.life/compare")}>Parity compare</a>
                 <a href={withHubUtm("https://sor.myproduct.life/migration")}>Version migration</a>
               </div>

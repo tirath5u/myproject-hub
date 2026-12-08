@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AskRegsRouteImport } from './routes/ask-regs'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiEdSourceDeskExplainRouteImport } from './routes/api/ed-source-desk/explain'
 import { Route as ApiEdSourceDeskFeedbackRouteImport } from './routes/api/ed-source-desk/feedback'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AskRegsRoute = AskRegsRouteImport.update({
   id: '/ask-regs',
   path: '/ask-regs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -77,6 +83,7 @@ const ApiEdSourceDeskAdminStatsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ask-regs': typeof AskRegsRoute
+  '/mcp': typeof McpRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ask-regs': typeof AskRegsRoute
+  '/mcp': typeof McpRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ask-regs': typeof AskRegsRoute
+  '/mcp': typeof McpRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ask-regs'
+    | '/mcp'
     | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/feedback'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ask-regs'
+    | '/mcp'
     | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/feedback'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ask-regs'
+    | '/mcp'
     | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/feedback'
@@ -153,6 +165,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AskRegsRoute: typeof AskRegsRoute
+  McpRoute: typeof McpRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiEdSourceDeskExplainRoute: typeof ApiEdSourceDeskExplainRoute
   ApiEdSourceDeskFeedbackRoute: typeof ApiEdSourceDeskFeedbackRoute
@@ -177,6 +190,13 @@ declare module '@tanstack/react-router' {
       path: '/ask-regs'
       fullPath: '/ask-regs'
       preLoaderRoute: typeof AskRegsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -241,6 +261,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AskRegsRoute: AskRegsRoute,
+  McpRoute: McpRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiEdSourceDeskExplainRoute: ApiEdSourceDeskExplainRoute,
   ApiEdSourceDeskFeedbackRoute: ApiEdSourceDeskFeedbackRoute,

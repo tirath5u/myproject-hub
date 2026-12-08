@@ -10,14 +10,17 @@ const BASE_URL = "https://myproduct.life";
 // last changed on the same day, so both dates are currently identical.
 const HOME_LAST_UPDATED = "2026-12-08";
 const ASK_REGS_LAST_UPDATED = "2026-12-08";
+// New page, first added on this date.
+const MCP_LAST_UPDATED = "2026-12-09";
 
 // One entry per public page. Add guide pages here as they are created.
-const entries: { path: string; lastmod: string }[] = [
+export const entries: { path: string; lastmod: string }[] = [
   { path: "/", lastmod: HOME_LAST_UPDATED },
   { path: "/ask-regs", lastmod: ASK_REGS_LAST_UPDATED },
+  { path: "/mcp", lastmod: MCP_LAST_UPDATED },
 ];
 
-function buildXml(): string {
+export function buildXml(): string {
   const urls = entries
     .map((e) => `  <url><loc>${new URL(e.path, BASE_URL).href}</loc><lastmod>${e.lastmod}</lastmod></url>`)
     .join("\n");
