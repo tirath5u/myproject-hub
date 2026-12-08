@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AskRegsRouteImport } from './routes/ask-regs'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiEdSourceDeskExplainRouteImport } from './routes/api/ed-source-desk/explain'
 import { Route as ApiEdSourceDeskFeedbackRouteImport } from './routes/api/ed-source-desk/feedback'
 import { Route as ApiEdSourceDeskGoldensRouteImport } from './routes/api/ed-source-desk/goldens'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AskRegsRoute = AskRegsRouteImport.update({
   id: '/ask-regs',
   path: '/ask-regs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiEdSourceDeskExplainRoute = ApiEdSourceDeskExplainRouteImport.update({
@@ -71,6 +77,7 @@ const ApiEdSourceDeskAdminStatsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ask-regs': typeof AskRegsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
   '/api/ed-source-desk/goldens': typeof ApiEdSourceDeskGoldensRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ask-regs': typeof AskRegsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
   '/api/ed-source-desk/goldens': typeof ApiEdSourceDeskGoldensRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ask-regs': typeof AskRegsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
   '/api/ed-source-desk/goldens': typeof ApiEdSourceDeskGoldensRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ask-regs'
+    | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/feedback'
     | '/api/ed-source-desk/goldens'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ask-regs'
+    | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/feedback'
     | '/api/ed-source-desk/goldens'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ask-regs'
+    | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/feedback'
     | '/api/ed-source-desk/goldens'
@@ -141,6 +153,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AskRegsRoute: typeof AskRegsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiEdSourceDeskExplainRoute: typeof ApiEdSourceDeskExplainRoute
   ApiEdSourceDeskFeedbackRoute: typeof ApiEdSourceDeskFeedbackRoute
   ApiEdSourceDeskGoldensRoute: typeof ApiEdSourceDeskGoldensRoute
@@ -164,6 +177,13 @@ declare module '@tanstack/react-router' {
       path: '/ask-regs'
       fullPath: '/ask-regs'
       preLoaderRoute: typeof AskRegsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ed-source-desk/explain': {
@@ -221,6 +241,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AskRegsRoute: AskRegsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiEdSourceDeskExplainRoute: ApiEdSourceDeskExplainRoute,
   ApiEdSourceDeskFeedbackRoute: ApiEdSourceDeskFeedbackRoute,
   ApiEdSourceDeskGoldensRoute: ApiEdSourceDeskGoldensRoute,
