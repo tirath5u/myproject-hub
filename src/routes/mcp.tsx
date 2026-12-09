@@ -117,6 +117,13 @@ function McpPage() {
       </Section>
 
       <Section title="Install in three steps (overview)">
+        <div className="mb-5 max-w-[68ch]">
+          <div className="text-[11px] uppercase tracking-wide opacity-60 mb-2">Quick start</div>
+          <code className="block border bg-muted/40 px-4 py-3 text-sm font-mono overflow-x-auto whitespace-pre select-all">npx -y higher-ed-compliance-mcp@0.2.4</code>
+          <p className="text-sm opacity-85 mt-2">
+            It needs Node.js 24 or later and downloads from npm once; after that the server itself makes no network calls. Use the README for your AI app's config.
+          </p>
+        </div>
         <ol className="list-decimal pl-5 space-y-2 text-sm opacity-90 max-w-[68ch]">
           <li>Check that your AI app can run a local MCP server and that Node.js 24 or later is installed.</li>
           <li>Follow the quick start in the README, then the exact steps for your app and operating system in docs/INSTALL.md. If you are not technical, ask whoever manages your AI tools to do this; it takes a few minutes.</li>
