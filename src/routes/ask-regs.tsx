@@ -172,7 +172,7 @@ function AskRegsPage() {
 
       <section className="px-5 sm:px-8 pt-14 pb-8 max-w-[900px] mx-auto">
         <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-2">
-          Ask <span className="text-accent">Regs</span>
+          Federal student aid regulation lookup with <span className="text-accent">official citations</span>
         </h1>
         <p className="text-sm uppercase tracking-wide opacity-60 mb-4">ED Source Desk</p>
         <p className="text-lg max-w-[60ch] text-foreground/80">

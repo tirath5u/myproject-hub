@@ -76,7 +76,7 @@ function McpPage() {
 
       <section className="px-5 sm:px-8 pt-14 pb-8 max-w-[900px] mx-auto">
         <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-4">
-          Connect your AI to cited aid and <span className="text-accent">1098-T</span> answers
+          Local open-source MCP for AI apps: cited <span className="text-accent">1098-T and COD</span> answers
         </h1>
         <p className="text-lg max-w-[62ch] text-foreground/80">
           higher-ed-compliance is a free, open source tool (Apache-2.0) that you add to your own AI app. For two narrow topics, it looks the answer up in a bundled copy of official public documents and hands your AI the rule, the quoted sentence, where the document says it, and what is still unknown. Your AI then writes the answer in plain words.
