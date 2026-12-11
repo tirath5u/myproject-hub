@@ -16,7 +16,8 @@ Ask Regs ("ED Source Desk") takes the opposite position: **cite the official tex
 - **Refusals as a feature**: student-specific eligibility questions, individual tax advice, private membership content, and vendor-internal setup are refused by rules in code, not by vibes. Personal identifiers (SSN-shaped numbers, pasted ISIR data) are refused and never stored.
 - **Award-year discipline**: the tool answers for the current award year (2026-27). Prior-year material is stored but excluded, so answers never mix award years.
 - **Owner-only AI explanation**: a plain-English explanation layer exists but is deliberately not public. It is token-gated, runs server-side, and every bullet must cite a source ID; a draft that cites an unknown source, leaves a claim uncited, or states a dollar amount found only in fictional handbook examples is discarded.
-- **Portfolio homepage** (`/`): case studies (Project SOR, COD annual update, the agent-callable policy engine) and working principles. The throughline: regulation in, tested software out.
+- **Portfolio homepage** (`/`): case studies (Project SOR, COD annual update, the agent-callable policy engine), plain-language Guides to the 2026-27 Direct Loan rules, and working principles. The throughline: regulation in, tested software out.
+- **Connect your AI** (`/mcp`): setup guidance for `higher-ed-compliance`, a free local MCP tool that gives an AI client cited answers on two narrow topics: IRS Form 1098-T correction or replacement, and the COD Common Record schema 5.0e rollout. It returns the rule, quoted source text, source location, and known gaps. It does not accept student, school, or taxpayer data.
 
 ## Key product decisions
 
@@ -93,6 +94,7 @@ Full evidence trail: [`docs/ed-source-desk/AI-EVIDENCE-LOG.md`](docs/ed-source-d
 ```
 src/routes/ask-regs.tsx          Public Ask Regs page
 src/routes/index.tsx             Portfolio homepage
+src/routes/mcp.tsx               Connect your AI page
 src/routes/api/ed-source-desk/
   lookup.ts                      Public lookup endpoint (Zod-validated)
   explain.ts                     Owner-only AI explanation (token-gated)
@@ -122,12 +124,13 @@ Plainly: I defined the product, wrote or approved the requirements, reviewed res
 
 ## Status and roadmap
 
-Live at [myproduct.life/ask-regs](https://myproduct.life/ask-regs). Current award year: 2026-27. Handbook coverage: FSA Handbook Vol 3 Ch 1 and Vol 7 Ch 1-6 (Pell Grants), expanding chapter by chapter through the staged import pipeline. A real-user pilot with financial aid colleagues is underway; the week-1 review runs on or after 2026-10-09. Planned next: one bounded, owner-only, read-only agent experiment compared against the current router on the same held-out questions.
+Live at [myproduct.life/ask-regs](https://myproduct.life/ask-regs). Current award year: 2026-27. Handbook coverage: FSA Handbook Vol 3 Ch 1 and Vol 7 Ch 1-6 (Pell Grants), expanding chapter by chapter through the staged import pipeline. The initial real-user pilot with financial aid colleagues began on 2026-10-02. Current expansion is deliberately narrow: cited, source-bound tools for specific compliance questions, with known gaps stated rather than filled by generation.
 
 ## Related
 
 - **Project SOR** ([tirath5u/project-sor](https://github.com/tirath5u/project-sor)): the sibling project, a deterministic OBBBA loan-limit engine exposed as a public API and MCP server. SOR is the engine-as-a-tool; Ask Regs is grounded retrieval. Same domain, complementary AI patterns.
 - **Source corpus** ([tirath5u/financial-aid-documents](https://github.com/tirath5u/financial-aid-documents)): the versioned public sources (FSA Handbook, COD Technical Reference, HR1 text) that retrieval systems like this one draw from.
+- **Connect your AI** ([myproduct.life/mcp](https://myproduct.life/mcp)): local MCP setup for cited 1098-T and COD schema answers.
 - **Live portfolio**: [myproduct.life](https://myproduct.life)
 
 ## About
