@@ -15,6 +15,9 @@ export function words(s: string): string[] {
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
   [/schedule of reductions|\bsor\b/i, "reducing annual loan limits less-than-full-time enrollment"],
+  [/(schedule of reductions|\bsor\b|reduc\w*)[^?]*(clock|non-?term|nonstandard|bbay|calendar|quarter|trimester)/i, "academic calendar programs require reduced less-than-full-time"],
+  [/^(?!.*\bpell\b).*(less than|below|under) half[- ]time[^?]*\b(term|semester|quarter|fall|spring|summer)\b/i, "existing awarding disbursement rules reducing annual loan less-than-full-time disbursement methods"],
+  [/^(?!.*\bpell\b).*\b(drop\w*|chang\w*|reduc\w*|fall\w*|goes)\b[^?]*\b(class|classes|course|courses|credits?|enrollment|full[- ]time)\b/i, "enrollment status changes after loan disbursement reduced annual loan limits"],
   [/less than full[- ]time/i, "less-than-full-time reduced annual loan limits"],
   [/\breduc\w*\b[^?]*\bloans?\b|\bloans?\b[^?]*\breduc\w*/i, "reducing annual loan limits less-than-full-time"],
   [/\b(split|divid\w+|spread)\b|between (the )?(terms|semesters)/i, "disbursement equal proportional uneven payment period"],
@@ -63,7 +66,8 @@ function open(ix: RuleIndex, w: string) {
 
 export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] {
   // Students say "drop out" and "pay back"; the rules say "withdraw" and "return".
-  const q = typed.replace(/\b(drop(s|ped|ping)? out|stop(s|ped)? attending)\b/gi, "student withdraws").replace(/\bpay back\b/gi, "return funds");
+  const q = typed.replace(/\b(drop(s|ped|ping)? (out|(from )?(all|every)( of)?( (the|their|my))? class(es)?)|stop(s|ped)? attending)\b/gi, "student withdraws")
+    .replace(/schedule of reductions(?=[^?]*(clock|non-?term|nonstandard|bbay|calendar))/gi, "SOR").replace(/\bpay back\b/gi, "return funds");
   const asked = new Set(words(q));
   const weights = new Map<string, number>([...asked].map((w) => [w, 1]));
   for (const [re, more] of ALSO) if (re.test(q)) for (const w of words(more)) if (!weights.has(w)) weights.set(w, 0.6);
