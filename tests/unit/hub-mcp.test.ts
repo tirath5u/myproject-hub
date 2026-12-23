@@ -6,7 +6,7 @@ import { withHubUtm } from "../../src/lib/sorLink";
 
 describe("hub /mcp links", () => {
   test("sitemap lists /mcp with its lastmod", () => {
-    expect(buildXml()).toContain("<loc>https://myproduct.life/mcp</loc><lastmod>2026-12-09</lastmod>");
+    expect(buildXml()).toContain("<loc>https://myproduct.life/mcp</loc><lastmod>2026-12-23</lastmod>");
   });
 
   test("Aid Rule Watch guide points at SOR updates through withHubUtm", () => {
@@ -17,7 +17,7 @@ describe("hub /mcp links", () => {
 
   test("mcp page copy avoids dashes and banned phrases", () => {
     const raw = readFileSync("src/routes/mcp.tsx", "utf8").toLowerCase();
-    const command = "npx -y higher-ed-compliance-mcp@0.2.4";
+    const command = "npx -y higher-ed-compliance-mcp";
     expect(raw.includes(command)).toBe(true);
     const src = raw.split(command).join("");
     const banned = [

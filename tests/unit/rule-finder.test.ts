@@ -1,0 +1,62 @@
+import { describe, expect, test } from "bun:test";
+import index from "../../src/data/ed-source-desk/rule-index.json";
+import { asksWhatsNew, noticesFor } from "../../src/data/ed-source-desk/notices";
+import { asksGeneralRuleForSelf, detectRefuse } from "../../src/lib/ed-source-desk.server";
+import { excerpt } from "../../src/lib/rule-finder.server";
+import { paragraphText, searchRules, type RuleIndex } from "../../src/lib/rule-index";
+
+const ix = index as unknown as RuleIndex;
+const top = (q: string) => searchRules(ix, q, 3).map((h) => `${h.source.label}${h.paragraph ? `(${h.paragraph})` : ""} ${h.heading}`).join(" | ");
+
+describe("rule search", () => {
+  test("finds the section that has the rule", () => {
+    expect(top("What is satisfactory academic progress?")).toContain("668.34");
+    expect(top("What is the nonfederal share requirement for FSEOG?")).toMatch(/676\.21|Nonfederal Share/);
+    expect(top("What is the Repayment Assistance Plan?")).toMatch(/Repayment Assistance|685\.209/);
+    expect(top("Do I have to pay back Pell if I drop out?")).toContain("668.22");
+    expect(top("Can I get a loan if I am taking 6 credits?")).toContain("Enrollment Status");
+    expect(top("What are the verification tracking groups?")).toContain("Verification Tracking Groups");
+  });
+  test("shows nothing for words the rules do not use", () => {
+    expect(searchRules(ix, "zxqv blorple wibble")).toEqual([]);
+    expect(searchRules(ix, "best pizza in town")).toEqual([]);
+    expect(searchRules(ix, "")).toEqual([]);
+    expect(searchRules(ix, "constructor __proto__")).toEqual([]);
+  });
+  test("covers every 2026-27 volume and keeps no page text", () => {
+    for (let v = 1; v <= 9; v++) expect(ix.sources.some((s) => s.label.includes(`Volume ${v}`))).toBe(true);
+    expect(ix.d.every((d) => d[1].length < 400)).toBe(true);
+    expect(ix.sources.every((s) => /^https:\/\/(fsapartners\.ed\.gov|www\.ecfr\.gov)\//.test(s.url))).toBe(true);
+  });
+});
+
+describe("the right paragraph", () => {
+  const section = "§ 1 Title\n\n(a) First.\n\n(1) One.\n\n(b) Second.\n\n(c) C\n\n(d) D\n\n(e) E\n\n(f) F\n\n(g) G\n\n(h) Credit balance.\n\n(i) no later than 14 days\n\n(j) J";
+  test("keeps the list under (h) with (h)", () => {
+    expect(paragraphText(section, "h")).toContain("14 days");
+    expect(paragraphText(section, "a")).toBe("(a) First.\n\n(1) One.");
+    expect(paragraphText(section, "z")).toBeNull();
+  });
+  test("never cuts a line in half", () => {
+    expect(excerpt("a".repeat(60) + "\n" + "b".repeat(60), 100)).toEqual({ text: "a".repeat(60), shortened: true });
+  });
+});
+
+describe("notices and new rules", () => {
+  test("the 2026-27 Pell amount comes from the official letter, for that year only", () => {
+    expect(noticesFor("What is the maximum Pell Grant for 2026-27?")[0]?.quote).toContain("$7,395");
+    for (const q of ["What is the lifetime limit on Pell Grants?", "Maximum Pell Grant for 2025-26", "maximum pell 2027-28", "How does Pell work?"]) expect([q, noticesFor(q).length]).toEqual([q, 0]);
+  });
+  test("asks for news", () => {
+    expect(asksWhatsNew("What are the latest rules on student loans?")).toBe(true);
+    expect(asksWhatsNew("What is professional judgment?")).toBe(false);
+  });
+});
+
+describe("general questions are not refused", () => {
+  test("aid paperwork and general rules pass, personal details do not", () => {
+    for (const q of ["Can a school use a tax return transcript or W-2 to verify income?", "How does the FAFSA bring in IRS tax information?", "Can I get Pell if I am enrolled less than half time?"]) expect([q, detectRefuse(q)]).toEqual([q, null]);
+    expect(asksGeneralRuleForSelf("Can I get Pell if I am enrolled less than half time?")).toBe(true);
+    for (const q of ["Can I get Pell if my SAI is 2500?", "Can I deduct tuition on my tax return?", "Will I get aid if my daughter transfers?", "Can I get a loan if my SSN is 123-45-6789?"]) expect([q, detectRefuse(q) !== null]).toEqual([q, true]);
+  });
+});

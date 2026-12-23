@@ -1,13 +1,15 @@
 import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
 
 function NotFoundComponent() {
   return (
     <>
       <title>Page not found | myproduct.life</title>
       <meta name="robots" content="noindex, follow" />
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="flex items-center justify-center bg-background px-4 py-24">
         <div className="max-w-md text-center">
           <h1 className="text-7xl font-bold text-foreground">404</h1>
           <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -40,13 +42,20 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Personal hub of Tirath Chhatriwala, Product Manager with 14+ years in EdTech, regulatory compliance, and higher education. Tools, strategy, and writing.",
+          "Free tools for federal student aid rules and loan limits, for students, families, and financial aid offices.",
       },
       { name: "author", content: "Tirath Chhatriwala" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "myproduct.life" },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -73,5 +82,13 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  return (
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <SiteHeader />
+      <div id="content" tabIndex={-1} className="flex-1 outline-none">
+        <Outlet />
+      </div>
+      <SiteFooter />
+    </div>
+  );
 }

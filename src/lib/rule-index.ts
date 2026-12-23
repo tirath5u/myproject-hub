@@ -1,0 +1,123 @@
+// Word search over official sections. Pure functions, shared by the build script and the server.
+export type RuleSource = { kind: "handbook" | "cfr" | "faq"; label: string; url: string };
+/** d: [source number, heading, length in words, CFR paragraph letter or ""]; p: word -> "section gap.count" pairs. */
+export type RuleIndex = { built: string; award_year: string; sources: RuleSource[]; d: [number, string, number, string][]; p: Record<string, string> };
+
+const SKIP = new Set("a an the of to in on for and or is are was be been what how does do did when who which why with by from about this that it its i my me we our you your can could should would will may must not no any all each if at into also only have has had many much new after count say find still available school schools student students there their they than then them such as".split(" "));
+const stem = (w: string) => { const s = w.replace(/(ations|ation|ions|ion|ings|ing|ments|ment|ed|es|s)$/, ""); return s.length >= 3 ? s : w; };
+export function words(s: string): string[] {
+  const t = s.toLowerCase()
+    .replace(/less[- ]than[- ]full[- ]time/g, "lessthanfulltime").replace(/half[- ]time/g, "halftime").replace(/full[- ]time/g, "fulltime")
+    .replace(/non[- ]?federal/g, "nonfederal").replace(/(\d),(\d)/g, "$1$2");
+  return (t.match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 1 && !SKIP.has(w)).map(stem);
+}
+
+/** Everyday words, and the words the official text uses for the same idea. */
+const ALSO: [RegExp, string][] = [
+  [/schedule of reductions|\bsor\b/i, "reducing annual loan limits less-than-full-time enrollment"],
+  [/less than full[- ]time/i, "less-than-full-time reduced annual loan limits"],
+  [/grad(uate)? plus/i, "direct plus loan graduate professional student"],
+  [/interim exception|grandfather|legacy/i, "interim exception expected time to credential loan limits"],
+  [/workforce/i, "eligible workforce program"],
+  [/\bsap\b/i, "satisfactory academic progress"],
+  [/verif(y|ication)/i, "verification acceptable documentation"],
+  [/\bsai\b/i, "student aid index"],
+  [/lifetime limit.*pell|pell.*lifetime|\bleu\b/i, "lifetime eligibility used"],
+  [/\bcod\b/i, "reporting disbursement cod 15 days"],
+  [/consumer information|disclos/i, "consumer information disclosure"],
+  [/\birs\b|tax information/i, "federal tax information fti direct data exchange"],
+  [/tax return|w-?2\b/i, "verification acceptable documentation tax return transcript"],
+  [/credit balance/i, "title iv credit balance 14 days"],
+  [/below half|less than half/i, "half-time enrollment grace period"],
+  [/repayment assistance|\brap\b/i, "repayment assistance plan"],
+  [/first[- ]time borrower|30[- ]days?/i, "first-year first-time borrower 30-day delayed disbursement"],
+  [/\bborrow\b/i, "annual loan limits"],
+  [/\bloans?\b.*\b\d+ (credits?|hours|units)\b|\b\d+ (credits?|hours|units)\b.*\bloans?\b/i, "half-time enrollment eligibility direct loan"],
+  [/withdraw|r2t4/i, "return of title iv funds withdrawal"],
+  [/\bcoa\b/i, "cost of attendance"],
+  [/\befc\b/i, "student aid index"],
+  [/too much (aid|money|loan)|over[- ]?award/i, "overaward overpayment"],
+  [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
+];
+
+// A section about a special case is not the general answer unless the question names that case.
+const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i];
+const CAMPUS_BASED = /campus[- ]based|perkins|fseog|work[- ]study|\bfws\b/i;
+
+export type RuleHit = { source: RuleSource; heading: string; paragraph: string; score: number };
+
+let postings: { of: RuleIndex; map: Map<string, [number, number][]> } | null = null;
+function open(ix: RuleIndex, w: string) {
+  if (postings?.of !== ix) postings = { of: ix, map: new Map() };
+  let list = postings.map.get(w);
+  if (!list) {
+    let at = 0;
+    const raw = Object.hasOwn(ix.p, w) ? ix.p[w] : "";
+    list = raw ? raw.split(" ").map((x) => { const [g, c] = x.split("."); at += parseInt(g, 36); return [at, c ? parseInt(c, 36) : 1] as [number, number]; }) : [];
+    postings.map.set(w, list);
+  }
+  return list;
+}
+
+export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] {
+  // Students say "drop out" and "pay back"; the rules say "withdraw" and "return".
+  const q = typed.replace(/\b(drop(s|ped|ping)? out|stop(s|ped)? attending)\b/gi, "student withdraws").replace(/\bpay back\b/gi, "return funds");
+  const asked = new Set(words(q));
+  const weights = new Map<string, number>([...asked].map((w) => [w, 1]));
+  for (const [re, more] of ALSO) if (re.test(q)) for (const w of words(more)) if (!weights.has(w)) weights.set(w, 0.6);
+  const n = ix.d.length;
+  const avg = ix.d.reduce((a, d) => a + d[2], 0) / n;
+  const scores = new Map<number, number>();
+  for (const [w, weight] of weights) {
+    const list = open(ix, w);
+    if (!list.length) continue;
+    const idf = Math.log(1 + (n - list.length + 0.5) / (list.length + 0.5));
+    for (const [i, tf] of list) scores.set(i, (scores.get(i) ?? 0) + (weight * idf * tf * 2.2) / (tf + 1.2 * (0.25 + (0.75 * ix.d[i][2]) / avg)));
+  }
+  const ranked = [...scores].map(([i, s]) => {
+    const head = new Set(words(ix.d[i][1]));
+    let bonus = 0, named = 0;
+    for (const [w, weight] of weights) if (head.has(w)) { named++; bonus += weight * Math.log(1 + n / open(ix, w).length); }
+    const [src, heading] = ix.d[i];
+    const narrow = SPECIAL.some((re) => re.test(heading) && !re.test(q))
+      || (/\/vol6\/|section-67[456]\./.test(ix.sources[src].url) && !CAMPUS_BASED.test(q));
+    return { i, score: (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1) };
+  }).sort((a, b) => b.score - a.score);
+  // The best section must hold enough of what the visitor typed (rare words count more), or nothing is shown.
+  if (!asked.size || !ranked.length) return [];
+  if (!ALSO.some(([re]) => re.test(q))) {
+    const rarity = (w: string) => Math.log(1 + n / Math.max(1, open(ix, w).length));
+    const all = [...asked].reduce((a, w) => a + rarity(w), 0);
+    const held = [...asked].filter((w) => open(ix, w).some(([i]) => i === ranked[0].i)).reduce((a, w) => a + rarity(w), 0);
+    if (held / all < 0.4) return [];
+  }
+  const out: RuleHit[] = [];
+  const perSource = new Map<number, number>();
+  for (const { i, score } of ranked) {
+    if (out.length >= limit || score < ranked[0].score * 0.45) break;
+    const [s, heading, , paragraph] = ix.d[i];
+    if ((perSource.get(s) ?? 0) >= 2) continue;
+    perSource.set(s, (perSource.get(s) ?? 0) + 1);
+    out.push({ source: ix.sources[s], heading, paragraph, score: Math.round(score * 10) / 10 });
+  }
+  return out;
+}
+
+/** The lettered paragraph of a regulation: (a), (b), ... in order. */
+export function letteredParagraphs(full: string) {
+  const groups: { letter: string; text: string }[] = [];
+  let next = "a";
+  for (const p of full.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
+    const m = p.match(/^\(([a-z])\)/);
+    // "(i)" after "(h)" is the letter only when a "(2)"-style or "(j)" paragraph follows it, so it is kept with (h).
+    if (m && m[1] === next) { groups.push({ letter: next, text: p }); next = String.fromCharCode(next.charCodeAt(0) + 1); }
+    else if (groups.length) groups[groups.length - 1].text += `\n\n${p}`;
+  }
+  return groups;
+}
+export function paragraphText(full: string, letter: string): string | null {
+  const groups = letteredParagraphs(full);
+  const i = groups.findIndex((g) => g.letter === letter);
+  if (i < 0) return null;
+  return groups[i].text + (letter === "h" && groups[i + 1] ? `\n\n${groups[i + 1].text}` : "");
+}
