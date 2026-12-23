@@ -41,6 +41,10 @@ describe("reduced annual loan limits, Volume 8", () => {
     expect(first("Does the schedule of reductions apply to clock hour programs?")).toContain("Academic Calendar Programs");
     expect(first("Is the reduction required for nonterm programs?")).toContain("Academic Calendar Programs");
     expect(first("What if a student drops all classes?")).toContain("668.22");
+    expect(first("What is the aggregate loan limit for professional students?")).toMatch(/Aggregate Loan Limits.*July 1, 2026|685\.203\(?/);
+    expect(top("Which programs count as professional degree programs?")).toMatch(/Annual Loan Limit for Graduate and Professional|685\.102/);
+    expect(top("How many days does a school have to report disbursements to COD?")).toMatch(/690\.83|Prompt Disbursement|Internal Reconciliation/);
+    expect(top("What happens to my loans if I drop below half time?")).toContain("685.207");
     expect(first("Does Pell get recalculated if enrollment changes?")).toMatch(/Volume [79]/);
   });
   test("everyday wording reaches Volume 8 or ED's FAQ", () => {
