@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CreditBar } from "@/components/site/CreditBar";
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: "https://myproduct.life/og-image.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Ask Regs: Cited federal student aid answers" },
+      { property: "og:image:alt", content: "myproduct.life: free tools for federal student aid rules and loan limits" },
       { name: "twitter:image", content: "https://myproduct.life/og-image.png" },
-      { name: "twitter:image:alt", content: "Ask Regs: Cited federal student aid answers" },
+      { name: "twitter:image:alt", content: "myproduct.life: free tools for federal student aid rules and loan limits" },
     ],
     links: [{ rel: "canonical", href: "https://myproduct.life/" }],
   }),
@@ -51,6 +51,7 @@ const AI_TOOLS: Item[] = [
 /** Newest first. Update this list when something ships. */
 export const NEWS: { date: string; iso: string; text: string; href: string }[] = [
   { date: "December 23", iso: "2026-12-23", text: "Ask Ed answers questions about reduced loan limits, with the math and the source.", href: `${SOR}/ask` },
+  { date: "December 23", iso: "2026-12-23", text: "Ask Regs is now Query Reg, and it searches the whole 2026-27 FSA Handbook.", href: "https://myproduct.life/query-reg" },
   { date: "December 23", iso: "2026-12-23", text: "Aid Rule Watch adds 12 recent federal notices and their deadlines.", href: `${SOR}/updates` },
   { date: "December 22", iso: "2026-12-22", text: "Aid offices can choose the FAQ or Handbook method for a reduced Grad PLUS loan.", href: `${SOR}/changes` },
   { date: "December 19", iso: "2026-12-19", text: "The bulk calculator handles a whole list of students from one file.", href: `${SOR}/bulk` },
@@ -83,21 +84,25 @@ function Rows({ items }: { items: Item[] }) {
 
 function RegsBox() {
   const navigate = useNavigate();
-  const [q, setQ] = useState("");
+  const box = useRef<HTMLInputElement>(null);
+  // Until the page is ready, a click would reload it and lose the question.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   return (
     <form
       className="mt-5"
       onSubmit={(e) => {
         e.preventDefault();
-        if (q.trim().length >= 2) holdQuestion(q.trim());
-        void navigate({ to: "/ask-regs" });
+        const q = box.current?.value.trim() ?? "";
+        if (q.length >= 2) holdQuestion(q);
+        void navigate({ to: "/query-reg" });
       }}
     >
       <label htmlFor="regs-q" className="font-semibold">Your question or a section number</label>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-        <input id="regs-q" value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} autoComplete="off"
+        <input id="regs-q" ref={box} maxLength={500} autoComplete="off"
           className={`h-12 min-w-0 shrink-0 sm:flex-1 sm:shrink rounded-md border border-[#7c8698] bg-background px-3 text-[17px] ${focus}`} />
-        <button type="submit" className={`h-12 rounded-md bg-primary px-5 text-[17px] font-bold text-primary-foreground hover:bg-[#7a272f] ${focus}`}>Find the rule</button>
+        <button type="submit" disabled={!ready} className={`h-12 rounded-md bg-primary px-5 text-[17px] font-bold text-primary-foreground hover:bg-[#7a272f] ${focus}`}>Find the rule</button>
       </div>
     </form>
   );
@@ -124,8 +129,8 @@ function HomePage() {
             <img src="/ed/ed.webp" alt="" width={190} height={235} className="h-40 w-auto self-end pr-3 sm:h-52" />
           </div>
           <div className="rounded-lg border border-[#7c8698] p-6">
-            <h2 className={h2}>Ask Regs</h2>
-            <p className="mt-2 max-w-[56ch]">Search the wider aid rules, from Pell to withdrawals. You get the official words and a link to them.</p>
+            <h2 className={h2}>Query Reg</h2>
+            <p className="mt-2 max-w-[56ch]">Search the regulations and the 2026-27 FSA Handbook, from Pell to reduced loan limits. You get the official words and a link to them.</p>
             <RegsBox />
           </div>
         </div>

@@ -1,4 +1,4 @@
-/** Carries a question from the main page to Ask Regs without putting it in the address. */
+/** Carries a question from the main page to Query Reg without putting it in the address. */
 const KEY = "ask-regs-question";
 export function holdQuestion(q: string) {
   try { sessionStorage.setItem(KEY, q.slice(0, 500)); } catch { /* storage unavailable */ }

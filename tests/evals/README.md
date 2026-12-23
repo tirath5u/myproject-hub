@@ -1,6 +1,6 @@
-# Ask Regs evaluation runner
+# Query Reg evaluation runner
 
-A dependency-free Node.js runner that posts questions to an Ask Regs lookup endpoint and checks each response against a reviewed routing or refusal expectation. It checks routing, citations, labels, and refusals. It does **not** grade whether an answer is correct or complete.
+A dependency-free Node.js runner that posts questions to an Query Reg lookup endpoint and checks each response against a reviewed routing or refusal expectation. It checks routing, citations, labels, and refusals. It does **not** grade whether an answer is correct or complete.
 
 ## Run
 

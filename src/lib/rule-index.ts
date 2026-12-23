@@ -16,6 +16,8 @@ export function words(s: string): string[] {
 const ALSO: [RegExp, string][] = [
   [/schedule of reductions|\bsor\b/i, "reducing annual loan limits less-than-full-time enrollment"],
   [/less than full[- ]time/i, "less-than-full-time reduced annual loan limits"],
+  [/\breduc\w*\b[^?]*\bloans?\b|\bloans?\b[^?]*\breduc\w*/i, "reducing annual loan limits less-than-full-time"],
+  [/\b(split|divid\w+|spread)\b|between (the )?(terms|semesters)/i, "disbursement equal proportional uneven payment period"],
   [/grad(uate)? plus/i, "direct plus loan graduate professional student"],
   [/interim exception|grandfather|legacy/i, "interim exception expected time to credential loan limits"],
   [/workforce/i, "eligible workforce program"],

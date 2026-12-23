@@ -1,5 +1,5 @@
 // Owner-only AI explanation (pure helpers, no `@/` imports, no network) — unit-tested.
-// The model may only restate the sources Ask Regs already cited; every point must cite a source id,
+// The model may only restate the sources Query Reg already cited; every point must cite a source id,
 // and the reply is rejected if it cites an unknown source or states a dollar amount the sources don't show
 // outside fictional examples.
 

@@ -8,14 +8,14 @@ const BASE_URL = "https://myproduct.life";
 // Hardcoded because git history is not available in the build. Change the date
 // when the page changes.
 const HOME_LAST_UPDATED = "2026-12-23";
-const ASK_REGS_LAST_UPDATED = "2026-12-23";
+const QUERY_REG_LAST_UPDATED = "2026-12-23";
 // New page, first added on this date.
 const MCP_LAST_UPDATED = "2026-12-23";
 
 // One entry per public page. Add guide pages here as they are created.
 export const entries: { path: string; lastmod: string }[] = [
   { path: "/", lastmod: HOME_LAST_UPDATED },
-  { path: "/ask-regs", lastmod: ASK_REGS_LAST_UPDATED },
+  { path: "/query-reg", lastmod: QUERY_REG_LAST_UPDATED },
   { path: "/mcp", lastmod: MCP_LAST_UPDATED },
 ];
 

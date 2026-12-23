@@ -1,4 +1,4 @@
-// Server-only: owner-only AI explanation of what Ask Regs cited. Runs the normal lookup, then asks a model
+// Server-only: owner-only AI explanation of what Query Reg cited. Runs the normal lookup, then asks a model
 // (Lovable AI gateway) to explain ONLY those sources, and returns the explanation only if it passes
 // checkExplanation(). One retry with the problems listed; otherwise nothing is shown.
 import { lookup } from "@/lib/ed-source-desk.server";
@@ -56,7 +56,7 @@ type Prepared = { stop: Stop } | { r: LookupResult; sources: ExplainSource[]; no
 async function sourcesFor(q: string, includeStaged: boolean): Promise<Prepared> {
   const r = (await lookup({ q }, { includeStaged })) as LookupResult;
   if (!r.ok) return { stop: { ok: false, status: 502, error: "The lookup failed, so there is nothing to explain.", lookup_mode: r.mode ?? null } };
-  if (r.refuse) return { stop: { ok: true, status: 200, explanation: null, reason: "This question is one Ask Regs refuses, so it is not explained.", lookup_mode: r.mode } };
+  if (r.refuse) return { stop: { ok: true, status: 200, explanation: null, reason: "This question is one Query Reg refuses, so it is not explained.", lookup_mode: r.mode } };
   const amountQuestion = asksPellAmount(q);
   // Amount questions with no cited answer: the official-amount notice says it all; don't spend a model call.
   if (amountQuestion && r.mode === "no-confident-cite")

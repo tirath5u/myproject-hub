@@ -7,11 +7,11 @@ const all = [...NAV.flatMap((e) => ("href" in e ? [e] : e.sections.flatMap((s) =
 
 describe("shared menu", () => {
   test("has the same order as sor.myproduct.life", () => {
-    expect(NAV.map((e) => e.label)).toEqual(["Ask Ed", "Ask Regs", "Calculators", "Rules and guides", "AI and developers", "About"]);
+    expect(NAV.map((e) => e.label)).toEqual(["Ask Ed", "Query Reg", "Calculators", "Rules and guides", "AI and developers", "About"]);
   });
   test("every address on this site is a real page", () => {
     const here = all.filter((l) => l.href.startsWith(HUB)).map((l) => l.href.slice(HUB.length));
-    for (const p of here) expect(["/ask-regs", "/mcp"]).toContain(p);
+    for (const p of here) expect(["/query-reg", "/mcp"]).toContain(p);
     for (const l of all) expect(l.href).toMatch(/^https:\/\//);
   });
   test("news is newest first", () => {

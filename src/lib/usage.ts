@@ -1,4 +1,4 @@
-// Monitoring, daily caps and feedback for Ask Regs (pure helpers, no `@/` imports, no network) — unit-tested.
+// Monitoring, daily caps and feedback for Query Reg (pure helpers, no `@/` imports, no network) — unit-tested.
 
 export type UsageKind = "lookup" | "explain" | "compare";
 export type UsageRow = {
@@ -24,7 +24,7 @@ export function capsFrom(env: Record<string, string | undefined>): Caps {
 }
 export const startOfUtcDay = (now: Date) => new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
 
-export const LOOKUP_CAP_MESSAGE = "Ask Regs has reached today's lookup limit. Please try again tomorrow (limits reset at midnight UTC).";
+export const LOOKUP_CAP_MESSAGE = "Query Reg has reached today's lookup limit. Please try again tomorrow (limits reset at midnight UTC).";
 export const AI_CAP_MESSAGE = "Today's AI token budget is used up, so no explanation was written. It resets at midnight UTC.";
 
 const median = (xs: number[]) => percentile(xs, 0.5);

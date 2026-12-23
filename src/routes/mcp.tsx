@@ -147,8 +147,8 @@ function McpPage() {
       </Section>
 
       <Section title="Prefer to just ask here?">
-        <Link to="/ask-regs" className="block rounded-lg border border-[#7c8698] p-6 hover:bg-muted">
-          <h3 className="font-extrabold text-lg mb-2">Ask Regs</h3>
+        <Link to="/query-reg" className="block rounded-lg border border-[#7c8698] p-6 hover:bg-muted">
+          <h3 className="font-extrabold text-lg mb-2">Query Reg</h3>
           <p className="text-[16px]">Search the federal student aid rules here, with nothing to install.</p>
           <span className="text-[16px] font-semibold text-accent mt-3 inline-block">Ask a question</span>
         </Link>

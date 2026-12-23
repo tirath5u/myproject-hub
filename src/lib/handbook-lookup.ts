@@ -1,4 +1,4 @@
-// Pure helpers for handbook passages in Ask Regs (no `@/` imports, no network) — unit-tested.
+// Pure helpers for handbook passages in Query Reg (no `@/` imports, no network) — unit-tested.
 
 /** Sections are identified by document version + heading, never heading alone ("Introduction" exists in several chapters). */
 export const sectionKey = (r: { document_version_key: string; heading: string }) => `${r.document_version_key}\u0000${r.heading}`;
@@ -21,7 +21,7 @@ export const textHasFictionalNote = (text: string) => /\bfictional\b[^.]*\b(maxi
 export const FICTIONAL_WARNING =
   "Fictional amounts: handbook examples use made-up maximum and minimum Pell Grant amounts for illustration. Don't use them for packaging; the official amounts for the award year are published separately.";
 export const OFFICIAL_AMOUNT_NOTICE =
-  "Ask Regs doesn't state the official maximum or minimum Pell Grant amount. Official amounts are published separately by the Department of Education for each award year (for example, in its Pell payment and disbursement schedules). The handbook's worked examples use made-up amounts, so they are never shown as the answer.";
+  "Query Reg doesn't state the official maximum or minimum Pell Grant amount. Official amounts are published separately by the Department of Education for each award year (for example, in its Pell payment and disbursement schedules). The handbook's worked examples use made-up amounts, so they are never shown as the answer.";
 
 /** Questions asking for the actual maximum or minimum Pell amount (not eligibility for it). */
 export function asksPellAmount(q: string) {

@@ -1,4 +1,4 @@
-// Server-only lookup logic for Ask Regs (ED Source Desk). Ported from cite.py contract.
+// Server-only lookup logic for Query Reg (ED Source Desk). Ported from cite.py contract.
 import {
   FICTIONAL_WARNING, OFFICIAL_AMOUNT_NOTICE, asksPellAmount, chapterOf, coverageText, chapterTitleWords, headingIsExample, isTopicTerm, lookNext, numberedVariants, offProgram, programsIn, sectionKey, textHasFictionalNote, wordAssistedNote,
 } from "@/lib/handbook-lookup";
@@ -6,7 +6,7 @@ import { asksWhatsNew } from "@/data/ed-source-desk/notices";
 import { findRules, excerpt } from "@/lib/rule-finder.server";
 import { letteredParagraphs, paragraphText } from "@/lib/rule-index";
 const MAX_TEXT = 30_000;
-const UA = "myproduct.life ED Source Desk (+https://myproduct.life/ask-regs)";
+const UA = "myproduct.life ED Source Desk (+https://myproduct.life/query-reg)";
 
 export type LookupInput =
   | { q: string }

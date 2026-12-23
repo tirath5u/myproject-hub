@@ -13,7 +13,7 @@ type Page = { sections: Map<string, string>; last_modified: string | null };
 const pages = new Map<string, { at: number; page: Promise<Page> }>();
 
 async function readPage(url: string): Promise<Page> {
-  const res = await fetch(url, { headers: { "User-Agent": "myproduct.life rule lookup (+https://myproduct.life/ask-regs)" }, signal: AbortSignal.timeout(WAIT_MS) });
+  const res = await fetch(url, { headers: { "User-Agent": "myproduct.life rule lookup (+https://myproduct.life/query-reg)" }, signal: AbortSignal.timeout(WAIT_MS) });
   if (!res.ok) throw new Error(`${new URL(url).host} returned ${res.status}`);
   const parsed = parseChapter(await res.text());
   const sections = new Map<string, string>();

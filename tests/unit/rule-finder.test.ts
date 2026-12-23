@@ -30,6 +30,16 @@ describe("rule search", () => {
   });
 });
 
+describe("reduced annual loan limits, Volume 8", () => {
+  test("covers all seven chapters", () => {
+    for (let ch = 1; ch <= 7; ch++) expect(ix.sources.some((s) => s.label.endsWith(`Volume 8, Chapter ${ch}`))).toBe(true);
+  });
+  test("everyday wording reaches Volume 8 or ED's FAQ", () => {
+    for (const q of ["What is the schedule of reductions?", "How is the reduced loan split between terms?", "Does SOR apply to Parent PLUS?", "Does SOR apply to clock hour programs?", "Is Grad PLUS reduced for less than full time enrollment?", "Does summer count in the reduced annual loan limit?"])
+      expect([q, /Volume 8, Chapter 4|Reduced annual loan limits/.test(top(q))]).toEqual([q, true]);
+  });
+});
+
 describe("the right paragraph", () => {
   const section = "§ 1 Title\n\n(a) First.\n\n(1) One.\n\n(b) Second.\n\n(c) C\n\n(d) D\n\n(e) E\n\n(f) F\n\n(g) G\n\n(h) Credit balance.\n\n(i) no later than 14 days\n\n(j) J";
   test("keeps the list under (h) with (h)", () => {
