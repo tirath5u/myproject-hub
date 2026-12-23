@@ -34,6 +34,15 @@ describe("reduced annual loan limits, Volume 8", () => {
   test("covers all seven chapters", () => {
     for (let ch = 1; ch <= 7; ch++) expect(ix.sources.some((s) => s.label.endsWith(`Volume 8, Chapter ${ch}`))).toBe(true);
   });
+  test("puts the section that answers the question first", () => {
+    const first = (q: string) => { const h = searchRules(ix, q, 1)[0]; return `${h?.source.label} ${h?.heading}`; };
+    expect(first("What if the student is less than half time in one term?")).toMatch(/Reduced annual loan limits.*8\. How do the existing awarding and disbursement rules/);
+    expect(first("Do I need to return loan funds if a student drops below full time?")).toContain("Effect of Grades and Enrollment Changes");
+    expect(first("Does the schedule of reductions apply to clock hour programs?")).toContain("Academic Calendar Programs");
+    expect(first("Is the reduction required for nonterm programs?")).toContain("Academic Calendar Programs");
+    expect(first("What if a student drops all classes?")).toContain("668.22");
+    expect(first("Does Pell get recalculated if enrollment changes?")).toMatch(/Volume [79]/);
+  });
   test("everyday wording reaches Volume 8 or ED's FAQ", () => {
     for (const q of ["What is the schedule of reductions?", "How is the reduced loan split between terms?", "Does SOR apply to Parent PLUS?", "Does SOR apply to clock hour programs?", "Is Grad PLUS reduced for less than full time enrollment?", "Does summer count in the reduced annual loan limit?"])
       expect([q, /Volume 8, Chapter 4|Reduced annual loan limits/.test(top(q))]).toEqual([q, true]);

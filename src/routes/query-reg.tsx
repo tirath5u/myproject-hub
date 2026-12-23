@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { QuestionBox } from "@/components/QuestionBox";
 import { isForEd, takeQuestion } from "@/lib/pendingQuestion";
 import { withHubUtm } from "@/lib/sorLink";
 
@@ -71,7 +72,7 @@ const day = (value: string) => new Intl.DateTimeFormat("en-US", { year: "numeric
 function QueryRegPage() {
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(false);
-  const box = useRef<HTMLInputElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
   // Until the page is ready, a click would reload it and lose the question.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
@@ -133,9 +134,8 @@ function QueryRegPage() {
       >
         <label htmlFor="q" className="font-semibold">Your question or a section number</label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-          <input id="q" ref={box} value={q} onChange={(e) => setQ(e.target.value)} maxLength={500} autoComplete="off" aria-describedby="q-note"
-            className={`h-13 min-w-0 shrink-0 sm:flex-1 sm:shrink rounded-md border border-[#7c8698] bg-background px-4 text-lg ${focus}`} />
-          <button type="submit" disabled={loading || !ready} className={`h-13 rounded-md bg-primary px-6 text-lg font-bold text-primary-foreground hover:bg-[#7a272f] disabled:opacity-70 ${focus}`}>
+          <QuestionBox id="q" ref={box} value={q} onChange={(e) => setQ(e.target.value)} placeholder=" " aria-describedby="q-note" className="px-4 py-3 text-lg leading-7" />
+          <button type="submit" disabled={loading || !ready} className={`h-13 shrink-0 rounded-md bg-primary px-6 text-lg font-bold text-primary-foreground hover:bg-[#7a272f] disabled:opacity-70 ${focus}`}>
             {loading ? "Looking..." : "Find the rule"}
           </button>
         </div>
