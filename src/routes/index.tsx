@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CreditBar } from "@/components/site/CreditBar";
+import { QuestionBox } from "@/components/QuestionBox";
 import { holdQuestion } from "@/lib/pendingQuestion";
 import { withHubUtm } from "@/lib/sorLink";
 
@@ -22,12 +23,12 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
-      { property: "og:image", content: "https://myproduct.life/og-image.png" },
+      { property: "og:image", content: "https://myproduct.life/share-ed.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "myproduct.life: free tools for federal student aid rules and loan limits" },
-      { name: "twitter:image", content: "https://myproduct.life/og-image.png" },
-      { name: "twitter:image:alt", content: "myproduct.life: free tools for federal student aid rules and loan limits" },
+      { property: "og:image:alt", content: "Ed the hedgehog in a navy suit, with the words: Get a straight answer about federal student aid" },
+      { name: "twitter:image", content: "https://myproduct.life/share-ed.png" },
+      { name: "twitter:image:alt", content: "Ed the hedgehog in a navy suit, with the words: Get a straight answer about federal student aid" },
     ],
     links: [{ rel: "canonical", href: "https://myproduct.life/" }],
   }),
@@ -84,7 +85,7 @@ function Rows({ items }: { items: Item[] }) {
 
 function RegsBox() {
   const navigate = useNavigate();
-  const box = useRef<HTMLInputElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
   // Until the page is ready, a click would reload it and lose the question.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
@@ -100,9 +101,8 @@ function RegsBox() {
     >
       <label htmlFor="regs-q" className="font-semibold">Your question or a section number</label>
       <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-        <input id="regs-q" ref={box} maxLength={500} autoComplete="off"
-          className={`h-12 min-w-0 shrink-0 sm:flex-1 sm:shrink rounded-md border border-[#7c8698] bg-background px-3 text-[17px] ${focus}`} />
-        <button type="submit" disabled={!ready} className={`h-12 rounded-md bg-primary px-5 text-[17px] font-bold text-primary-foreground hover:bg-[#7a272f] ${focus}`}>Find the rule</button>
+        <QuestionBox id="regs-q" ref={box} placeholder=" " className="px-3 py-3 text-[17px] leading-[26px]" />
+        <button type="submit" disabled={!ready} className={`h-13 shrink-0 rounded-md bg-primary px-5 text-[17px] font-bold text-primary-foreground hover:bg-[#7a272f] ${focus}`}>Find the rule</button>
       </div>
     </form>
   );

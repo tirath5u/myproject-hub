@@ -189,3 +189,19 @@ h1, h2, h3 {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* The question box opens to about three lines when someone clicks it or has typed in it. */
+.question-box {
+  height: auto;
+  min-height: 3.25rem;
+  max-height: 16rem;
+  field-sizing: content;
+  transition: min-height 0.18s ease;
+}
+.question-box:focus,
+.question-box:not(:placeholder-shown) {
+  min-height: 7rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .question-box { transition: none; }
+}
