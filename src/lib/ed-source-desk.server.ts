@@ -155,7 +155,8 @@ function namesPerson(q: string) {
 const AID_PAPERWORK = /\b(verif\w*|fafsa|isir|sai|student aid index|data exchange|fti|transcript|documentation|conflicting information|professional judgment)\b/i;
 const OWN_TAXES = /\b(deduct\w*|tax credit|file (my|his|her|their|our) taxes|tax advice)\b|\b(my|his|her|their|our|i|we)\b[^?.]{0,60}\b(1040|tax return|w-?2|taxes)\b/i;
 // "Can I get Pell if I am less than half time?" asks for the general rule, unless it gives personal facts.
-const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?)\b/i;
+// "If I drop my classes, do I pay back Pell?" is the same question the other way round.
+const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?)\b|^\s*if\s+i\b[^?]*\b(do|can|will|would|could|am)\s+i\b/i;
 const PERSONAL_FACTS = /\b(my|our)\s+(daughter|son|child|kid|wife|husband|spouse|dependent)\b|\bi'?m\s+incarcerated\b|\$\s?\d|\b(isir|sai|efc)\b[^?]{0,20}(is|=|of)\s*-?\d|\b\d{3}-?\d{2}-?\d{4}\b/i;
 /** The visitor asked about their own case in general terms: show the general rule and say who decides. */
 export const asksGeneralRuleForSelf = (q: string) => GENERAL_IF.test(q) && !PERSONAL_FACTS.test(q);

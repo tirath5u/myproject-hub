@@ -33,6 +33,11 @@ const ALSO: [RegExp, string][] = [
   [/professional (degree|program)|(count|qualif)\w* as professional/i, "annual loan limit graduate professional students definition"],
   [/\bloans?\b[^?]*(below|less than|under) half[- ]time/i, "obligation repay grace period direct loan"],
   [/lifetime limit[^?]*pell/i, "duration of eligibility"],
+  [/\bpell\b[^?]*\b(cut|less|part|credits?|reduc\w*)\b|\bcredits?\b[^?]*\bpell\b/i, "pell grant enrollment intensity term-based programs"],
+  [/\bwarning\b|\bgpa\b/i, "financial aid warning status satisfactory academic progress"],
+  [/verif\w*[^?]*\b(don'?t|do not|didn'?t|never|fail\w*|refuse\w*|miss\w*)\b/i, "deadlines failure to submit documentation consequences failing provide"],
+  [/credit balance[^?]*\b(deadline|days|when|how long|time)\b|\b(deadline|days|when|how long)\b[^?]*credit balance/i, "disbursing funds title iv hea credit balances paying"],
+  [/\b(authority|regulation|cfr)\b[^?]*\bloan/i, "additional rules loan limits less than full-time enrollment"],
   [/consumer information|disclos/i, "consumer information disclosure"],
   [/\birs\b|tax information/i, "federal tax information fti direct data exchange"],
   [/tax return|w-?2\b/i, "verification acceptable documentation tax return transcript"],
@@ -50,7 +55,7 @@ const ALSO: [RegExp, string][] = [
 ];
 
 // A section about a special case is not the general answer unless the question names that case.
-const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i];
+const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i, /test-based/i];
 const CAMPUS_BASED = /campus[- ]based|perkins|fseog|work[- ]study|\bfws\b/i;
 
 export type RuleHit = { source: RuleSource; heading: string; paragraph: string; score: number };
@@ -91,7 +96,9 @@ export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] 
     const [src, heading] = ix.d[i];
     const narrow = SPECIAL.some((re) => re.test(heading) && !re.test(q))
       || (/\/vol6\/|section-67[456]\./.test(ix.sources[src].url) && !CAMPUS_BASED.test(q));
-    return { i, score: (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1) };
+    return { i, score: (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1)
+      // Someone who asks for the regulation should see the regulation.
+      * (/\b(regulat\w+ (authority|citation)|cfr|which regulation)\b/i.test(q) && ix.sources[src].kind === "cfr" ? 1.4 : 1) };
   }).sort((a, b) => b.score - a.score);
   // The best section must hold enough of what the visitor typed (rare words count more), or nothing is shown.
   if (!asked.size || !ranked.length) return [];

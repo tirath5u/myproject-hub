@@ -30,6 +30,17 @@ describe("rule search", () => {
   });
 });
 
+describe("general questions a student asks about themselves", () => {
+  test("an if-question gets the general rule", () => {
+    for (const q of ["if i only take 6 credits do i still get part of my pell grant", "If I drop all my classes do I have to pay back my loans?"]) {
+      expect([q, detectRefuse(q), asksGeneralRuleForSelf(q)]).toEqual([q, null, true]);
+    }
+  });
+  test("personal facts and other people are still refused", () => {
+    for (const q of ["If my son drops a class do I lose my loan", "if i have an SAI of 1200 can i get my pell", "If I drop out do I repay my loan of $3,000", "Will I get my Pell Grant?"]) expect([q, detectRefuse(q)]).toEqual([q, "student-specific"]);
+  });
+});
+
 describe("reduced annual loan limits, Volume 8", () => {
   test("covers all seven chapters", () => {
     for (let ch = 1; ch <= 7; ch++) expect(ix.sources.some((s) => s.label.endsWith(`Volume 8, Chapter ${ch}`))).toBe(true);
@@ -45,6 +56,12 @@ describe("reduced annual loan limits, Volume 8", () => {
     expect(top("Which programs count as professional degree programs?")).toMatch(/Annual Loan Limit for Graduate and Professional|685\.102/);
     expect(top("How many days does a school have to report disbursements to COD?")).toMatch(/690\.83|Prompt Disbursement|Internal Reconciliation/);
     expect(top("What happens to my loans if I drop below half time?")).toContain("685.207");
+    // From an independent test on 2026-12-23.
+    expect(first("if i only take 6 credits instead of full time do i still get part of my pell grant and how is it cut")).toContain("Enrollment Intensity for Term-Based");
+    expect(first("my gpa fell below 2.0 and i got put on financial aid warning, can i still get aid next semester or do i have to appeal")).toContain("Financial Aid Warning Status");
+    expect(first("why did the school pick me for verification and what happens if my parents dont send their tax papers")).toMatch(/failing to provide documentation|Failure to Submit/);
+    expect(first("if i drop all my classes halfway through the semester do i have to pay back my pell grant and loans")).toContain("668.22");
+    expect(top("Where is the regulatory authority for reducing Direct Loan annual limits for less-than-full-time enrollment?")).toContain("685.203(m)");
     expect(first("Does Pell get recalculated if enrollment changes?")).toMatch(/Volume [79]/);
   });
   test("everyday wording reaches Volume 8 or ED's FAQ", () => {
