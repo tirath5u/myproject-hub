@@ -8,7 +8,7 @@ import {
   chapterContentHash, chapterKeyPrefix, checkChapter, citationRef, documentVersionKey, findLink, parseChapter, sha256Hex,
 } from "@/lib/handbook-parse";
 
-const UA = "myproduct.life ED Source Desk (+https://myproduct.life/ask-regs)";
+const UA = "myproduct.life ED Source Desk (+https://myproduct.life/query-reg)";
 const EMBED_MODEL = "google/gemini-embedding-2";
 const EMBED_DIMS = 3072;
 const EMBED_BATCH = 16;

@@ -1,18 +1,18 @@
-# myproject-hub: Ask Regs (ED Source Desk) + PM portfolio
+# myproject-hub: Query Reg (ED Source Desk) + PM portfolio
 
-A grounded regulation lookup for U.S. federal student aid, built and governed like a real AI product: retrieval over generation, verified citations, rule-based refusals, and an eval suite with human review. This repo is also my product portfolio homepage. Live: [myproduct.life/ask-regs](https://myproduct.life/ask-regs)
+A grounded regulation lookup for U.S. federal student aid, built and governed like a real AI product: retrieval over generation, verified citations, rule-based refusals, and an eval suite with human review. This repo is also my product portfolio homepage. Live: [myproduct.life/query-reg](https://myproduct.life/query-reg)
 
-> The repo name is historical. Think of this as two things in one codebase: **Ask Regs**, the product, and **myproduct.life**, the portfolio site it ships on.
+> The repo name is historical. Think of this as two things in one codebase: **Query Reg**, the product, and **myproduct.life**, the portfolio site it ships on.
 
 ## The problem
 
 Financial aid administrators and students make high-stakes decisions from federal regulation: Pell eligibility, loan limits, satisfactory academic progress. General-purpose AI chatbots answer these questions fluently and unreliably, inventing citations or blending award years. In a compliance domain, a confident wrong answer is worse than no answer.
 
-Ask Regs ("ED Source Desk") takes the opposite position: **cite the official text, or refuse.** It answers from eCFR, the Federal Register, Regulations.gov, and the current FSA Handbook, quoting passages verbatim with a link to the exact passage on the official page. When it cannot support an answer, it says so and explains what it checked.
+Query Reg ("ED Source Desk") takes the opposite position: **cite the official text, or refuse.** It answers from eCFR, the Federal Register, Regulations.gov, and the current FSA Handbook, quoting passages verbatim with a link to the exact passage on the official page. When it cannot support an answer, it says so and explains what it checked.
 
 ## The product
 
-- **Public lookup** (`/ask-regs`): no login, no tracking of who you are. Type a plain-language question, get the official citation, the verbatim excerpt, and the official link. Every result is labeled honestly: answer, partial answer, or related reading.
+- **Public lookup** (`/query-reg`): no login, no tracking of who you are. Type a plain-language question, get the official citation, the verbatim excerpt, and the official link. Every result is labeled honestly: answer, partial answer, or related reading.
 - **Refusals as a feature**: student-specific eligibility questions, individual tax advice, private membership content, and vendor-internal setup are refused by rules in code, not by vibes. Personal identifiers (SSN-shaped numbers, pasted ISIR data) are refused and never stored.
 - **Award-year discipline**: the tool answers for the current award year (2026-27). Prior-year material is stored but excluded, so answers never mix award years.
 - **Owner-only AI explanation**: a plain-English explanation layer exists but is deliberately not public. It is token-gated, runs server-side, and every bullet must cite a source ID; a draft that cites an unknown source, leaves a claim uncited, or states a dollar amount found only in fictional handbook examples is discarded.
@@ -92,7 +92,7 @@ Full evidence trail: [`docs/ed-source-desk/AI-EVIDENCE-LOG.md`](docs/ed-source-d
 ## Repo map
 
 ```
-src/routes/ask-regs.tsx          Public Ask Regs page
+src/routes/query-reg.tsx          Public Query Reg page
 src/routes/index.tsx             Portfolio homepage
 src/routes/mcp.tsx               Connect your AI page
 src/routes/api/ed-source-desk/
@@ -124,11 +124,11 @@ Plainly: I defined the product, wrote or approved the requirements, reviewed res
 
 ## Status and roadmap
 
-Live at [myproduct.life/ask-regs](https://myproduct.life/ask-regs). Current award year: 2026-27. Handbook coverage: FSA Handbook Vol 3 Ch 1 and Vol 7 Ch 1-6 (Pell Grants), expanding chapter by chapter through the staged import pipeline. The initial real-user pilot with financial aid colleagues began on 2026-10-02. Current expansion is deliberately narrow: cited, source-bound tools for specific compliance questions, with known gaps stated rather than filled by generation.
+Live at [myproduct.life/query-reg](https://myproduct.life/query-reg). Current award year: 2026-27. The rule finder covers the whole 2026-27 FSA Handbook, eight 34 CFR parts and three ED FAQs, and reads the text live. The older staged import holds Vol 3 Ch 1 and Vol 7 Ch 1-6. The initial real-user pilot with financial aid colleagues began on 2026-10-02. Current expansion is deliberately narrow: cited, source-bound tools for specific compliance questions, with known gaps stated rather than filled by generation.
 
 ## Related
 
-- **Project SOR** ([tirath5u/project-sor](https://github.com/tirath5u/project-sor)): the sibling project, a deterministic OBBBA loan-limit engine exposed as a public API and MCP server. SOR is the engine-as-a-tool; Ask Regs is grounded retrieval. Same domain, complementary AI patterns.
+- **Project SOR** ([tirath5u/project-sor](https://github.com/tirath5u/project-sor)): the sibling project, a deterministic OBBBA loan-limit engine exposed as a public API and MCP server. SOR is the engine-as-a-tool; Query Reg is grounded retrieval. Same domain, complementary AI patterns.
 - **Source corpus** ([tirath5u/financial-aid-documents](https://github.com/tirath5u/financial-aid-documents)): the versioned public sources (FSA Handbook, COD Technical Reference, HR1 text) that retrieval systems like this one draw from.
 - **Connect your AI** ([myproduct.life/mcp](https://myproduct.life/mcp)): local MCP setup for cited 1098-T and COD schema answers.
 - **Live portfolio**: [myproduct.life](https://myproduct.life)
@@ -139,4 +139,4 @@ I'm Tirath Chhatriwala, an AI product manager building trustworthy AI for regula
 
 - GitHub: [tirath5u](https://github.com/tirath5u)
 - LinkedIn: [Tirath Chhatriwala](https://www.linkedin.com/in/tirath-c-7228b814)
-- Live work: [Ask Regs](https://myproduct.life/ask-regs) · [myproduct.life](https://myproduct.life) · [SOR engine](https://sor.myproduct.life)
+- Live work: [Query Reg](https://myproduct.life/query-reg) · [myproduct.life](https://myproduct.life) · [SOR engine](https://sor.myproduct.life)

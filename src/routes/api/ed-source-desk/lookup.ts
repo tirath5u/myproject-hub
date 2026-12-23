@@ -32,12 +32,13 @@ export const Route = createFileRoute("/api/ed-source-desk/lookup")({
         }
         const started = Date.now();
         const result = (await lookup(parsed.data, { includeStaged })) as {
-          ok: boolean; http_status?: number; mode?: string; refuse?: boolean; handbook_embedding_tokens?: number | null;
+          ok: boolean; http_status?: number; mode?: string; refuse?: boolean; general_rule_only?: boolean; handbook_embedding_tokens?: number | null;
         };
         await logUsage({
           kind: "lookup", ok: result.ok, mode: result.mode ?? null, refused: !!result.refuse, staged: includeStaged,
           latency_ms: Date.now() - started, embedding_tokens: result.handbook_embedding_tokens ?? null,
-          question: storableQuestion(question, !!result.refuse),
+          // "Can I get ... if ...": the general rule is shown, but the question may describe the visitor, so it is not kept.
+          question: storableQuestion(question, !!result.refuse || !!result.general_rule_only),
         });
         // Which build and address answered, so a reviewer can tell a preview from the published site.
         Object.assign(result, { served_by: { build_mode: import.meta.env.MODE, host, staged_included: includeStaged } });

@@ -1,0 +1,27 @@
+// Official notices that answer a common question the Handbook and the regulations do not.
+// Every quote was read on the linked page on the "checked" date. Check them again when ED posts an update.
+export type Notice = { match: RegExp; not?: RegExp; label: string; title: string; quote: string; url: string; date: string; checked: string };
+const LIB = "https://fsapartners.ed.gov/knowledge-center/library/";
+export const NOTICES: Notice[] = [
+  {
+    match: /\bpell\b.*\b(maximum|minimum|max|min|largest)\b|\b(maximum|minimum|max|min|largest)\b.*\bpell\b/i,
+    not: /lifetime|formula|how many (terms|years)|eligible for (the )?(max|min)|202[0-57-9]-\d\d|2025|example/i,
+    label: "Dear Colleague Letter GEN-26-01", title: "2026-27 Pell Grant maximum and minimum award amounts",
+    quote: "for the 2026–27 award year, the maximum Pell Grant award remains fixed at $7,395. This situation could change at any time pending further action by Congress.",
+    url: `${LIB}dear-colleague-letters/2026-01-30/2026-27-federal-pell-grant-maximum-and-minimum-award-amounts`, date: "2026-01-30", checked: "2026-12-23",
+  },
+  {
+    match: /professional[^?]*\b(degree|program|student)s?\b[^?]*\b(count|list|qualif|which|considered|defin|mean)|\b(which|what)\b[^?]*\b(programs?|degrees?)\b[^?]*\bprofessional\b/i,
+    label: "Electronic Announcement GENERAL-26-42", title: "Update to List of Professional Degree Programs Due to Court Order (Updated Oct. 30, 2026)",
+    quote: "", url: `${LIB}electronic-announcements/2026-06-29/update-list-professional-degree-programs-due-court-order-updated-oct-30-2026`, date: "2026-10-30", checked: "2026-12-23",
+  },
+  {
+    match: /school[^?]*\b(set|lower|own)\b[^?]*\b(loan )?limits?\b|\bprogram[- ]level\b[^?]*\blimits?\b/i,
+    label: "Dear Colleague Letter GEN-26-02", title: "Implementing the new institutional authority to set program-level federal student loan limits",
+    quote: "", url: `${LIB}dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits`, date: "2026-06-26", checked: "2026-12-23",
+  },
+];
+export const noticesFor = (q: string) => NOTICES.filter((n) => n.match.test(q) && !n.not?.test(q));
+
+/** The question asks what is new, not what the rule is. */
+export const asksWhatsNew = (q: string) => /\b(latest|newest|recent(ly)?|what'?s new|what changed|new rules?|just (released|announced))\b/i.test(q);

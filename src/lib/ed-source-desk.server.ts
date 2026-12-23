@@ -1,9 +1,12 @@
-// Server-only lookup logic for Ask Regs (ED Source Desk). Ported from cite.py contract.
+// Server-only lookup logic for Query Reg (ED Source Desk). Ported from cite.py contract.
 import {
   FICTIONAL_WARNING, OFFICIAL_AMOUNT_NOTICE, asksPellAmount, chapterOf, coverageText, chapterTitleWords, headingIsExample, isTopicTerm, lookNext, numberedVariants, offProgram, programsIn, sectionKey, textHasFictionalNote, wordAssistedNote,
 } from "@/lib/handbook-lookup";
+import { asksWhatsNew } from "@/data/ed-source-desk/notices";
+import { findRules, excerpt } from "@/lib/rule-finder.server";
+import { letteredParagraphs, paragraphText } from "@/lib/rule-index";
 const MAX_TEXT = 30_000;
-const UA = "myproduct.life ED Source Desk (+https://myproduct.life/ask-regs)";
+const UA = "myproduct.life ED Source Desk (+https://myproduct.life/query-reg)";
 
 export type LookupInput =
   | { q: string }
@@ -148,8 +151,22 @@ function namesPerson(q: string) {
   return !!labelled && realName(labelled[1], labelled[2]);
 }
 
+// A question about aid paperwork that mentions the IRS or a W-2 is not a request for tax advice.
+const AID_PAPERWORK = /\b(verif\w*|fafsa|isir|sai|student aid index|data exchange|fti|transcript|documentation|conflicting information|professional judgment)\b/i;
+const OWN_TAXES = /\b(deduct\w*|tax credit|file (my|his|her|their|our) taxes|tax advice)\b|\b(my|his|her|their|our|i|we)\b[^?.]{0,60}\b(1040|tax return|w-?2|taxes)\b/i;
+// "Can I get Pell if I am less than half time?" asks for the general rule, unless it gives personal facts.
+const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?)\b/i;
+const PERSONAL_FACTS = /\b(my|our)\s+(daughter|son|child|kid|wife|husband|spouse|dependent)\b|\bi'?m\s+incarcerated\b|\$\s?\d|\b(isir|sai|efc)\b[^?]{0,20}(is|=|of)\s*-?\d|\b\d{3}-?\d{2}-?\d{4}\b/i;
+/** The visitor asked about their own case in general terms: show the general rule and say who decides. */
+export const asksGeneralRuleForSelf = (q: string) => GENERAL_IF.test(q) && !PERSONAL_FACTS.test(q);
+
 export function detectRefuse(q: string): string | null {
-  for (const r of REFUSE_RULES) if (r.re.test(q)) return r.reason;
+  for (const r of REFUSE_RULES) {
+    if (!r.re.test(q)) continue;
+    if (r.reason === "non-ed-tax-advice" && AID_PAPERWORK.test(q) && !OWN_TAXES.test(q)) continue;
+    if (r.reason === "student-specific" && asksGeneralRuleForSelf(q)) continue;
+    return r.reason;
+  }
   if (namesPerson(q)) return "student-specific";
   return null;
 }
@@ -272,7 +289,7 @@ async function reggovDoc(id: string, log?: AttemptLog) {
 // text. Section numbers and broad trigger words (pell, loan, disbursement…) never count,
 // so an explicit "34 CFR 668.34" or a keyword hit cannot validate an unrelated question.
 const STOP = new Set((
-  "a an the of to in on for and or is are was be been what how does do did when who which why with under by from about this that these those it its i my me we our you your can could should would will may might must not no yes any all each every one two three four more than then there here if as at into also only just same such other both either between whether without within including anyway please give tell show explain walk through look find lookup recent correct right true wrong really actually exact exactly current currently today now new cover covers covered mean means say says statement determine determines determining affect affects difference differ happen happens step steps need needs rely item items documents inputs input factors doc docs thing things way ways matter matters might they them has have had having check checks checked checking start starts started starting begin begins beginning versus vs role roles similar like etc using whose where while before after during"
+  "a an the of to in on for and or is are was be been what how does do did when who which why with under by from about this that these those it its i my me we our you your can could should would will may might must not no yes any all each every one two three four more than then there here if as at into also only just same such other both either between whether without within including anyway please give tell show explain walk through look find lookup recent latest newest dear colleague letter letters correct right true wrong really actually exact exactly current currently today now new cover covers covered mean means say says statement determine determines determining affect affects difference differ happen happens step steps need needs rely item items documents inputs input factors doc docs thing things way ways matter matters might they them has have had having check checks checked checking start starts started starting begin begins beginning versus vs role roles similar like etc using whose where while before after during"
 ).split(" "));
 const GENERIC = new Set((
   "title iv federal ed education department cfr section regulation regulations rule rules regulatory notice register document proposed final school schools institution institutions student students program programs aid financial award awards year years applicable apply applies eligible eligibility requirement requirements general definition definitions defined define use used uses based case cases amount amounts part subpart paragraph official source handbook fsa staff member question rule"
@@ -344,6 +361,13 @@ async function frSearch(q: string, perPage = 3, log?: AttemptLog) {
   const u = new URL("https://www.federalregister.gov/api/v1/documents.json");
   u.searchParams.set("conditions[term]", distinctiveTerms(q).join(" ") || q); // search on key terms, not filler words
   u.searchParams.append("conditions[agencies][]", "education-department");
+  if (/\brules?\b|regulation/i.test(q)) {
+    u.searchParams.append("conditions[type][]", "RULE");
+    if (PROPOSED_INTENT.test(q)) u.searchParams.append("conditions[type][]", "PRORULE");
+    const part = /\bpell\b/i.test(q) ? 690 : /\bloans?\b|\bplus\b/i.test(q) ? 685 : 668;
+    u.searchParams.set("conditions[cfr][title]", "34");
+    u.searchParams.set("conditions[cfr][part]", String(part));
+  }
   u.searchParams.set("per_page", "10");
   const recent = RECENT_INTENT.test(q);
   u.searchParams.set("order", recent ? "newest" : "relevance");
@@ -736,7 +760,17 @@ export async function lookup(input: LookupInput, opts: LookupOptions = {}) {
       return { ok: true, mode: "refuse", refuse: true, refuse_reason: reason, citation_ids: [], text: null, query: q, fetched_at: now() };
     }
     const routed = route(q) as Extract<LookupInput, { mode: string }>;
-    const [primary, hb] = await Promise.all([routedLookup(routed, log), handbookSearch(q, opts.includeStaged === true)]);
+    const named = /(?:§\s*)?\b\d{3}\.\d{1,4}[a-z]?\b/.test(q);
+    const readSection = async (s: string) => (await ecfr("34", s, log)) as { full_text: string; as_of_date: string };
+    const [primary, hb, startHere] = await Promise.all([
+      routedLookup(routed, log), handbookSearch(q, opts.includeStaged === true),
+      named ? [] : findRules(q, readSection).catch((e) => { console.error("rule finder failed", e); return []; }),
+    ]);
+    // "34 CFR 668.164(h)": show paragraph (h), not the start of a long section.
+    const letter = q.match(/\d{3}\.\d+[a-z]?\s*\(([a-z])\)/)?.[1];
+    const paragraph = primary.mode === "ecfr-section" && letter ? paragraphText(primary.full_text as string, letter) : null;
+    const contents = primary.mode === "ecfr-section" && !letter
+      ? letteredParagraphs(primary.full_text as string).map((g) => ({ letter: g.letter, start: g.text.slice(0, 90) })) : [];
     let result: AnyResult = primary;
     // Topical-fit gate: explicit numbers and keyword triggers can't validate unrelated questions.
     if (primary.ok && primary.mode !== "no-confident-cite" && primary.mode !== "fr-search") {
@@ -827,7 +861,9 @@ export async function lookup(input: LookupInput, opts: LookupOptions = {}) {
     }
     delete (result as Record<string, unknown>).full_text;
     const hbx = hb as { coverage?: string; lookup_version?: string; staged_included?: boolean; embedding_tokens?: number | null };
-    return { ...result, coverage, conditional, official_amount_notice: amountQuestion ? OFFICIAL_AMOUNT_NOTICE : null, upstream_attempts: log, handbook_search_report: (hb as { search_report?: unknown }).search_report ?? null, handbook_passages: passagesOut, handbook_error: hb.error ?? null, handbook_prior_year_excluded: hb.prior_year_excluded, handbook_candidates: (hb as { candidates?: unknown[] }).candidates ?? [],
+    return { ...result, start_here: startHere, whats_new: asksWhatsNew(q), general_rule_only: asksGeneralRuleForSelf(q),
+      named_paragraph: paragraph ? { letter, ...excerpt(paragraph, 12_000) } : null, section_contents: named ? contents : [],
+      coverage, conditional, official_amount_notice: amountQuestion ? OFFICIAL_AMOUNT_NOTICE : null, upstream_attempts: log, handbook_search_report: (hb as { search_report?: unknown }).search_report ?? null, handbook_passages: passagesOut, handbook_error: hb.error ?? null, handbook_prior_year_excluded: hb.prior_year_excluded, handbook_candidates: (hb as { candidates?: unknown[] }).candidates ?? [],
       handbook_coverage: hbx.coverage ?? `none for ${CURRENT_AWARD_YEAR} yet`, handbook_lookup_version: hbx.lookup_version ?? null,
       handbook_staged_included: hbx.staged_included ?? false, handbook_embedding_tokens: hbx.embedding_tokens ?? null };
   } catch (e) {
