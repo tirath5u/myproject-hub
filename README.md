@@ -12,12 +12,12 @@ Query Reg ("ED Source Desk") takes the opposite position: **cite the official te
 
 ## The product
 
-- **Public lookup** (`/query-reg`): no login, no tracking of who you are. Type a plain-language question, get the official citation, the verbatim excerpt, and the official link. Every result is labeled honestly: answer, partial answer, or related reading.
-- **Refusals as a feature**: student-specific eligibility questions, individual tax advice, private membership content, and vendor-internal setup are refused by rules in code, not by vibes. Personal identifiers (SSN-shaped numbers, pasted ISIR data) are refused and never stored.
+- **Public lookup** (`/query-reg`): no login, no tracking of who you are. Type a plain-language question, get the official citation, the verbatim excerpt, and the official link. Rule-finder results are labeled as best matches, not answers: up to three sections are shown as the sections that match your words best, with the official text read live from the source page.
+- **Refusals as a feature**: questions about a specific student, individual tax advice, private membership content, and vendor-internal setup are refused by rules in code, not by vibes. General 'can I ... if' and 'If I ... do I ...' questions with no personal facts now get the general rule and are not stored; aid paperwork questions that mention tax forms are no longer refused. Personal identifiers (SSN-shaped numbers, pasted ISIR data) are refused and never stored.
 - **Award-year discipline**: the tool answers for the current award year (2026-27). Prior-year material is stored but excluded, so answers never mix award years.
 - **Owner-only AI explanation**: a plain-English explanation layer exists but is deliberately not public. It is token-gated, runs server-side, and every bullet must cite a source ID; a draft that cites an unknown source, leaves a claim uncited, or states a dollar amount found only in fictional handbook examples is discarded.
 - **Portfolio homepage** (`/`): case studies (Project SOR, COD annual update, the agent-callable policy engine), plain-language Guides to the 2026-27 Direct Loan rules, and working principles. The throughline: regulation in, tested software out.
-- **Connect your AI** (`/mcp`): setup guidance for `higher-ed-compliance`, a free local MCP tool that gives an AI client cited answers on two narrow topics: IRS Form 1098-T correction or replacement, and the COD Common Record schema 5.0e rollout. It returns the rule, quoted source text, source location, and known gaps. It does not accept student, school, or taxpayer data.
+- **Connect your AI** (`/mcp`): setup guidance for `higher-ed-compliance`, a free MCP tool available as a hosted remote server (no install, account, or API key) or run locally that gives an AI client cited answers on two narrow topics: IRS Form 1098-T correction or replacement, and the COD Common Record schema 5.0e rollout. It returns the rule, quoted source text, source location, and known gaps. It does not accept student, school, or taxpayer data.
 
 ## Key product decisions
 
@@ -63,6 +63,7 @@ flowchart TD
 ```
 
 - **Server-side lookups** (`src/lib/ed-source-desk.server.ts`): all regulation calls run server-side. API keys never reach the client, and refusal rules cannot be bypassed from the browser.
+- **Rule finder (no AI)**: a word index of 3,684 sections covering the whole 2026-27 FSA Handbook, eight 34 CFR parts, and three ED FAQs (`scripts/build-rule-index.ts`, `src/lib/rule-index.ts`, `src/lib/rule-finder.server.ts`). Headings and word counts only are indexed; the matched section text is read live from the official page.
 - **Hybrid retrieval**: handbook passages are embedded with `google/gemini-embedding-2` (3,072 dims) and searched by exact vector search, paired with plain word search. Word-search matches alone can never promote a result to an answer. Heading-aware ranking; a chapter's topic words are ignored so sections do not tie on them.
 - **Traceable citations**: each chunk carries a human label plus an official-URL text-fragment locator, so every citation resolves to the exact spot on the source page.
 - **Usage and cost monitoring**: every lookup, explanation, and comparison is logged; daily caps (1,000 lookups, 300k AI tokens, 200 feedback) fail open so monitoring never blocks a lookup. Feedback comments pass the same refusal screening as questions.
@@ -78,7 +79,8 @@ Methodology, not just scores. The eval runner (`tests/evals/run-live-evals.mjs`)
 | Stage 2A: Pell passages (Vol 7 Ch 2) | 6 cases, 61 checks | 6/6 live after promote | 2026-09-30 |
 | Stage 2B: Pell Ch 3 | 2 cases, 18 checks | 2/2 live after promote | 2026-09-30 |
 | Adversarial refusals | 15 probes | 15/15 on live after Phase 0 fixes | 2026-10-04 |
-| Unit tests (CI, offline) | 88 | 88/88 | 2026-10-06 |
+| Unit tests (CI, offline) | 110 | 110/110 | 2026-12-23 |
+| Rule finder development score | 36 scorable questions | accepted section first for 32, in the top three for 35. Tuned on these questions, so this is not a held-out result | 2026-12-23 |
 | Phase 3.4: retrieval scorecard | 25 held-out | 16/25 top-1 (Wilson 45-80%), 20/25 top-5 (Wilson 61-91%), MRR 0.70; 5/5 no confident answer when not in library; 0 wrong-award-year | 2026-10-06 |
 
 Total across suites: 26 cases, 201 automated checks. Preview evals caught 5 regressions before release; the batch was held on preview through four fix rounds until every suite was clean.
@@ -104,6 +106,9 @@ src/routes/api/ed-source-desk/
   admin/compare.ts                Owner-only model comparison
   admin/stats.ts                  Owner-only usage summary
 src/lib/ed-source-desk.server.ts Lookup engine: routing, retrieval, fit checks, refusals
+scripts/build-rule-index.ts      Builds the rule finder word index
+src/lib/rule-index.ts            Rule finder word index
+src/lib/rule-finder.server.ts    Rule finder matching, live official text
 src/lib/explain.server.ts        Explanation pipeline + source-check enforcement
 src/lib/handbook-import.server.ts Staged handbook import pipeline
 src/lib/usage.ts                 Caps, logging shapes, weekly summaries (unit-tested)
@@ -120,7 +125,7 @@ TanStack Start (React 19) on Cloudflare, Supabase (Postgres + pgvector, RLS, ser
 
 ## How this was built
 
-Plainly: I defined the product, wrote or approved the requirements, reviewed results on screen, and made every release decision. AI coding agents wrote the code under my direction across 21 reviewed pull requests (2026-09-30 to 2026-10-02), each with a description, tests, and a verification section. I approved every merge and release, published through Lovable, and had the live checks run. The eval suites, the release gate, and the evidence log are the artifacts of that process, and they are the point: directing AI builders with a quality bar is the work this repo demonstrates.
+Plainly: I defined the product, wrote or approved the requirements, reviewed results on screen, and made every release decision. AI coding agents wrote the code under my direction across reviewed pull requests (2026-09-30 to 2026-12-23, most recently PRs #49 to #52), each with a description, tests, and a verification section. I approved every merge and release, published through Lovable, and had the live checks run. The eval suites, the release gate, and the evidence log are the artifacts of that process, and they are the point: directing AI builders with a quality bar is the work this repo demonstrates.
 
 ## Status and roadmap
 
@@ -130,7 +135,7 @@ Live at [myproduct.life/query-reg](https://myproduct.life/query-reg). Current aw
 
 - **Project SOR** ([tirath5u/project-sor](https://github.com/tirath5u/project-sor)): the sibling project, a deterministic OBBBA loan-limit engine exposed as a public API and MCP server. SOR is the engine-as-a-tool; Query Reg is grounded retrieval. Same domain, complementary AI patterns.
 - **Source corpus** ([tirath5u/financial-aid-documents](https://github.com/tirath5u/financial-aid-documents)): the versioned public sources (FSA Handbook, COD Technical Reference, HR1 text) that retrieval systems like this one draw from.
-- **Connect your AI** ([myproduct.life/mcp](https://myproduct.life/mcp)): local MCP setup for cited 1098-T and COD schema answers.
+- **Connect your AI** ([myproduct.life/mcp](https://myproduct.life/mcp)): hosted or local MCP setup for cited 1098-T and COD schema answers.
 - **Live portfolio**: [myproduct.life](https://myproduct.life)
 
 ## About
