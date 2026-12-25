@@ -57,6 +57,28 @@ const ALSO: [RegExp, string][] = [
   [/\bhow many (credits?|hours|units|classes)\b[^?]*\bloans?\b/i, "general eligibility half-time enrollment direct subsidized unsubsidized"],
   [/\bhow long\b[^?]*\brecords?\b/i, "record retention periods"],
   [/\bacademic year\b/i, "academic year definition"],
+  [/\b(left ?over|extra|refund)\b[^?]*\b(aid|money|check)\b|\brefund check\b/i, "title iv credit balances exceeds allowable charges"],
+  [/\bcancel\w*\b[^?]*\bloans?\b|\b(give|send|return)\b[^?]*\bloan\b[^?]*\bback\b/i, "right to cancel all or a portion of loan disbursement notification"],
+  [/\bmpn\b|promissory/i, "master promissory note multiple academic years definitions"],
+  [/\b(repeat\w*|retak\w*)\b/i, "retaking coursework enrollment status previously passed course"],
+  [/\bonline\b|remote/i, "distance education program eligible"],
+  [/scholarship/i, "other financial assistance ofa"],
+  [/\bteach\b[^?]*\bloan/i, "agreement to serve or repay converted direct unsubsidized loan service obligation"],
+  [/second (bachelor|degree|baccalaureate)/i, "returning second baccalaureate degree"],
+  [/\bindependent\b[^?]*\bparents?\b|\b(am i|become|count as|considered) (an? )?(in)?dependent\b/i, "student personal circumstances dependency status unusual circumstances"],
+  [/dependency override/i, "unusual circumstances dependency overrides"],
+  [/\b(without|no|don'?t have a?)\b[^?]*\bhigh school\b|\bged\b/i, "academic qualifications recognized equivalent high school diploma"],
+  [/\b(jail|prison|incarcerat\w*|inmate)\b/i, "confined or incarcerated individuals prison education programs"],
+  [/\b(dreamers?|daca|undocumented)\b/i, "ineligible statuses documents deferred action childhood arrivals"],
+  [/\bage limit\b|\btoo old\b|\bhow old\b/i, "no minimum age direct loan"],
+  [/\b60 ?(%|percent)/i, "withdrawals earned percentage"],
+  [/\bhow many hours\b[^?]*\bwork[- ]study\b/i, "fws establishing wage rates hours per week"],
+  [/\bfraud\b/i, "referral of fraud cases oig"],
+  [/\bstudent withdraws\b/i, "withdrawals earned considered to have withdrawn"],
+  [/\bgrad(uate)?\b[^?]*\bpell\b/i, "general eligibility requirements federal undergraduate course of study"],
+  [/\b(paid out|pay out)\b/i, "disbursement timing term-based programs credit hours payment period"],
+  [/\bloans?\b[^?]*\b(chang|switch)\w*\b[^?]*\bschools?\b/i, "transfers between schools annual loan limit"],
+  [/\balready have a (masters?|graduate|doctoral|law)\b/i, "incoming graduate student prior graduate degree annual limit"],
   [/too much (aid|money|loan)|over[- ]?award/i, "overaward overpayment"],
   [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
 ];
@@ -82,17 +104,50 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bhow many (credits?|hours|units|classes)\b[^?]*\b(need|get|qualify|eligible)\b[^?]*\bloans?\b/i, /^Effects of Enrollment Status on Direct Loan Eligibility$/],
   [/\b(origination|loan) fees?\b/i, /: Loan fee for Direct Subsidized/],
   [/\b(selected|picked|chosen|flagged)\b[^?]*\bverif\w*[^?]*\b(what (now|next|do i|should i|happens)|now what)\b/i, /^Deadlines for submitting documentation and the consequences of failing/, /\bV[1-6]\b/i],
+  [/\bdefault(ed)?\b/i, /^Resolving Default Status$/, /rate|perkins|prevention|plan\b|\bcdr\b|verif/i],
+  [/\bdependency override\b|\boverride\b[^?]*\bdependen/i, /^Unusual Circumstances$/],
+  [/\bindependent\b[^?]*\bparents?\b|\bparents?\b[^?]*\bindependent\b|\b(am i|become|count as|considered|makes? (me|you|a student)) (an? )?independent\b/i, /^Student Personal Circumstances \(5\)/, /limit|loan|plus/i],
+  [/\bpell\b[^?]*\b(summer|year[- ]round)\b|\b(summer|year[- ]round)\b[^?]*\bpell\b/i, /^Year-Round Pell Grant$/, /cost of attendance|\bcoa\b|formula|crossover|module/i],
+  [/\bsecond (bachelor|baccalaureate|undergrad)/i, /^Students Returning for a Second Baccalaureate Degree$/, /pell/i],
+  [/\b(without|no|need|have|get)\b[^?]*\bhigh school (diploma|degree)\b|\bged\b/i, /^Academic Qualifications$/, /foreign|valid|check|home ?school/i],
+  [/\b(left ?over|extra)\b[^?]*\b(aid|money)\b|\brefund check\b/i, /^Title IV Credit Balances$/],
+  [/\bcancel\w*\b[^?]*\bloans?\b|\b(give|send|return)\b[^?]*\bloan\b[^?]*\bback\b/i, /^Direct Loan and TEACH Grant Notification$/, /perkins|forgiv|teacher|disabilit/i],
+  [/\b(mpn|promissory notes?)\b/i, /^Definitions$/, /perkins/i],
+  [/\b(repeat\w*|retak\w*)\b[^?]*\b(class|classes|course\w*|credits?)\b/i, /^Eligibility and Enrollment Status for Retaking Coursework$/, /clock|non-?term/i],
+  [/\bonline\b[^?]*\b(class|classes|course\w*|program|school|degree)\b/i, /^Distance Education$/],
+  [/\bscholarships?\b/i, /^Other Financial Assistance \(OFA\)$/, /pell/i],
+  [/\bteach grants?\b[^?]*\bloans?\b/i, /^Agreement to Serve or Repay$/],
+  [/\bstudent withdraws\b|\bstop\w*\b[^?]*\b(class|classes|attending|school)\b/i, /^(Withdrawals|Treatment of title IV funds when a student withdraws: General)$/, /\b(days?|deadline|return\w*|refund|overpay\w*|owe|re-?ent\w*|calculat\w*|summer|module\w*|clock|formula|date|loan limit|sor|reduc\w*)\b/i],
+  [/\b(jail|prison|incarcerat\w*|inmate)\b/i, /^Confined or Incarcerated Individuals and Prison Education Programs$/, /pell|cost|\bcoa\b|verif/i],
+  [/\b(dreamers?|daca|undocumented)\b/i, /^Ineligible Statuses and Documents$/],
+  [/\bage limit\b|\btoo old\b|\bhow old\b/i, /^No Minimum Age To Receive a Direct Loan$/],
+  [/\b60 ?(%|percent)/i, /^Withdrawals$/, /calculat|round/i],
+  [/\bgrad(uate)?\b[^?]*\bpell\b/i, /^General Eligibility Requirements for Federal Pell Grants$/, /teach|graduate early/i],
+  [/\bwhat is\b[^?]*\bwork[- ]study\b/i, /^The Federal Work-Study Program$/],
+  [/\bhow many hours\b[^?]*\bwork[- ]study\b|\bwork[- ]study\b[^?]*\bhow many hours\b/i, /^Establishing Wage Rates$/],
+  [/\b(when|how early|how soon)\b[^?]*\b(financial aid|aid|loans?)\b[^?]*\b(paid out|disburs\w*|arrive|come in)\b/i, /^Disbursement Timing in Term-Based Programs/, /clock|non-?term|subscription|first[- ]time|report/i],
+  [/\b(school|college|aid office)\b[^?]*\b(refuse|deny|reduce|say no)\b[^?]*\bloans?\b/i, /^(Refusing or Reducing a Loan|Refusing To Originate a Loan)/, /less than full|sor|half[- ]time/i],
+  [/\b(how|formula)\b[^?]*\b(student aid index|sai)\b[^?]*\b(calculat\w*|figured|work\w*)\b/i, /^Student Aid Index \(SAI\) Formulas$/],
+  [/\bparents?\b[^?]*\b(refuse|won'?t|will not)\b/i, /^(Dependent Students Without Parent Support|Direct Unsubsidized Loans for Students Whose Parents)/],
+  [/\b(loans?)\b[^?]*\b(chang|switch|transfer)\w*\b[^?]*\bschools?\b|\btransfer\w*\b[^?]*\bschools?\b[^?]*\bloans?\b/i, /^Transfers Between Schools$/, /exception|legacy|grandfather/i],
+  [/\balready have a (masters?|graduate|doctoral|law)\b/i, /^GPSLL-Q2/, /pell/i],
+  [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
-const STARTS_AT: [RegExp, RegExp, string][] = [[/\bfirst[- ]time\b/i, /^Processing loan proceeds$/, "(5)"]];
+const STARTS_AT: [RegExp, RegExp, string][] = [
+  [/\bfirst[- ]time\b/i, /^Processing loan proceeds$/, "(5)"],
+  [/\b(mpn|promissory notes?)\b/i, /^Definitions$/, "Master Promissory Note (MPN):"],
+];
 export function startsAt(q: string, heading: string, text: string) {
   const label = STARTS_AT.find(([asks, section]) => asks.test(q) && section.test(heading))?.[2];
   if (!label) return null;
   const parts = text.split(/\n\s*\n/).map((p) => p.trim());
   const from = parts.findIndex((p) => p.startsWith(label));
   if (from < 0) return null;
-  const next = parts.findIndex((p, i) => i > from && p.startsWith(`(${Number(label.slice(1, -1)) + 1})`));
-  return { label, text: parts.slice(from, next < 0 ? undefined : next).join("\n\n") };
+  // A numbered part ends at the next number. A definition ends at the next line that is not one of its numbered parts.
+  const numbered = label.startsWith("(");
+  const next = parts.findIndex((p, i) => i > from && (numbered ? p.startsWith(`(${Number(label.slice(1, -1)) + 1})`) : !p.startsWith("(")));
+  return { label: numbered ? label : `, ${label.slice(0, -1)}`, text: parts.slice(from, next < 0 ? undefined : next).join("\n\n") };
 }
 function rightSection(q: string, heading: string) {
   // One named verification group: its section lists the items. Two or more: the overview fits better.
@@ -118,7 +173,7 @@ function open(ix: RuleIndex, w: string) {
 
 export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] {
   // Students say "drop out" and "pay back"; the rules say "withdraw" and "return".
-  const q = typed.replace(/\b(drop(s|ped|ping)? (out|(from )?(all|every)( of)?( (the|their|my))? class(es)?)|stop(s|ped)? attending)\b/gi, "student withdraws")
+  const q = typed.replace(/\b(drop(s|ped|ping)? (out|(from )?(all|every)( of)?( (the|their|my))? class(es)?)|stop(s|ped)? (attending|going to (class|school)))\b/gi, "student withdraws")
     .replace(/schedule of reductions(?=[^?]*(clock|non-?term|nonstandard|bbay|calendar))/gi, "SOR").replace(/\bpay back\b/gi, "return funds");
   const asked = new Set(words(q));
   const weights = new Map<string, number>([...asked].map((w) => [w, 1]));

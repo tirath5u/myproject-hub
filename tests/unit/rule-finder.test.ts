@@ -3,7 +3,7 @@ import index from "../../src/data/ed-source-desk/rule-index.json";
 import { asksWhatsNew, noticesFor } from "../../src/data/ed-source-desk/notices";
 import { asksGeneralRuleForSelf, detectRefuse } from "../../src/lib/ed-source-desk.server";
 import { excerpt } from "../../src/lib/rule-finder.server";
-import { paragraphText, searchRules, type RuleIndex } from "../../src/lib/rule-index";
+import { paragraphText, searchRules, startsAt, type RuleIndex } from "../../src/lib/rule-index";
 
 const ix = index as unknown as RuleIndex;
 const top = (q: string) => searchRules(ix, q, 3).map((h) => `${h.source.label}${h.paragraph ? `(${h.paragraph})` : ""} ${h.heading}`).join(" | ");
@@ -51,7 +51,9 @@ describe("reduced annual loan limits, Volume 8", () => {
     expect(first("Do I need to return loan funds if a student drops below full time?")).toContain("Effect of Grades and Enrollment Changes");
     expect(first("Does the schedule of reductions apply to clock hour programs?")).toContain("Academic Calendar Programs");
     expect(first("Is the reduction required for nonterm programs?")).toContain("Academic Calendar Programs");
-    expect(first("What if a student drops all classes?")).toContain("668.22");
+    // The Handbook section states the rule in plain words; the regulation must stay in the list.
+    expect(first("What if a student drops all classes?")).toMatch(/668\.22|Volume 5, Chapter 1 Withdrawals/);
+    expect(top("What if a student drops all classes?")).toContain("668.22");
     expect(first("What is the aggregate loan limit for professional students?")).toMatch(/Aggregate Loan Limits.*July 1, 2026|685\.203\(?/);
     expect(top("Which programs count as professional degree programs?")).toMatch(/Annual Loan Limit for Graduate and Professional|685\.102/);
     expect(top("How many days does a school have to report disbursements to COD?")).toMatch(/690\.83|Prompt Disbursement|Internal Reconciliation/);
@@ -146,5 +148,48 @@ describe("general questions are not refused", () => {
     for (const q of ["Can a school use a tax return transcript or W-2 to verify income?", "How does the FAFSA bring in IRS tax information?", "Can I get Pell if I am enrolled less than half time?"]) expect([q, detectRefuse(q)]).toEqual([q, null]);
     expect(asksGeneralRuleForSelf("Can I get Pell if I am enrolled less than half time?")).toBe(true);
     for (const q of ["Can I get Pell if my SAI is 2500?", "Can I deduct tuition on my tax return?", "Will I get aid if my daughter transfers?", "Can I get a loan if my SSN is 123-45-6789?"]) expect([q, detectRefuse(q) !== null]).toEqual([q, true]);
+  });
+});
+
+describe("live round 4 questions", () => {
+  const first = (q: string) => { const h = searchRules(ix, q, 1)[0]; return `${h?.source.label} ${h?.heading}`; };
+  test("the section that answers comes first, and general questions are not refused", () => {
+    const right: [string, RegExp][] = [
+      ["can i get financial aid if i defaulted on a student loan?", /Resolving Default Status$/],
+      ["what is a dependency override?", /Unusual Circumstances$/],
+      ["am i independent if i dont live with my parents?", /Student Personal Circumstances/],
+      ["can i use a pell grant in the summer?", /Year-Round Pell Grant$/],
+      ["what happens to my aid if i stop going to class?", /Volume 5, Chapter 1 Withdrawals$/],
+      ["can i get aid for a second bachelors degree?", /Second Baccalaureate Degree$/],
+      ["can i get financial aid without a high school diploma?", /Academic Qualifications$/],
+      ["does the school have to give me my leftover aid money?", /Title IV Credit Balances$/],
+      ["can i cancel a student loan after i get it?", /Direct Loan and TEACH Grant Notification$/],
+      ["do i need to sign a new master promissory note every year?", /685\.102 Definitions$/],
+      ["does repeating a class count for financial aid?", /Retaking Coursework$/],
+      ["can i get aid for online classes?", /Distance Education$/],
+      ["how does an outside scholarship affect my aid?", /Other Financial Assistance \(OFA\)$/],
+      ["how is a TEACH grant turned into a loan?", /Agreement to Serve or Repay$/],
+      ["can grad students get pell grants?", /General Eligibility Requirements for Federal Pell Grants$/],
+      ["how many hours can i work on work study?", /Establishing Wage Rates$/],
+      ["when does financial aid get paid out?", /Disbursement Timing in Term-Based/],
+      ["what is the 60 percent point for r2t4?", /Volume 5, Chapter 1 Withdrawals$/],
+      ["can i get aid if i am in jail?", /Confined or Incarcerated Individuals/],
+      ["how is the student aid index calculated?", /Student Aid Index \(SAI\) Formulas$/],
+      ["can a school refuse to give me a loan?", /Refusing or Reducing a Loan$/],
+      ["can dreamers get federal student aid?", /Ineligible Statuses and Documents$/],
+      ["can i get two loans in the same year if i change schools?", /Transfers Between Schools$/],
+      ["what are the penalties for fafsa fraud?", /Referral of Fraud Cases$/],
+      ["how many days does a school have to return funds after a student withdraws?", /Time Frame for the Return of Title IV Funds$/],
+    ];
+    for (const [q, section] of right) expect([q, detectRefuse(q), section.test(first(q)) || first(q)]).toEqual([q, null, true]);
+  });
+  test("a named or described person is still refused", () => {
+    for (const q of ["My SAI is 3200, how does a scholarship affect my aid?", "What happens to John Smith's aid if he stops going to class?", "how does his gpa affect his aid?", "What happens to my daughter's aid if she drops a class?"])
+      expect([q, detectRefuse(q)]).toEqual([q, "student-specific"]);
+    for (const q of ["What is the Direct Loan Program's eligibility rule?", "What does Student Aid Index's formula use?"]) expect([q, detectRefuse(q)]).toEqual([q, null]);
+  });
+  test("a promissory note question opens at that definition", () => {
+    const part = startsAt("do i need a new master promissory note every year?", "Definitions", "Loan fee: A fee.\n\nMaster Promissory Note (MPN): (1) A promissory note.\n\n(2) For MPNs.\n\nMobile home: Something else.");
+    expect(part?.text).toBe("Master Promissory Note (MPN): (1) A promissory note.\n\n(2) For MPNs.");
   });
 });

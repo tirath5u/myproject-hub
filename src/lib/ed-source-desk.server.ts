@@ -149,7 +149,10 @@ function namesPerson(q: string) {
   if (frame && realName(frame[1], frame[2])) return true;
   // "Student Maria Lopez …" at the start of a sentence (capital S); both name words capitalised.
   const labelled = q.match(/\b[Ss]tudent\s+([A-Z][a-z]+)\s+([A-Z][a-z]+)\b/);
-  return !!labelled && realName(labelled[1], labelled[2]);
+  if (labelled && realName(labelled[1], labelled[2])) return true;
+  // "What happens to Maria Lopez's aid if …": two capitalised names that own the aid.
+  const owner = q.match(/\b([A-Z][a-z]+)\s+([A-Z][a-z]+)['\u2019]s\s+(?:\w+\s+)?(?:aid|loans?|pell|fafsa|isir|sai|eligibility|award|account|file|record)\b/);
+  return !!owner && realName(owner[1], owner[2]);
 }
 
 // A question about aid paperwork that mentions the IRS or a W-2 is not a request for tax advice.
@@ -159,12 +162,14 @@ const OWN_TAXES = /\b(deduct\w*|tax credit|file (my|his|her|their|our) taxes|tax
 // "If I drop my classes, do I pay back Pell?" is the same question the other way round.
 const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?)\b|^\s*if\s+i\b[^?]*\b(do|can|will|would|could|am)\s+i\b/i;
 // "Can I get Pell at two schools at the same time?" describes a situation the rules cover, not a person.
-const GENERAL_CAN_I = /^\s*can\s+i\s+(still\s+)?(get|receive|qualify)\b[^?]*\b(at|after|during|twice|again|from|for (the )?(summer|a second|two|both))\b/i;
+const GENERAL_CAN_I = /^\s*can\s+i\s+(still\s+)?(get|receive|qualify)\b[^?]*\b(at|after|during|twice|again|from|for)\b/i;
+// "How does an outside scholarship affect my aid?" and "What happens to my aid if I stop going to class?" ask how the rules work.
+const GENERAL_EFFECT = /^\s*(what happens (to|with)\b|(how )?(does|do|will|would|can|could)\b[^?]*\b(affect|change|impact|hurt|reduce|lower|count (for|against|toward))\b)(?![^?]*\b(his|her)\b)/i;
 // "My FAFSA got picked for verification, what do I turn in?" asks how verification works.
 const PICKED_FOR_VERIFICATION = /\bmy\s+(fafsa|isir|application)\b[^?.]{0,20}\b(picked|selected|chosen|flagged)\b[^?.]{0,12}\bverif\w*[^]*\b(what|how|when|why|do i|which)\b/i;
 const PERSONAL_FACTS = /\b(my|our)\s+(daughter|son|child|kid|wife|husband|spouse|dependent)\b|\bi'?m\s+incarcerated\b|\$\s?\d|\b(isir|sai|efc)\b[^?]{0,20}(is|=|of)\s*-?\d|\b\d{3}-?\d{2}-?\d{4}\b/i;
 /** The visitor asked about their own case in general terms: show the general rule and say who decides. */
-export const asksGeneralRuleForSelf = (q: string) => (GENERAL_IF.test(q) || GENERAL_CAN_I.test(q) || PICKED_FOR_VERIFICATION.test(q)) && !PERSONAL_FACTS.test(q);
+export const asksGeneralRuleForSelf = (q: string) => (GENERAL_IF.test(q) || GENERAL_CAN_I.test(q) || GENERAL_EFFECT.test(q) || PICKED_FOR_VERIFICATION.test(q)) && !PERSONAL_FACTS.test(q);
 
 export function detectRefuse(q: string): string | null {
   for (const r of REFUSE_RULES) {
