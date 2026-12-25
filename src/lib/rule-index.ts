@@ -33,6 +33,7 @@ const ALSO: [RegExp, string][] = [
   [/professional (degree|program)|(count|qualif)\w* as professional/i, "annual loan limit graduate professional students definition"],
   [/\bloans?\b[^?]*(below|less than|under) half[- ]time/i, "obligation repay grace period direct loan"],
   [/lifetime limit[^?]*pell/i, "duration of eligibility"],
+  [/\bpell\b[^?]*\b(max\w*|limit|number of)\b[^?]*\b(semesters?|years?)\b/i, "duration of eligibility lifetime eligibility used"],
   [/\bpell\b[^?]*\b(cut|less|part|credits?|reduc\w*)\b|\bcredits?\b[^?]*\bpell\b/i, "pell grant enrollment intensity term-based programs"],
   [/\bwarning\b|\bgpa\b/i, "financial aid warning status satisfactory academic progress"],
   [/verif\w*[^?]*\b(don'?t|do not|didn'?t|never|fail\w*|refuse\w*|miss\w*)\b/i, "deadlines failure to submit documentation consequences failing provide"],
@@ -50,20 +51,43 @@ const ALSO: [RegExp, string][] = [
   [/withdraw|r2t4/i, "return of title iv funds withdrawal"],
   [/\bcoa\b/i, "cost of attendance"],
   [/\befc\b/i, "student aid index"],
+  [/\bcitizens?\b|\bgreen card\b/i, "citizenship eligible noncitizens"],
+  [/\b(bad|poor|low) credit\b/i, "adverse credit history"],
+  [/\b150 ?(%|percent)/i, "maximum timeframe measure"],
+  [/\bhow many (credits?|hours|units|classes)\b[^?]*\bloans?\b/i, "general eligibility half-time enrollment direct subsidized unsubsidized"],
+  [/\bhow long\b[^?]*\brecords?\b/i, "record retention periods"],
+  [/\bacademic year\b/i, "academic year definition"],
   [/too much (aid|money|loan)|over[- ]?award/i, "overaward overpayment"],
   [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
 ];
 
 // A section about a special case is not the general answer unless the question names that case.
-const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i, /test-based/i];
+const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i, /test-based/i, /school-selected/i, /professional judgment|\bpj\b/i];
+// Still printed in the regulations, but the FAFSA Simplification Act ended it (Dear Colleague Letter GEN-21-04).
+const ENDED = /section-668\.40\b/;
 const CAMPUS_BASED = /campus[- ]based|perkins|fseog|work[- ]study|\bfws\b/i;
 
-/** Two questions whose own section words alone rank too low. */
+/** Common questions whose own section shares too few words with the way people ask, and the section that answers each. */
+const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
+  [/\bpell\b[^?]*\b(max\w*|limit|how many|number of)\b[^?]*\b(semesters?|years?|terms?)\b|\bhow (many|long)\b[^?]*\b(years?|semesters?|terms?)\b[^?]*\bpell\b|\bpell\b[^?]*\blifetime (limit|maximum)\b|\blifetime (limit|maximum)\b[^?]*\bpell\b/i, /^Duration of Eligibility$/],
+  [/\b(deadline|how (long|many days|soon)|by when|time ?frame)\b[^?]*\breturn\w*\b[^?]*\b(funds|aid|money|title iv)\b/i, /^Time Frame for the Return of Title IV Funds$/, /credit balance|unclaimed|excess cash/i],
+  [/\bpell\b[^?]*\b(bachelor|baccalaureate|already have a degree)|\b(bachelor|baccalaureate|already have a degree)[^?]*\bpell\b/i, /^General Eligibility Requirements for Federal Pell Grants$/, /workforce|teach(er|ing) cert/i],
+  [/\bfirst[- ]time (borrower|student)s?\b[^?]*\b(wait|delay|30|days|how long|when)\b|\b(wait|delay|30|days|how long|when)\b[^?]*\bfirst[- ]time borrower/i, /^Processing loan proceeds$/],
+  [/\b(citizens?|citizenship|noncitizens?|green card|permanent resident)\b/i, /^U\.S\. Citizenship & Eligible Noncitizens$/, /\bmatch|document\w*|afghan|ukrain\w*|parole\w*|cuban/i],
+  [/\b(parents?|plus)\b[^?]*\b(bad|poor|adverse|low) credit\b|\b(bad|poor|adverse) credit\b[^?]*\bplus\b/i, /^Adverse Credit History$/],
+  [/\b150 ?(%|percent)[^?]*\bsap\b|\bsap\b[^?]*\b150 ?(%|percent)|\bmax\w* time ?frame\b(?![^?]*\b(gpa|pace)\b)/i, /^Maximum Timeframe Measure for SAP$/],
+  [/\b(how (long|fast|soon|quickly|many days)|when|deadline)\b[^?]*\bcredit balance\b/i, /^Paying Title IV Credit Balances$/, /withdr|unclaimed|check|eft|hold/i],
+  [/\bwhat\b[^?]*\b(counts as|is|makes)\b[^?]*\bacademic year\b/i, /^Academic Year Definition and Effect on Awards$/, /loan|limit|pell/i],
+  [/\bhow long\b[^?]*\b(keep|retain|store)\w*\b[^?]*\brecords?\b/i, /^Record Retention Periods$/],
+  [/\bhow many (credits?|hours|units|classes)\b[^?]*\b(need|get|qualify|eligible)\b[^?]*\bloans?\b/i, /^Effects of Enrollment Status on Direct Loan Eligibility$/],
+  [/\b(origination|loan) fees?\b/i, /: Loan fee for Direct Subsidized/],
+  [/\b(selected|picked|chosen|flagged)\b[^?]*\bverif\w*[^?]*\b(what (now|next|do i|should i|happens)|now what)\b/i, /^Deadlines for submitting documentation and the consequences of failing/, /\bV[1-6]\b/i],
+];
 function rightSection(q: string, heading: string) {
   // One named verification group: its section lists the items. Two or more: the overview fits better.
   const groups = new Set(q.toUpperCase().match(/\bV[1-6]\b/g));
   if (groups.size === 1 && heading.startsWith(`${[...groups][0]}\u2014`)) return true;
-  return heading === "Duration of Eligibility" && /\bpell\b/i.test(q) && /\blifetime (limit|maximum)\b|\bhow (many|long)\b[^?]*\b(years?|semesters?|terms?)\b/i.test(q);
+  return ANSWERED_IN.some(([asks, section, except]) => section.test(heading) && asks.test(q) && !except?.test(q));
 }
 
 export type RuleHit = { source: RuleSource; heading: string; paragraph: string; score: number };
@@ -97,14 +121,14 @@ export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] 
     const idf = Math.log(1 + (n - list.length + 0.5) / (list.length + 0.5));
     for (const [i, tf] of list) scores.set(i, (scores.get(i) ?? 0) + (weight * idf * tf * 2.2) / (tf + 1.2 * (0.25 + (0.75 * ix.d[i][2]) / avg)));
   }
-  const ranked = [...scores].map(([i, s]) => {
+  const ranked = [...scores].filter(([i]) => !ENDED.test(ix.sources[ix.d[i][0]].url)).map(([i, s]) => {
     const head = new Set(words(ix.d[i][1]));
     let bonus = 0, named = 0;
     for (const [w, weight] of weights) if (head.has(w)) { named++; bonus += weight * Math.log(1 + n / open(ix, w).length); }
     const [src, heading] = ix.d[i];
     const narrow = SPECIAL.some((re) => re.test(heading) && !re.test(q))
       || (/\/vol6\/|section-67[456]\./.test(ix.sources[src].url) && !CAMPUS_BASED.test(q));
-    return { i, score: (rightSection(q, heading) ? 1.8 : 1) * (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1)
+    return { i, score: (rightSection(q, heading) ? 2.2 : 1) * (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1)
       // Someone who asks for the regulation should see the regulation.
       * (/\b(regulat\w+ (authority|citation)|cfr|which regulation)\b/i.test(q) && ix.sources[src].kind === "cfr" ? 1.4 : 1) };
   }).sort((a, b) => b.score - a.score);

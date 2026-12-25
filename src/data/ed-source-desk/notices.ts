@@ -5,7 +5,7 @@ const LIB = "https://fsapartners.ed.gov/knowledge-center/library/";
 export const NOTICES: Notice[] = [
   {
     match: /\bpell\b.*\b(maximum|minimum|max|min|largest)\b|\b(maximum|minimum|max|min|largest)\b.*\bpell\b/i,
-    not: /lifetime|formula|how many (terms|years)|eligible for (the )?(max|min)|202[0-57-9]-\d\d|2025|example/i,
+    not: /lifetime|formula|how many (terms|years)|semesters|number of|eligible for (the )?(max|min)|202[0-57-9]-\d\d|2025|example/i,
     label: "Dear Colleague Letter GEN-26-01", title: "2026-27 Pell Grant maximum and minimum award amounts",
     quote: "for the 2026–27 award year, the maximum Pell Grant award remains fixed at $7,395. This situation could change at any time pending further action by Congress.",
     url: `${LIB}dear-colleague-letters/2026-01-30/2026-27-federal-pell-grant-maximum-and-minimum-award-amounts`, date: "2026-01-30", checked: "2026-12-23",
@@ -19,6 +19,12 @@ export const NOTICES: Notice[] = [
     match: /school[^?]*\b(set|lower|own)\b[^?]*\b(loan )?limits?\b|\bprogram[- ]level\b[^?]*\blimits?\b/i,
     label: "Dear Colleague Letter GEN-26-02", title: "Implementing the new institutional authority to set program-level federal student loan limits",
     quote: "", url: `${LIB}dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits`, date: "2026-06-26", checked: "2026-12-23",
+  },
+  {
+    match: /\bdrugs?\b[^?]*\b(convict\w*|charge\w*|offen[sc]e|possession|felony|record)\b|\bconvict\w*[^?]*\bdrugs?\b|\bselective service\b/i,
+    label: "Dear Colleague Letter GEN-21-04", title: "Removal of Selective Service and drug conviction requirements for Title IV eligibility",
+    quote: "failing to register with the Selective Service or having a drug conviction while receiving federal Title IV aid will no longer impact a student’s Title IV aid eligibility.",
+    url: `${LIB}dear-colleague-letters/2021-06-11/early-implementation-fafsa-simplification-acts-removal-selective-service-and-drug-conviction-requirements-title-iv-eligibility`, date: "2021-06-11", checked: "2026-12-26",
   },
 ];
 export const noticesFor = (q: string) => NOTICES.filter((n) => n.match.test(q) && !n.not?.test(q));
