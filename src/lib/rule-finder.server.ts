@@ -1,7 +1,7 @@
 // Finds the official section that best fits a question, then reads its text live from the official page.
 import { asksWhatsNew, noticesFor, type Notice } from "@/data/ed-source-desk/notices";
 import { parseChapter } from "@/lib/handbook-parse";
-import { paragraphText, searchRules, type RuleHit, type RuleIndex } from "@/lib/rule-index";
+import { paragraphText, searchRules, startsAt, type RuleHit, type RuleIndex } from "@/lib/rule-index";
 
 const WAIT_MS = 6000;
 const MAX_EXCERPT = 6000;
@@ -38,8 +38,8 @@ export function excerpt(text: string, max = MAX_EXCERPT) {
   return { text: t.slice(0, at > max / 2 ? at : max).trimEnd(), shortened: true };
 }
 
-export type ReadSection = (section: string) => Promise<{ full_text: string; as_of_date: string }>;
-async function withText(hit: RuleHit, readSection: ReadSection): Promise<StartHere> {
+export type ReadSection = (section: string) => Promise<{ full_text: string; as_of_date: string; saved_copy?: boolean }>;
+async function withText(q: string, hit: RuleHit, readSection: ReadSection): Promise<StartHere> {
   const { source, heading, paragraph } = hit;
   const base: StartHere = {
     kind: source.kind, label: source.kind === "cfr" && paragraph ? `${source.label}(${paragraph})` : source.label,
@@ -49,7 +49,9 @@ async function withText(hit: RuleHit, readSection: ReadSection): Promise<StartHe
     if (source.kind === "cfr") {
       const r = await Promise.race([readSection(source.label.replace("34 CFR ", "")), new Promise<never>((_, no) => setTimeout(() => no(new Error("slow")), WAIT_MS))]);
       const t = paragraph ? paragraphText(r.full_text, paragraph) : r.full_text;
-      return t ? { ...base, ...excerpt(t), as_of: r.as_of_date, as_of_note: "Regulation text as of" } : base;
+      const part = t ? startsAt(q, heading, t) : null;
+      const note = r.saved_copy ? "Saved copy of the regulation as of" : "Regulation text as of";
+      return t ? { ...base, ...(part ? { label: `${base.label}${part.label}` } : {}), ...excerpt(part?.text ?? t), as_of: r.as_of_date, as_of_note: note } : base;
     }
     if (source.kind === "handbook") {
       const p = await handbookPage(source.url);
@@ -69,5 +71,5 @@ export async function findRules(q: string, readSection: ReadSection): Promise<St
   const notices = noticesFor(q).map(fromNotice);
   // "What's new" is answered by the Federal Register and Aid Rule Watch, not by a standing section.
   const hits = asksWhatsNew(q) ? [] : searchRules(index, q, 3);
-  return [...notices, ...(await Promise.all(hits.map((h) => withText(h, readSection))))].slice(0, 3);
+  return [...notices, ...(await Promise.all(hits.map((h) => withText(q, h, readSection))))].slice(0, 3);
 }
