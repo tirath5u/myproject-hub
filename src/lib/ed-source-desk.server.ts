@@ -4,6 +4,7 @@ import {
 } from "@/lib/handbook-lookup";
 import { asksWhatsNew } from "@/data/ed-source-desk/notices";
 import { findRules, excerpt } from "@/lib/rule-finder.server";
+import { savedSection } from "@/data/ed-source-desk/saved-regulations";
 import { letteredParagraphs, paragraphText } from "@/lib/rule-index";
 const MAX_TEXT = 30_000;
 const UA = "myproduct.life ED Source Desk (+https://myproduct.life/query-reg)";
@@ -83,7 +84,7 @@ async function get(url: string, headers: Record<string, string> = {}, log?: Atte
       continue;
     }
     const body = (await res.text()).slice(0, 300);
-    throw new UpstreamError(res.status, `Upstream ${host} returned ${res.status}${retryable ? ` after ${attempt + 1} attempts` : ""}: ${body}`, retryable);
+    throw new UpstreamError(res.status, `Upstream ${host} returned ${res.status}${retryable ? ` after ${attempt + 1} attempts` : ""}: ${body}`, retryable || res.status === 403);
   }
 }
 
@@ -204,7 +205,7 @@ function route(q: string): LookupInput {
   return { mode: "fr-search", q, per_page: 3 };
 }
 
-function stripXml(xml: string) {
+export function stripXml(xml: string) {
   return xml
     .replace(/<\/(P|HEAD|FP|HD)>/gi, "\n\n")
     .replace(/<[^>]+>/g, "")
@@ -218,7 +219,29 @@ async function cap(text: string) {
   return { text: t, truncated, content_hash: await sha256(text) };
 }
 
+// eCFR sometimes refuses the address this site shares with others. When it does, leave it alone for a while.
+const ECFR_WAIT_MS = 5000;
+const ECFR_PAUSE_MS = 10 * 60 * 1000;
+let ecfrPausedUntil = 0;
+/** The live regulation, or the dated saved copy when eCFR refuses, fails, or is slow. */
 async function ecfr(title: string, section: string, log?: AttemptLog) {
+  const saved = title === "34" ? await savedSection(section) : null;
+  if (!saved) return ecfrLive(title, section, log);
+  if (Date.now() >= ecfrPausedUntil) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const live = ecfrLive(title, section, log).catch((e) => {
+      if (e instanceof UpstreamError && e.status === 403) ecfrPausedUntil = Date.now() + ECFR_PAUSE_MS;
+      return null;
+    });
+    const page = await Promise.race([live, new Promise<null>((done) => { timer = setTimeout(() => done(null), ECFR_WAIT_MS); })]);
+    clearTimeout(timer);
+    if (page) return page;
+  }
+  log?.push({ host: "www.ecfr.gov", attempt: 0, status: "saved copy", waited_ms: 0, at: now() });
+  return regulation(title, section, saved.title, saved.text, saved.as_of, 200, true);
+}
+
+async function ecfrLive(title: string, section: string, log?: AttemptLog) {
   const titles = await ecfrTitles(log);
   const date = titles.titles.find((t) => String(t.number) === title)?.latest_issue_date;
   if (!date) throw new UpstreamError(404, `Title ${title} not found in eCFR`);
@@ -234,21 +257,25 @@ async function ecfr(title: string, section: string, log?: AttemptLog) {
   }
   if (cached) log?.push({ host: "www.ecfr.gov", attempt: 0, status: "cache", waited_ms: 0, at: now() });
   const { xml, status } = await p;
-  const res = { status };
   const head = xml.match(/<HEAD>([\s\S]*?)<\/HEAD>/i)?.[1];
+  return regulation(title, section, head ? stripXml(head) : `§ ${section}`, stripXml(xml), date, status, false);
+}
+
+async function regulation(title: string, section: string, heading: string, text: string, date: string, status: number, saved: boolean) {
   const [pt] = section.split(".");
   return {
     ok: true,
     mode: "ecfr-section",
     citation_id: `ecfr:${title}-${section}`,
-    title: head ? stripXml(head) : `§ ${section}`,
+    title: heading,
     hierarchy: { title, part: pt, section },
     source_url: `https://www.ecfr.gov/current/title-${title}/section-${section}`,
-    ...(await cap(stripXml(xml))),
-    full_text: stripXml(xml), // used only for the word check; never returned to the browser
+    ...(await cap(text)),
+    full_text: text, // used only for the word check; never returned to the browser
     fetched_at: now(),
-    http_status: res.status,
+    http_status: status,
     as_of_date: date,
+    saved_copy: saved,
     authority_rank: 1,
     authority_label: "eCFR regulation text (highest authority)",
     refuse: false,
@@ -766,11 +793,18 @@ export async function lookup(input: LookupInput, opts: LookupOptions = {}) {
     }
     const routed = route(q) as Extract<LookupInput, { mode: string }>;
     const named = /(?:§\s*)?\b\d{3}\.\d{1,4}[a-z]?\b/.test(q);
-    const readSection = async (s: string) => (await ecfr("34", s, log)) as { full_text: string; as_of_date: string };
+    const readSection = async (s: string) => (await ecfr("34", s, log)) as { full_text: string; as_of_date: string; saved_copy: boolean };
+    // One source failing must not hide what the others found.
+    let failed: unknown = null;
     const [primary, hb, startHere] = await Promise.all([
-      routedLookup(routed, log), handbookSearch(q, opts.includeStaged === true),
+      routedLookup(routed, log).catch((e): AnyResult => {
+        if (named) throw e;
+        failed = e;
+        return { ok: true, mode: "no-confident-cite", refuse: false, no_match: true, no_confident_cite: true, citation_ids: [], text: null, query: q, fetched_at: now() };
+      }), handbookSearch(q, opts.includeStaged === true),
       named ? [] : findRules(q, readSection).catch((e) => { console.error("rule finder failed", e); return []; }),
     ]);
+    if (failed && !startHere.length && !hb.passages.length) throw failed;
     // "34 CFR 668.164(h)": show paragraph (h), not the start of a long section.
     const letter = q.match(/\d{3}\.\d+[a-z]?\s*\(([a-z])\)/)?.[1];
     const paragraph = primary.mode === "ecfr-section" && letter ? paragraphText(primary.full_text as string, letter) : null;

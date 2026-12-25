@@ -83,6 +83,17 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\b(origination|loan) fees?\b/i, /: Loan fee for Direct Subsidized/],
   [/\b(selected|picked|chosen|flagged)\b[^?]*\bverif\w*[^?]*\b(what (now|next|do i|should i|happens)|now what)\b/i, /^Deadlines for submitting documentation and the consequences of failing/, /\bV[1-6]\b/i],
 ];
+/** Long paragraphs where the answer is a numbered part further down. */
+const STARTS_AT: [RegExp, RegExp, string][] = [[/\bfirst[- ]time\b/i, /^Processing loan proceeds$/, "(5)"]];
+export function startsAt(q: string, heading: string, text: string) {
+  const label = STARTS_AT.find(([asks, section]) => asks.test(q) && section.test(heading))?.[2];
+  if (!label) return null;
+  const parts = text.split(/\n\s*\n/).map((p) => p.trim());
+  const from = parts.findIndex((p) => p.startsWith(label));
+  if (from < 0) return null;
+  const next = parts.findIndex((p, i) => i > from && p.startsWith(`(${Number(label.slice(1, -1)) + 1})`));
+  return { label, text: parts.slice(from, next < 0 ? undefined : next).join("\n\n") };
+}
 function rightSection(q: string, heading: string) {
   // One named verification group: its section lists the items. Two or more: the overview fits better.
   const groups = new Set(q.toUpperCase().match(/\bV[1-6]\b/g));

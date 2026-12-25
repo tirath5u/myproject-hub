@@ -26,6 +26,13 @@ export const NOTICES: Notice[] = [
     quote: "failing to register with the Selective Service or having a drug conviction while receiving federal Title IV aid will no longer impact a student’s Title IV aid eligibility.",
     url: `${LIB}dear-colleague-letters/2021-06-11/early-implementation-fafsa-simplification-acts-removal-selective-service-and-drug-conviction-requirements-title-iv-eligibility`, date: "2021-06-11", checked: "2026-12-26",
   },
+  {
+    match: /\b(origination|loan) fees?\b|\bfees?\b[^?]*\b(direct|plus|student|unsub\w*|sub\w*) loans?\b/i,
+    not: /late|collection|tuition|20(1\d|2[0-5])\b/i,
+    label: "Electronic Announcement GENERAL-26-28", title: "FY27 Sequester-Required Changes to the Title IV Student Aid Programs",
+    quote: "for all loans where the first disbursement is made on or after Oct. 1, 2020, and before Oct. 1, 2027, the loan fees are as follows:\n1.057% for Direct Subsidized Loans and Direct Unsubsidized Loans.\n4.228% for Direct PLUS Loans (for both parent borrowers and graduate and professional student borrowers).",
+    url: `${LIB}electronic-announcements/2026-05-13/fy27-sequester-required-changes-title-iv-student-aid-programs`, date: "2026-05-13", checked: "2026-12-26",
+  },
 ];
 export const noticesFor = (q: string) => NOTICES.filter((n) => n.match.test(q) && !n.not?.test(q));
 

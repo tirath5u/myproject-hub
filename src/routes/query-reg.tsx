@@ -40,7 +40,7 @@ type Place = {
 type FrDoc = { citation_id: string; title: string; source_url: string; publication_date: string; authority_label?: string };
 type Result = {
   ok: boolean; error?: string; capped?: boolean; mode?: string; refuse?: boolean; refuse_reason?: string;
-  citation_id?: string; title?: string; source_url?: string; text?: string | null; truncated?: boolean; as_of_date?: string;
+  citation_id?: string; title?: string; source_url?: string; text?: string | null; truncated?: boolean; as_of_date?: string; saved_copy?: boolean;
   source_unavailable?: boolean; results?: FrDoc[]; related_documents?: FrDoc[]; official_amount_notice?: string | null;
   definitions?: { term: string; citation_id: string; text: string; source_url: string }[];
   start_here?: Place[]; whats_new?: boolean; general_rule_only?: boolean;
@@ -170,7 +170,7 @@ function QueryRegPage() {
       <section className="mt-14 border-t border-border pt-8">
         <h2 className={h2}>What it searches</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5">
-          <li><strong>Federal regulations.</strong> The student aid parts of 34 CFR, read live from eCFR.</li>
+          <li><strong>Federal regulations.</strong> The student aid parts of 34 CFR, read live from eCFR. If eCFR does not answer, you see a saved copy with its date.</li>
           <li><strong>The 2026-27 FSA Handbook.</strong> All nine volumes, including Volume 8 on Direct Loans and reduced annual loan limits, plus the Application and Verification Guide and the appendices. Read live from FSA Partner Connect.</li>
           <li><strong>ED's FAQs</strong> on loan limits, reduced annual loan limits, and Workforce Pell.</li>
           <li><strong>The Federal Register,</strong> when you ask about new or proposed rules.</li>
@@ -306,7 +306,7 @@ function NamedSection({ r }: { r: Result }) {
     <section>
       <PlaceCard p={{
         kind: "cfr", label: para ? `${number}(${para.letter})` : number, heading: (r.title ?? "").replace(/^§\s*[\d.a-z]+\s*/, ""),
-        url: r.source_url ?? "", text: para?.text ?? r.text ?? null, shortened: para ? para.shortened : !!r.truncated, as_of: r.as_of_date ?? null, as_of_note: "Regulation text as of",
+        url: r.source_url ?? "", text: para?.text ?? r.text ?? null, shortened: para ? para.shortened : !!r.truncated, as_of: r.as_of_date ?? null, as_of_note: r.saved_copy ? "Saved copy of the regulation as of" : "Regulation text as of",
       }} />
       {!!r.section_contents?.length && (
         <details className="mt-4">
