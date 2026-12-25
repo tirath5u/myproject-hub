@@ -58,6 +58,14 @@ const ALSO: [RegExp, string][] = [
 const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i, /test-based/i];
 const CAMPUS_BASED = /campus[- ]based|perkins|fseog|work[- ]study|\bfws\b/i;
 
+/** Two questions whose own section words alone rank too low. */
+function rightSection(q: string, heading: string) {
+  // One named verification group: its section lists the items. Two or more: the overview fits better.
+  const groups = new Set(q.toUpperCase().match(/\bV[1-6]\b/g));
+  if (groups.size === 1 && heading.startsWith(`${[...groups][0]}\u2014`)) return true;
+  return heading === "Duration of Eligibility" && /\bpell\b/i.test(q) && /\blifetime (limit|maximum)\b|\bhow (many|long)\b[^?]*\b(years?|semesters?|terms?)\b/i.test(q);
+}
+
 export type RuleHit = { source: RuleSource; heading: string; paragraph: string; score: number };
 
 let postings: { of: RuleIndex; map: Map<string, [number, number][]> } | null = null;
@@ -96,7 +104,7 @@ export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] 
     const [src, heading] = ix.d[i];
     const narrow = SPECIAL.some((re) => re.test(heading) && !re.test(q))
       || (/\/vol6\/|section-67[456]\./.test(ix.sources[src].url) && !CAMPUS_BASED.test(q));
-    return { i, score: (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1)
+    return { i, score: (rightSection(q, heading) ? 1.8 : 1) * (s + bonus * (0.5 + (0.5 * named) / Math.max(1, head.size))) * (narrow ? 0.6 : 1)
       // Someone who asks for the regulation should see the regulation.
       * (/\b(regulat\w+ (authority|citation)|cfr|which regulation)\b/i.test(q) && ix.sources[src].kind === "cfr" ? 1.4 : 1) };
   }).sort((a, b) => b.score - a.score);

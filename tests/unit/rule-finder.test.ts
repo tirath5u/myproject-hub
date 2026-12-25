@@ -93,6 +93,22 @@ describe("notices and new rules", () => {
   });
 });
 
+describe("questions from an independent test on 2026-12-25", () => {
+  const first = (q: string) => { const h = searchRules(ix, q, 1)[0]; return `${h?.source.label} ${h?.heading}`; };
+  test("the section that answers comes first", () => {
+    expect(first("What verification items must be verified for applicants selected in the standard verification group V1?")).toContain("Standard Verification Group");
+    expect(first("how many years can someone get a pell grant, whats the lifetime limit?")).toContain("Duration of Eligibility");
+    expect(first("What are the verification tracking groups V1, V4, and V5 for 2026-27?")).toContain("Verification Tracking Groups");
+  });
+  test("being picked for verification gets the general rule, but personal details are still refused", () => {
+    const q = "my fafsa got picked for verification, what documents do i have to turn in and what happens if i dont?";
+    expect(detectRefuse(q)).toBeNull();
+    expect(asksGeneralRuleForSelf(q)).toBe(true);
+    expect(first(q)).toMatch(/failing to provide documentation|Failure to Submit/);
+    for (const no of ["my fafsa got picked for verification and my son is a dependent, what do i do?", "my fafsa was selected for verification, my SAI is 1200, what now?", "Why is my FAFSA wrong?"]) expect([no, detectRefuse(no)]).toEqual([no, "student-specific"]);
+  });
+});
+
 describe("general questions are not refused", () => {
   test("aid paperwork and general rules pass, personal details do not", () => {
     for (const q of ["Can a school use a tax return transcript or W-2 to verify income?", "How does the FAFSA bring in IRS tax information?", "Can I get Pell if I am enrolled less than half time?"]) expect([q, detectRefuse(q)]).toEqual([q, null]);
