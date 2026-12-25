@@ -193,3 +193,40 @@ describe("live round 4 questions", () => {
     expect(part?.text).toBe("Master Promissory Note (MPN): (1) A promissory note.\n\n(2) For MPNs.");
   });
 });
+
+describe("round 5 questions, students and aid office staff", () => {
+  const first = (q: string) => { const h = searchRules(ix, q, 1)[0]; return `${h?.source.label} ${h?.heading}`; };
+  test("the section that answers comes first", () => {
+    const right: [string, RegExp][] = [
+      ["what is a module in r2t4?", /Examples of Using the Six Questions/],
+      ["what is an unofficial withdrawal?", /Part 1\u2014Withdrawal Date$/],
+      ["what is a cohort default rate?", /Chapter 4 Cohort Default Rates$/],
+      ["what is the difference between subsidized and unsubsidized loans?", /General Eligibility$/],
+      ["can a student with an overpayment get aid?", /Overpayments for Which the Student Is Responsible$/],
+      ["what is the nslds?", /NSLDS Financial Aid History$/],
+      ["can a student get aid at two schools at once?", /Prohibition on Receiving Two Pell/],
+      ["what is cost of attendance made of?", /Cost of Attendance \(Budget\)$/],
+      ["can a computer be included in cost of attendance?", /Books, Course Materials/],
+      ["how late can a school disburse aid after the student leaves?", /Volume 4, Chapter 2 Late Disbursements$/],
+      ["how do i calculate pell for a clock hour program?", /Pell Formula 4/],
+      ["what is a borrower based academic year?", /Borrower-Based Academic Year$/],
+      ["is a foster youth independent?", /Student Personal Circumstances/],
+      ["does a married student need parent info?", /Student Personal Circumstances/],
+      ["does a parent without a social security number need to sign the fafsa?", /Contributors with No Social Security Number$/],
+      ["which tax year does the 2026-27 fafsa use?", /Federal Tax Information$/],
+      ["what is loan proration for graduating seniors?", /Prorating Loan Limits for Remaining Periods/],
+      ["can i increase my loan in the spring?", /Increasing the Loan Amount/],
+      ["can i get my loans forgiven if my school closes?", /Closed school discharge/],
+    ];
+    for (const [q, section] of right) expect([q, detectRefuse(q), section.test(first(q)) || first(q)]).toEqual([q, null, true]);
+  });
+  test("Selective Service rules that no longer decide aid are not offered as the answer", () => {
+    const q = "is selective service still required for aid?";
+    expect(noticesFor(q).some((n) => /GEN-21-04/.test(n.label))).toBe(true);
+    expect(searchRules(ix, q, 5).some((h) => /Selective Service registration/.test(h.heading))).toBe(false);
+  });
+  test("a change question with someone's facts is still refused", () => {
+    expect(detectRefuse("can i increase my loan? my SAI is 3200")).toBe("student-specific");
+    expect(detectRefuse("can i lower my son's loan?")).toBe("student-specific");
+  });
+});

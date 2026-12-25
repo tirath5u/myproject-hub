@@ -79,6 +79,17 @@ const ALSO: [RegExp, string][] = [
   [/\b(paid out|pay out)\b/i, "disbursement timing term-based programs credit hours payment period"],
   [/\bloans?\b[^?]*\b(chang|switch)\w*\b[^?]*\bschools?\b/i, "transfers between schools annual loan limit"],
   [/\balready have a (masters?|graduate|doctoral|law)\b/i, "incoming graduate student prior graduate degree annual limit"],
+  [/\bmodules?\b[^?]*\b(r2t4|withdraw\w*)\b/i, "examples using six questions determine scheduled complete two courses modules withdrawn"],
+  [/\bunofficial(ly)?\b/i, "part 1 withdrawal date midpoint without providing notification"],
+  [/\b(two|2|both|more than one|multiple) (schools|colleges|institutions)\b/i, "concurrent enrollment prohibition receiving two pell grant payments"],
+  [/\bmade (up )?of\b[^?]*|\b(computer|laptop)\b/i, "books course materials supplies equipment components"],
+  [/\bcost of attendance\b|\bcoa\b/i, "budget"],
+  [/\bfoster\b|\bveteran\b[^?]*\bindependent\b|\bmarried\b/i, "student personal circumstances independent dependency status"],
+  [/\b(which|what) (tax )?year\b[^?]*\b(fafsa|tax)\b|\b(which|what) tax year\b/i, "federal tax information award year based on tax year"],
+  [/\bproration\b|\bprorat\w*/i, "prorating loan limits remaining periods shorter than an academic year"],
+  [/\bincrease\b[^?]*\bloan\b/i, "increasing loan amount grade level dependency status changes"],
+  [/\bschool closes?\b|\bclosed school\b/i, "closed school discharge borrower qualification"],
+  [/\boverpayment\b/i, "student is responsible loses eligibility"],
   [/too much (aid|money|loan)|over[- ]?award/i, "overaward overpayment"],
   [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
 ];
@@ -86,7 +97,8 @@ const ALSO: [RegExp, string][] = [
 // A section about a special case is not the general answer unless the question names that case.
 const SPECIAL = [/correspondence/i, /consortium/i, /incarcerat|prison/i, /perkins|ndsl/i, /teach grant/i, /\bfseog\b/i, /work[- ]study/i, /deceased|died|death/i, /foreign/i, /transfer/i, /teacher/i, /health profession/i, /dual[- ]degree/i, /test-based/i, /school-selected/i, /professional judgment|\bpj\b/i];
 // Still printed in the regulations, but the FAFSA Simplification Act ended it (Dear Colleague Letter GEN-21-04).
-const ENDED = /section-668\.40\b/;
+const ENDED = /section-668\.(37|40)\b/;
+const ENDED_PART = /Selective Service registration/;
 const CAMPUS_BASED = /campus[- ]based|perkins|fseog|work[- ]study|\bfws\b/i;
 
 /** Common questions whose own section shares too few words with the way people ask, and the section that answers each. */
@@ -131,6 +143,25 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bparents?\b[^?]*\b(refuse|won'?t|will not)\b/i, /^(Dependent Students Without Parent Support|Direct Unsubsidized Loans for Students Whose Parents)/],
   [/\b(loans?)\b[^?]*\b(chang|switch|transfer)\w*\b[^?]*\bschools?\b|\btransfer\w*\b[^?]*\bschools?\b[^?]*\bloans?\b/i, /^Transfers Between Schools$/, /exception|legacy|grandfather/i],
   [/\balready have a (masters?|graduate|doctoral|law)\b/i, /^GPSLL-Q2/, /pell/i],
+  [/\bmodules?\b[^?]*\b(r2t4|withdraw\w*)\b/i, /^Examples of Using the Six Questions/, /exempt/i],
+  [/\bunofficial(ly)?\b/i, /^Part 1\u2014Withdrawal Date$/],
+  [/\b(two|2|both|more than one|multiple) (schools|colleges|institutions)\b/i, /^Prohibition on Receiving Two Pell Grant Payments/, /plus|loan|exception|consortium/i],
+  [/\bwhat\b[^?]*\b(cost of attendance|coa)\b[^?]*\b(made|include\w*|cover\w*|consist\w*)\b|\bwhat\b[^?]*\b(in|is) (the |my )?(cost of attendance|coa)\b/i, /^Cost of Attendance \(Budget\)$/, /pell|incarcerat|online|distance/i],
+  [/\b(computer|laptop)\b/i, /^Books, Course Materials, Supplies, and Equipment$/],
+  [/\bfoster\b|\b(veteran|married)\b[^?]*\b(independent|dependent|parents?)\b/i, /^Student Personal Circumstances \(5\)/, /benefit/i],
+  [/\b(which|what) (tax )?year\b[^?]*\b(fafsa|tax)\b|\b(which|what) tax year\b/i, /^Federal Tax Information$/],
+  [/\bprorat\w*\b[^?]*\b(graduat\w*|seniors?|final|last|remaining)\b|\b(graduat\w*|seniors?|final|last|remaining)\b[^?]*\bprorat\w*/i, /^Prorating Loan Limits for Remaining Periods/, /early/i],
+  [/\bincrease\b[^?]*\bloan\b/i, /^Increasing the Loan Amount When a Student.s Grade Level/, /health|parent|plus/i],
+  [/\b(school|college) clos(es?|ed|ing)\b|\bclosed school\b/i, /^Closed school discharge: Borrower qualification/, /exception|record/i],
+  [/\boverpayment\b[^?]*\b(get|eligible|receive|qualify|aid)\b/i, /^Overpayments for Which the Student Is Responsible$/, /return|report|refer|school/i],
+  [/\bwhat\b[^?]*\bcohort default rates?\b/i, /^Cohort Default Rates$/, /calculat|appeal|consequence/i],
+  [/\bcalculat\w*\b[^?]*\bcohort default/i, /cohort default rates: Calculate the cohort/],
+  [/\bpell\b[^?]*\bclock[- ]?hour\b|\bclock[- ]?hour\b[^?]*\bpell\b/i, /^Pell Formula 4/, /graduate early|enrollment intensity|payment period/i],
+  [/\bwhat is\b[^?]*\bnslds\b/i, /^NSLDS Financial Aid History$/],
+  [/\bdifference\b[^?]*\bsubsidized\b/i, /^Direct Subsidized Loans and Direct Unsubsidized Loans . General Eligibility$/],
+  [/\blate\b[^?]*\bdisburs\w*/i, /^Late Disbursements$/, /post-?withdr|verif/i],
+  [/\b(borrower[- ]based academic year|bbay)\b/i, /^Borrower-Based Academic Year$/, /exception|credential|reduc|sor\b/i],
+  [/\b(parent|contributor|spouse)\b[^?]*\b(without|no|doesn'?t have)\b[^?]*\b(social security|ssn)\b/i, /^Contributors with No Social Security Number$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
@@ -187,7 +218,7 @@ export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] 
     const idf = Math.log(1 + (n - list.length + 0.5) / (list.length + 0.5));
     for (const [i, tf] of list) scores.set(i, (scores.get(i) ?? 0) + (weight * idf * tf * 2.2) / (tf + 1.2 * (0.25 + (0.75 * ix.d[i][2]) / avg)));
   }
-  const ranked = [...scores].filter(([i]) => !ENDED.test(ix.sources[ix.d[i][0]].url)).map(([i, s]) => {
+  const ranked = [...scores].filter(([i]) => !ENDED.test(ix.sources[ix.d[i][0]].url) && !ENDED_PART.test(ix.d[i][1])).map(([i, s]) => {
     const head = new Set(words(ix.d[i][1]));
     let bonus = 0, named = 0;
     for (const [w, weight] of weights) if (head.has(w)) { named++; bonus += weight * Math.log(1 + n / open(ix, w).length); }
