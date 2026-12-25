@@ -109,6 +109,38 @@ describe("questions from an independent test on 2026-12-25", () => {
   });
 });
 
+describe("more everyday questions, 2026-12-26", () => {
+  const first = (q: string) => { const h = searchRules(ix, q, 1)[0]; return `${h?.source.label} ${h?.heading} ${h?.paragraph}`; };
+  test("the section that answers comes first", () => {
+    for (const [q, want] of [
+      ["im selected for verification, what now?", "668.60"],
+      ["does pell count toward a max number of semesters?", "Duration of Eligibility"],
+      ["What is the deadline to return unearned Title IV funds after a student withdraws?", "Time Frame for the Return of Title IV Funds"],
+      ["can a student with a bachelor's degree get a pell grant?", "General Eligibility Requirements for Federal Pell Grants"],
+      ["how long does a first time borrower have to wait for their first loan payment?", "685.303 Processing loan proceeds b"],
+      ["What is the origination fee on a Direct Loan?", "685.202"],
+      ["do i have to be a us citizen to get financial aid?", "U.S. Citizenship & Eligible Noncitizens"],
+      ["can parents get a plus loan with bad credit?", "Adverse Credit History"],
+      ["what is the 150 percent rule for SAP?", "Maximum Timeframe Measure for SAP"],
+      ["how fast must a school give me my credit balance refund?", "Paying Title IV Credit Balances"],
+      ["what counts as a full academic year?", "Academic Year Definition"],
+      ["how long do schools keep student aid records?", "Record Retention Periods"],
+      ["how many credits do i need for a direct loan?", "Effects of Enrollment Status on Direct Loan Eligibility"],
+      ["Can a student with a bachelor's degree get Workforce Pell?", "Workforce"],
+    ]) expect([q, first(q)]).toEqual([q, expect.stringContaining(want)]);
+  });
+  test("a general can-I question is answered, one with personal facts is not", () => {
+    for (const q of ["can i get pell at two schools at the same time?", "Can I get a Pell Grant for a second degree after I graduate?"]) expect([q, detectRefuse(q)]).toEqual([q, null]);
+    for (const q of ["Can I get Pell at State if my SAI is 900?", "Can I get $5,000 for summer?", "Can I get aid for my son at two schools?", "Am I eligible?"]) expect([q, detectRefuse(q)]).toEqual([q, "student-specific"]);
+  });
+  test("a drug conviction question gets the letter that ended the penalty, not the old regulation", () => {
+    const q = "can i get aid if i already have a drug conviction?";
+    expect(noticesFor(q)[0]?.label).toContain("GEN-21-04");
+    expect(searchRules(ix, q, 5).some((h) => /668\.40/.test(h.source.label))).toBe(false);
+    expect(noticesFor("does pell count toward a max number of semesters?")).toEqual([]);
+  });
+});
+
 describe("general questions are not refused", () => {
   test("aid paperwork and general rules pass, personal details do not", () => {
     for (const q of ["Can a school use a tax return transcript or W-2 to verify income?", "How does the FAFSA bring in IRS tax information?", "Can I get Pell if I am enrolled less than half time?"]) expect([q, detectRefuse(q)]).toEqual([q, null]);

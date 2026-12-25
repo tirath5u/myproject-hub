@@ -157,11 +157,13 @@ const OWN_TAXES = /\b(deduct\w*|tax credit|file (my|his|her|their|our) taxes|tax
 // "Can I get Pell if I am less than half time?" asks for the general rule, unless it gives personal facts.
 // "If I drop my classes, do I pay back Pell?" is the same question the other way round.
 const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?)\b|^\s*if\s+i\b[^?]*\b(do|can|will|would|could|am)\s+i\b/i;
+// "Can I get Pell at two schools at the same time?" describes a situation the rules cover, not a person.
+const GENERAL_CAN_I = /^\s*can\s+i\s+(still\s+)?(get|receive|qualify)\b[^?]*\b(at|after|during|twice|again|from|for (the )?(summer|a second|two|both))\b/i;
 // "My FAFSA got picked for verification, what do I turn in?" asks how verification works.
 const PICKED_FOR_VERIFICATION = /\bmy\s+(fafsa|isir|application)\b[^?.]{0,20}\b(picked|selected|chosen|flagged)\b[^?.]{0,12}\bverif\w*[^]*\b(what|how|when|why|do i|which)\b/i;
 const PERSONAL_FACTS = /\b(my|our)\s+(daughter|son|child|kid|wife|husband|spouse|dependent)\b|\bi'?m\s+incarcerated\b|\$\s?\d|\b(isir|sai|efc)\b[^?]{0,20}(is|=|of)\s*-?\d|\b\d{3}-?\d{2}-?\d{4}\b/i;
 /** The visitor asked about their own case in general terms: show the general rule and say who decides. */
-export const asksGeneralRuleForSelf = (q: string) => (GENERAL_IF.test(q) || PICKED_FOR_VERIFICATION.test(q)) && !PERSONAL_FACTS.test(q);
+export const asksGeneralRuleForSelf = (q: string) => (GENERAL_IF.test(q) || GENERAL_CAN_I.test(q) || PICKED_FOR_VERIFICATION.test(q)) && !PERSONAL_FACTS.test(q);
 
 export function detectRefuse(q: string): string | null {
   for (const r of REFUSE_RULES) {
