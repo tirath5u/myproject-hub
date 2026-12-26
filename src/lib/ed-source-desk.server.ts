@@ -173,7 +173,7 @@ const GENERAL_EFFECT = /^\s*(what happens (to|with)\b|(how )?(does|do|will|would
 // "My FAFSA got picked for verification, what do I turn in?" asks how verification works.
 const PICKED_FOR_VERIFICATION = /\bmy\s+(fafsa|isir|application)\b[^?.]{0,20}\b(picked|selected|chosen|flagged)\b[^?.]{0,12}\bverif\w*[^]*\b(what|how|when|why|do i|which)\b/i;
 // "I lost my job, can I get more aid?" and "Can my loan be discharged if my school closes?" describe situations the rules cover.
-const GENERAL_SITUATION = /^\s*(if\s+)?i\s+(just\s+)?(lost my job|got laid off|was laid off)\b[^]*\b(can|how|what|will|does)\b|^\s*can\s+my\s+(student\s+)?loans?\s+be\s+(discharged|forgiven|cancell?ed)\s+(if|when)\b/i;
+const GENERAL_SITUATION = /^\s*(if\s+)?i\s+(just\s+)?(lost my job|got laid off|was laid off)\b[^]*\b(can|how|what|will|does)\b|^\s*can\s+my\s+(student\s+)?loans?\s+be\s+(discharged|forgiven|cancell?ed)\s+(if|when)\b|^\s*what if i (made|make) a mistake on my fafsa\s*\??$|^\s*how long does it (usually )?take to get my (aid|loan|money)\s*\??$|^\s*can i (get|receive) (financial )?aid in (prison|jail)\s*\??$|^\s*can i get a teach grant\s*\??$/i;
 const PERSONAL_FACTS = /\b(my|our)\s+(daughter|son|child|kid|wife|husband|spouse|dependent)\b|\bi'?m\s+incarcerated\b|\$\s?\d|\b(isir|sai|efc)\b[^?]{0,20}(is|=|of)\s*-?\d|\b\d{3}-?\d{2}-?\d{4}\b/i;
 /** The visitor asked about their own case in general terms: show the general rule and say who decides. */
 export const asksGeneralRuleForSelf = (q: string) => (GENERAL_IF.test(q) || GENERAL_CAN_I.test(q) || GENERAL_EFFECT.test(q) || GENERAL_CHANGE.test(q) || PICKED_FOR_VERIFICATION.test(q) || GENERAL_SITUATION.test(q)) && !PERSONAL_FACTS.test(q);
