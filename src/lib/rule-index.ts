@@ -14,6 +14,13 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\b(when|how soon)\b[^?]*\b(start|begin)\w*\b[^?]*\b(repay\w*|pay(ing)?)\b|\bgrace period\b/i, "obligation repay direct subsidized loan repayment grace period"],
+  [/^(?![^?]*teach)[^?]*\bexit counseling\b/i, "direct loan student borrowers"],
+  [/\bschool\b[^?]*\b(lower|reduce|cut)\w*\b[^?]*\bloans?\b/i, "refusing to originate a loan or originating for less than a borrower's maximum eligibility"],
+  [/\bwhat\b[^?]*\b(60|sixty) ?(%|percent)[^?]*\brule\b/i, "percentage title iv aid earned withdrawal step"],
+  [/\b(in|still in|while in|during) high school\b|\bdual(ly)? enroll/i, "elementary secondary enrollment prohibition"],
+  [/\bparents?\b[^?]*\bborrow\b[^?]*\bindependent\b/i, "parent plus loans dependent undergraduate"],
+  [/\bcharge\w*\b[^?]*\bbefore\b[^?]*\baid\b/i, "disbursements payment period early"],
   [/\bpell\b[^?]*\b(less than|not|under|below) (full|half)[- ]?time\b|\b(less than|not|under|below) (full|half)[- ]?time\b[^?]*\bpell\b/i, "pell grants enrollment intensity"],
   [/\bfafsa\b[^?]*\b(due|late|last day)\b|\b(due|late|last day)\b[^?]*\bfafsa\b/i, "deadlines application processing cycle"],
   [/^(?![^?]*\b(limit|max|aggregate|parent|refus|withdr|difference|how much|year))[^?]*\b(what is|what's)\b[^?]*\b(un)?sub(sidized)?\b[^?]*\bloans?\b/i, "william ford federal direct loan program secretary subsidizes interest"],
@@ -217,6 +224,14 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bpell\b[^?]*\b(less than|not|under|below) (full|half)[- ]?time\b|\b(less than|not|under|below) (full|half)[- ]?time\b[^?]*\bpell\b/i, /^(Pell Grants and Enrollment Intensity|Pell Grant Enrollment Intensity for Term-Based Programs)$/, /clock|non-?term|consortium|correspondence|summer|transfer/i],
   [/\b(what is|what's)\b[^?]*\b(un)?sub(sidized)?\b[^?]*\bloans?\b/i, /^The William D\. Ford Federal Direct Loan Program: Under/, /limit|max|aggregate|parent|refus|withdr|difference/i],
   [/\bschool\b[^?]*\bnotif\w*\b[^?]*\bloans?\b/i, /^Direct Loan and TEACH Grant Notification$/],
+  [/\b(when|how soon)\b[^?]*\b(start|begin)\w*\b[^?]*\b(repay\w*|pay(ing)?)\b|\bgrace period\b/i, /^Obligation to repay: Direct (Subsidized|Unsubsidized) Loan repayment$/, /perkins|plus|teach|consolidat/i],
+  [/\bexit counseling\b/i, /^(Exit Counseling|Counseling borrowers: Exit counseling)$/, /teach/i],
+  [/\bwhat is\b[^?]*\b(return of title iv|r2t4)\b/i, /^General Requirements for Withdrawals and the Return of Title IV Funds$/],
+  [/\bschool\b[^?]*\b(lower|reduce|cut)\w*\b[^?]*\bloans?\b/i, /^Refusing To Originate a Loan/, /full[- ]?time|credits|sor\b|program|limit|deny/i],
+  [/\bwhat\b[^?]*\b(60|sixty) ?(%|percent)[^?]*\brule\b/i, /^Step 2: Percentage of Title IV Aid Earned$/, /perkins|clock/i],
+  [/\b(in|still in|while in|during) high school\b|\bdual(ly)? enroll/i, /^Elementary or Secondary Enrollment Prohibition$/],
+  [/\bparents?\b[^?]*\bborrow\b[^?]*\bindependent\b/i, /^Parent PLUS Loans$/],
+  [/\bwhat is a payment period\b/i, /^Payment Periods$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
@@ -257,7 +272,11 @@ function open(ix: RuleIndex, w: string) {
   return list;
 }
 
+/** The rules never answer these, so an unrelated match would mislead. */
+const NOT_IN_RULES = /\bdifference\b[^?]*\bgrants?\b[^?]*\bloans?\b|\bdifference\b[^?]*\bloans?\b[^?]*\bgrants?\b|\bgap year\b/i;
+
 export function searchRules(ix: RuleIndex, typed: string, limit = 3): RuleHit[] {
+  if (NOT_IN_RULES.test(typed) && !/\bteach\b/i.test(typed)) return [];
   // Students say "drop out" and "pay back"; the rules say "withdraw" and "return".
   const q = typed.replace(/\b(drop(s|ped|ping)? (out|(from )?(all|every)( of)?( (the|their|my))? class(es)?)|stop(s|ped)? (attending|going to (class|school)))\b/gi, "student withdraws")
     .replace(/schedule of reductions(?=[^?]*(clock|non-?term|nonstandard|bbay|calendar))/gi, "SOR").replace(/\bpay back\b/gi, "return funds");

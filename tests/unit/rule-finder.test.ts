@@ -246,6 +246,13 @@ describe("round 5 questions, students and aid office staff", () => {
       ["what is loan proration for graduating seniors?", /Prorating Loan Limits for Remaining Periods/],
       ["can i increase my loan in the spring?", /Increasing the Loan Amount/],
       ["can i get my loans forgiven if my school closes?", /Closed school discharge/],
+      ["when do i have to start repaying my loan?", /Obligation to repay: Direct (Uns|S)ubsidized/],
+      ["what is exit counseling?", /Volume 8, Chapter 2 Exit Counseling$/],
+      ["what is return of title iv funds?", /General Requirements for Withdrawals/],
+      ["what is the 60 percent rule?", /Step 2: Percentage/],
+      ["can parents borrow if the student is independent?", /Parent PLUS Loans$/],
+      ["can i get financial aid while in high school?", /Secondary Enrollment Prohibition$/],
+      ["what is a payment period?", /Volume 3, Chapter 1 Payment Periods$/],
       ["what is satisfactory academic progress?", /Satisfactory Academic Progress \(SAP\)$/],
       ["what is the teach grant?", /Eligibility for TEACH Grants$/],
       ["what is the deadline to submit a fafsa?", /Chapter 1 Deadlines$/],
@@ -261,6 +268,9 @@ describe("round 5 questions, students and aid office staff", () => {
     const q = "is selective service still required for aid?";
     expect(noticesFor(q).some((n) => /GEN-21-04/.test(n.label))).toBe(true);
     expect(searchRules(ix, q, 5).some((h) => /Selective Service registration/.test(h.heading))).toBe(false);
+  });
+  test("a question the rules do not answer shows nothing", () => {
+    expect(searchRules(ix, "what is the difference between a grant and a loan?", 3)).toEqual([]);
   });
   test("a change question with someone's facts is still refused", () => {
     expect(detectRefuse("can i increase my loan? my SAI is 3200")).toBe("student-specific");
