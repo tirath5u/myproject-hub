@@ -91,6 +91,10 @@ const ALSO: [RegExp, string][] = [
   [/\bschool closes?\b|\bclosed school\b/i, "closed school discharge borrower qualification"],
   [/\boverpayment\b/i, "student is responsible loses eligibility"],
   [/too much (aid|money|loan)|over[- ]?award/i, "overaward overpayment"],
+  [/\bchang\w*\b[^?]*\bmajors?\b[^?]*\baid\b|\baid\b[^?]*\bchang\w*\b[^?]*\bmajors?\b/i, "quantitative qualitative sap standards satisfactory academic progress"],
+  [/\bwhen\b[^?]*\b(start|begin|have to)\b[^?]*\b(pay\w*[^?]*\bloans? back|repay\w*)\b|\bwhen\b[^?]*\brepayment\b[^?]*\b(start|begin)s?\b/i, "obligation to repay direct subsidized unsubsidized loan repayment grace period"],
+  [/\bstudent\w*\b[^?]*\b(death|dies|died|passed away|deceased)\b/i, "when student receiving title iv aid dies federal student loan borrower teach grant recipient"],
+  [/\bfelon(s|y|ies)?\b/i, "confined or incarcerated individuals prison education programs"],
   [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
 ];
 
@@ -163,6 +167,13 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\blate\b[^?]*\bdisburs\w*/i, /^Late Disbursements$/, /post-?withdr|verif/i],
   [/\b(borrower[- ]based academic year|bbay)\b/i, /^Borrower-Based Academic Year$/, /exception|credential|reduc|sor\b/i],
   [/\b(parent|contributor|spouse)\b[^?]*\b(without|no|doesn'?t have)\b[^?]*\b(social security|ssn)\b/i, /^Contributors with No Social Security Number$/],
+  [/\bchang\w*\b[^?]*\bmajors?\b[^?]*\baid\b|\baid\b[^?]*\bchang\w*\b[^?]*\bmajors?\b/i, /^Quantitative and Qualitative SAP Standards$/, /exception|loan limit|plus/i],
+  [/\bcertificate (program|course)s?\b/i, /^(Regular Student in an Eligible Program|Basic Types of Eligible Programs)$/, /teach|workforce|prorat|loan limit|exception|post-?bac|graduate/i],
+  [/\b(what|which)\b[^?]*\b(documents?|documentation|paperwork)\b[^?]*\bverif\w*/i, /^Acceptable Documentation$/, /citizen|identity|perkins|homeless|high school/i],
+  [/\bwhen\b[^?]*\b(start|begin|have to)\b[^?]*\b(pay\w* (back|off)|pay\w*[^?]*\bloans? back|repay\w*)\b|\bwhen\b[^?]*\brepayment\b[^?]*\b(start|begin)s?\b/i, /^Obligation to repay: Direct (Subsidized|Unsubsidized) Loan repayment$/, /perkins|plus|parent|teach|consolidat|grant|overpay|pell|idr|income/i],
+  [/\bstudent\w*\b[^?]*\b(death|dies|died|passed away|deceased)\b/i, /^When a (Federal Student Loan Borrower or TEACH Grant Recipient Dies|Student Receiving Title IV Aid Dies)/, /parent|service ?member|match|flag|perkins/i],
+  [/\bfelon(s|y|ies)?\b/i, /^Confined or Incarcerated Individuals and Prison Education Programs$/],
+  [/\b(charge|fees?|cost|pay)\b[^?]*\b(process\w*|submit\w*|fill\w*|help\w*|for)\b[^?]*\b(fafsa|verification)\b/i, /^Prohibitions on Charging Fees and Penalties$/, /origination|direct loan|plus|tuition|collection|return/i],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
