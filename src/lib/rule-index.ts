@@ -103,6 +103,14 @@ const ALSO: [RegExp, string][] = [
   [/\bmarried\b[^?]*\bafter\b[^?]*\bfafsa\b/i, "updating information marital status"],
   [/\b(stipends?|wages|job|earnings)\b[^?]*\b(aid|fafsa)\b/i, "other financial assistance ofa"],
   [/\bgrants?\b[^?]*\bwithdr\w*/i, "step 10 return of title iv grant funds by the student"],
+  [/\bpart[- ]?time\b[^?]*\b(aid|loans?|student)\b|\b(aid|loans?)\b[^?]*\bpart[- ]?time\b|\bget\b[^?]*\bloans?\b[^?]*\bhalf[- ]time\b/i, "borrower eligibility student direct subsidized unsubsidized half-time basis enrollment intensity"],
+  [/\bwhat\b[^?]*\bisirs?\b|\bc[- ]?(flag|code)s?\b/i, "output documents institutional student information record comment codes associated"],
+  [/\bhow (many|long)\b[^?]*\bpell\b/i, "duration of eligibility pell grant lifetime eligibility used"],
+  [/\bhousing\b|\brent\b/i, "living expenses food housing"],
+  [/\bsub\w*\b[^?]*\bhow many years\b|\bhow many years\b[^?]*\bsub\w*\b/i, "aggregate loan limits direct subsidized unsubsidized"],
+  [/\bdisburse\b[^?]*\bafter receiving\b/i, "prompt disbursement three-day rule business days"],
+  [/\bgrad(uate)?\b[^?]*\bindependent\b/i, "student college career school plans graduate professional student independent"],
+  [/\b(package|award|originate|disburse|pay|paid|release)\w*\b[^?]*\bbefore\b[^?]*\bverification\b/i, "interim disbursements prior to completing verification"],
   [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
 ];
 
@@ -190,6 +198,15 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bmarried\b[^?]*\bafter\b[^?]*\bfafsa\b/i, /^(Updating Information|Student Current Marital Status \(3\))$/],
   [/\bpell\b[^?]*\bsecond (degree|bachelor\w*|baccalaureate)\b/i, /^General Eligibility Requirements for Federal Pell Grants$/],
   [/\bgrants?\b[^?]*\bwithdr\w*/i, /^Step 10: Return of Title IV Grant Funds by the Student$/, /teach|days|deadline|calculat/i],
+  [/\bpart[- ]?time\b[^?]*\b(aid|loans?|student)\b|\bget\b[^?]*\bloans?\b[^?]*\bhalf[- ]time\b/i, /^Borrower eligibility: Student Direct Subsidized or Direct Unsubsidized borrower$/, /pell|plus|reduc|sor|limit|perkins|work/i],
+  [/\bwhat is (an |the )?isirs?\b|\bc[- ]?(flag|code)s?\b/i, /^Output Documents$/],
+  [/\b(housing|rent)\b/i, /^Living Expenses \(Food and Housing\)$/, /status|homeless/i],
+  [/\bhow many years\b[^?]*\bsub\w*\b/i, /^Aggregate Loan Limits for Direct Subsidized Loans and Direct Unsubsidized Loans/],
+  [/\bdisburse\b[^?]*\bafter receiving\b/i, /^Prompt Disbursement \(Three-Day\) Rule$/],
+  [/\bgrad(uate)?\b[^?]*\bindependent\b/i, /^Student College or Career School Plans \(4\)$/, /limit/i],
+  [/\b(package|award|originate|disburse|pay|paid|release)\w*\b[^?]*\bbefore\b[^?]*\bverification\b/i, /^Interim Disbursements$/i],
+  [/\bhow (many|long)\b[^?]*\bpell\b/i, /^Duration of Eligibility$/, /workforce|process|take/i],
+  [/\bchild support\b[^?]*\b(income|count|fafsa|received?)\b/i, /^Annual Child Support Received \(21\)$/, /\bpaid\b|\bi pay\b|parent/i],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
