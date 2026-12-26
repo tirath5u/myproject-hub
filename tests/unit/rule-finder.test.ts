@@ -203,6 +203,8 @@ describe("round 5 questions, students and aid office staff", () => {
       ["what is a cohort default rate?", /Chapter 4 Cohort Default Rates$/],
       ["what is the difference between subsidized and unsubsidized loans?", /General Eligibility$/],
       ["can a student with an overpayment get aid?", /Overpayments for Which the Student Is Responsible$/],
+      ["how do i calculate return of title iv funds?", /Steps in a Return of Title IV Aid Calculation/],
+      ["what are the steps to do an r2t4?", /Steps in a Return of Title IV Aid Calculation/],
       ["what is the nslds?", /NSLDS Financial Aid History$/],
       ["can a student get aid at two schools at once?", /Prohibition on Receiving Two Pell/],
       ["what is cost of attendance made of?", /Cost of Attendance \(Budget\)$/],
