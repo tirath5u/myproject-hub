@@ -21,7 +21,7 @@ export const NOTICES: Notice[] = [
     quote: "", url: `${LIB}dear-colleague-letters/2026-06-26/implementing-new-institutional-authority-set-program-level-federal-student-loan-limits`, date: "2026-06-26", checked: "2026-12-23",
   },
   {
-    match: /\bdrugs?\b[^?]*\b(convict\w*|charge\w*|offen[sc]e|possession|felony|record)\b|\bconvict\w*[^?]*\bdrugs?\b|\bselective service\b/i,
+    match: /\bdrugs?\b[^?]*\b(convict\w*|charge\w*|offen[sc]e|possession|felony|record)\b|\bconvict\w*[^?]*\bdrugs?\b|\bfelon(s|y|ies)?\b[^?]*\baid\b|\bselective service\b/i,
     label: "Dear Colleague Letter GEN-21-04", title: "Removal of Selective Service and drug conviction requirements for Title IV eligibility",
     quote: "failing to register with the Selective Service or having a drug conviction while receiving federal Title IV aid will no longer impact a student’s Title IV aid eligibility.",
     url: `${LIB}dear-colleague-letters/2021-06-11/early-implementation-fafsa-simplification-acts-removal-selective-service-and-drug-conviction-requirements-title-iv-eligibility`, date: "2021-06-11", checked: "2026-12-26",
