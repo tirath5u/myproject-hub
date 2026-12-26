@@ -95,6 +95,14 @@ const ALSO: [RegExp, string][] = [
   [/\bwhen\b[^?]*\b(start|begin|have to)\b[^?]*\b(pay\w*[^?]*\bloans? back|repay\w*)\b|\bwhen\b[^?]*\brepayment\b[^?]*\b(start|begin)s?\b/i, "obligation to repay direct subsidized unsubsidized loan repayment grace period"],
   [/\bstudent\w*\b[^?]*\b(death|dies|died|passed away|deceased)\b/i, "when student receiving title iv aid dies federal student loan borrower teach grant recipient"],
   [/\bfelon(s|y|ies)?\b/i, "confined or incarcerated individuals prison education programs"],
+  [/\btax(es|able|ed)?\b[^?]*\b(pell|grants?|scholarships?)\b|\b(pell|grants?|scholarships?)\b[^?]*\btax(es|able|ed)?\b/i, "irs forms 1042 1042-s taxable qualified tuition"],
+  [/\bstatute of limitations?\b/i, "perkins litigation"],
+  [/\b(international|foreign) students?\b/i, "ineligible statuses documents eligible noncitizens documentation"],
+  [/\b(bad|low|poor|failing) grades?\b/i, "satisfactory academic progress quantitative qualitative sap standards"],
+  [/\b(correct|fix|update|change|mistake|error)\w*\b[^?]*\bfafsa\b|\bfafsa\b[^?]*\b(mistake|error|wrong)/i, "correcting errors how to submit corrections and updates updating information"],
+  [/\bmarried\b[^?]*\bafter\b[^?]*\bfafsa\b/i, "updating information marital status"],
+  [/\b(stipends?|wages|job|earnings)\b[^?]*\b(aid|fafsa)\b/i, "other financial assistance ofa"],
+  [/\bgrants?\b[^?]*\bwithdr\w*/i, "step 10 return of title iv grant funds by the student"],
   [/\bin default\b|defaulted/i, "default overpayment resolving regain eligibility"],
 ];
 
@@ -174,6 +182,14 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bstudent\w*\b[^?]*\b(death|dies|died|passed away|deceased)\b/i, /^When a (Federal Student Loan Borrower or TEACH Grant Recipient Dies|Student Receiving Title IV Aid Dies)/, /parent|service ?member|match|flag|perkins/i],
   [/\bfelon(s|y|ies)?\b/i, /^Confined or Incarcerated Individuals and Prison Education Programs$/],
   [/\b(charge|fees?|cost|pay)\b[^?]*\b(process\w*|submit\w*|fill\w*|help\w*|for)\b[^?]*\b(fafsa|verification)\b/i, /^Prohibitions on Charging Fees and Penalties$/, /origination|direct loan|plus|tuition|collection|return/i],
+  [/\btax(es|able|ed)?\b[^?]*\b(pell|grants?|scholarships?)\b|\b(pell|grants?|scholarships?)\b[^?]*\btax(es|able|ed)?\b/i, /^IRS Forms 1042 and 1042-S$/, /fafsa|report\w* on|verif|return information/i],
+  [/\bstatute of limitations?\b/i, /^Perkins Litigation$/],
+  [/\b(international|foreign) students?\b/i, /^(Eligible Noncitizens and Documentation|Ineligible Statuses and Documents)$/, /foreign school/i],
+  [/\b(bad|low|poor|failing) grades?\b/i, /^Quantitative and Qualitative SAP Standards$/],
+  [/\b(correct|fix|update|change|mistake|error)\w*\b[^?]*\bfafsa\b|\bfafsa\b[^?]*\b(mistake|error|wrong)/i, /^(Correcting Errors|How to Submit Corrections and Updates)$/],
+  [/\bmarried\b[^?]*\bafter\b[^?]*\bfafsa\b/i, /^(Updating Information|Student Current Marital Status \(3\))$/],
+  [/\bpell\b[^?]*\bsecond (degree|bachelor\w*|baccalaureate)\b/i, /^General Eligibility Requirements for Federal Pell Grants$/],
+  [/\bgrants?\b[^?]*\bwithdr\w*/i, /^Step 10: Return of Title IV Grant Funds by the Student$/, /teach|days|deadline|calculat/i],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */

@@ -165,7 +165,7 @@ const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as
 const GENERAL_CAN_I = /^\s*can\s+i\s+(still\s+)?(get|receive|qualify)\b[^?]*\b(at|after|during|twice|again|from|for)\b/i;
 // "How does an outside scholarship affect my aid?" and "What happens to my aid if I stop going to class?" ask how the rules work.
 // "Can I increase my loan in the spring?" asks when the rules allow a change.
-const GENERAL_CHANGE = /^\s*(can|may|how (can|do))\s+i\s+(still\s+)?(increase|lower|reduce|change|cancel|return|use|keep|lose|appeal)\b/i;
+const GENERAL_CHANGE = /^\s*(can|may|how (can|do))\s+i\s+(still\s+)?(increase|correct|update|fix|lower|reduce|change|cancel|return|use|keep|lose|appeal)\b/i;
 const GENERAL_EFFECT = /^\s*(what happens (to|with)\b|(how )?(does|do|will|would|can|could)\b[^?]*\b(affect|change|impact|hurt|reduce|lower|count (for|against|toward))\b)(?![^?]*\b(his|her)\b)/i;
 // "My FAFSA got picked for verification, what do I turn in?" asks how verification works.
 const PICKED_FOR_VERIFICATION = /\bmy\s+(fafsa|isir|application)\b[^?.]{0,20}\b(picked|selected|chosen|flagged)\b[^?.]{0,12}\bverif\w*[^]*\b(what|how|when|why|do i|which)\b/i;
