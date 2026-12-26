@@ -14,6 +14,8 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\bfail(ed|ing)?\b[^?]*\b(all|every)\b[^?]*\b(class|course)/i, "withdrawal date all f grades unofficially withdrawn"],
+  [/\b(gap|break) in (my )?(enrollment|school)\b[^?]*\bloans?\b/i, "obligation to repay direct subsidized loan repayment half-time grace period"],
   [/\bdifference\b[^?]*\bcost of attendance\b|\bcost of attendance\b[^?]*\b(vs|versus)\b/i, "cost of attendance budget components tuition fees"],
   [/\bpell\b[^?]*\band\b[^?]*\bloans?\b[^?]*\b(same time|together|both)\b|\bboth\b[^?]*\bpell\b[^?]*\bloans?\b/i, "packaging overview need based programs"],
   [/\bspecial circumstances?\b|\b(lost|lose|losing)\b[^?]*\bjob\b|\blaid off\b/i, "special circumstances employment income"],
@@ -293,6 +295,8 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bwhat is (a |loan )?forbearance\b/i, /^Forbearance: General$/],
   [/\bhow many credits\b[^?]*\bfinancial aid\b/i, /^Enrollment Status$/],
   [/\battendance[- ]taking\b|\brequired to take attendance\b/i, /^Date of Determination at Institutions Required to Take Attendance$/, /not required/i],
+  [/\bfail(ed|ing)?\b[^?]*\b(all|every)\b[^?]*\b(class|course)/i, /^Part 1.Withdrawal Date$/],
+  [/\b(gap|break) in (my )?(enrollment|school)\b[^?]*\bloans?\b/i, /^Obligation to repay: Direct (Subsidized|Unsubsidized) Loan repayment$/, /exception|legacy|plus|perkins/i],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */

@@ -284,6 +284,8 @@ describe("round 5 questions, students and aid office staff", () => {
       ["what is forbearance?", / Forbearance: General$/],
       ["how many credits do i need for financial aid?", / Enrollment Status$/],
       ["what is attendance taking?", / Date of Determination at Institutions Required to Take Attendance$/],
+      ["what happens if i fail all my classes?", / Part 1.Withdrawal Date$/],
+      ["does a gap in enrollment affect my loan?", / Obligation to repay: Direct (Subsidized|Unsubsidized) Loan repayment$/],
       ["i lost my job can i get more aid?", / Special Circumstances$/],
       ["what is satisfactory academic progress?", /Satisfactory Academic Progress \(SAP\)$/],
       ["what is the teach grant?", /Eligibility for TEACH Grants$/],
@@ -312,4 +314,10 @@ describe("round 5 questions, students and aid office staff", () => {
     expect(detectRefuse("how much can Graduate Students borrow?")).toBe(null);
     expect(detectRefuse("does my school have to notify me? my SAI is 3200")).toBe("student-specific");
   });
+});
+
+test("asking how much the Pell Grant is shows the official 2026-27 notice", async () => {
+  const { noticesFor } = await import("../../src/data/ed-source-desk/notices");
+  expect(noticesFor("how much is the pell grant?")[0]?.label).toBe("Dear Colleague Letter GEN-26-01");
+  expect(noticesFor("how much is my pell grant reduced if i drop a class?")).toEqual([]);
 });

@@ -4,7 +4,7 @@ export type Notice = { match: RegExp; not?: RegExp; label: string; title: string
 const LIB = "https://fsapartners.ed.gov/knowledge-center/library/";
 export const NOTICES: Notice[] = [
   {
-    match: /\bpell\b.*\b(maximum|minimum|max|min|largest)\b|\b(maximum|minimum|max|min|largest)\b.*\bpell\b/i,
+    match: /\bpell\b.*\b(maximum|minimum|max|min|largest)\b|\b(maximum|minimum|max|min|largest)\b.*\bpell\b|\bhow much (is|are)\b[^?]*\bpell( grants?)?( (this year|for 2026-27|in 2026-27))?\s*\??$/i,
     not: /lifetime|formula|how many (terms|years)|semesters|number of|eligible for (the )?(max|min)|202[0-57-9]-\d\d|2025|example/i,
     label: "Dear Colleague Letter GEN-26-01", title: "2026-27 Pell Grant maximum and minimum award amounts",
     quote: "for the 2026–27 award year, the maximum Pell Grant award remains fixed at $7,395. This situation could change at any time pending further action by Congress.",
