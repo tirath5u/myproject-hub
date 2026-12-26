@@ -14,6 +14,17 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\bloans?\b[^?]*\bi transfer\b|\b(transfer|switch(ing)? schools?)\b[^?]*\b(mid|during|spring|loan|happens)\w*\b/i, "transfers between schools loan limit"],
+  [/\binterest rates?\b/i, "charges direct loan program borrowers responsible interest rate"],
+  [/\bwhat (is|are) (a |the )?(direct )?plus loans?\b/i, "direct plus loans general eligibility"],
+  [/\bendorsers?\b/i, "adverse credit history endorser"],
+  [/\b(esl|english as a second|english classes)\b/i, "english second language programs"],
+  [/\bmarri(age|ed)\b[^?]*\baid\b/i, "student current marital status"],
+  [/\b(who|what)\b[^?]*\b(is|counts as|makes)\b[^?]*\bdependent student\b/i, "student personal circumstances independent"],
+  [/^(?![^?]*less than)[^?]*\b(what|how many)\b[^?]*\b(considered|counts? as|is|for)\b[^?]*\bhalf[- ]?time\b/i, "enrollment status half time full"],
+  [/\bpost[- ]?withdrawal disbursement/i, "part 1 post withdrawal disbursements pwd"],
+  [/\bassets?\b[^?]*\bfafsa\b|\bfafsa\b[^?]*\bassets?\b/i, "student assets"],
+  [/\bdebit cards?\b/i, "direct disbursement student stored value cards"],
   [/\b(when|how soon)\b[^?]*\b(start|begin)\w*\b[^?]*\b(repay\w*|pay(ing)?)\b|\bgrace period\b/i, "obligation repay direct subsidized loan repayment grace period"],
   [/^(?![^?]*teach)[^?]*\bexit counseling\b/i, "direct loan student borrowers"],
   [/\bschool\b[^?]*\b(lower|reduce|cut)\w*\b[^?]*\bloans?\b/i, "refusing to originate a loan or originating for less than a borrower's maximum eligibility"],
@@ -232,6 +243,18 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\b(in|still in|while in|during) high school\b|\bdual(ly)? enroll/i, /^Elementary or Secondary Enrollment Prohibition$/],
   [/\bparents?\b[^?]*\bborrow\b[^?]*\bindependent\b/i, /^Parent PLUS Loans$/],
   [/\bwhat is a payment period\b/i, /^Payment Periods$/],
+  [/\bloans?\b[^?]*\bi transfer\b|\b(transfer|switch(ing)? schools?)\b[^?]*\b(mid|during|spring|loan|happens)\w*\b/i, /^Transfers Between Schools$/, /pell|credit|teach|monitor|gpa|full[- ]?time/i],
+  [/\binterest rates?\b/i, /^Charges for which Direct Loan Program borrowers are responsible$/, /consolidat|perkins/i],
+  [/\bwhat (is|are) (a |the )?(direct )?plus loans?\b/i, /^Direct PLUS Loans – General Eligibility$/],
+  [/\bendorsers?\b/i, /^Adverse Credit History$/],
+  [/\b(esl|english as a second|english classes)\b/i, /^English as a Second Language Programs$/],
+  [/\bmarri(age|ed)\b[^?]*\baid\b/i, /^Student Current Marital Status \(3\)$/, /parent/i],
+  [/\b(who|what)\b[^?]*\b(is|counts as|makes)\b[^?]*\bdependent student\b/i, /^Student Personal Circumstances/, /limit|borrow/i],
+  [/^(?![^?]*less than)[^?]*\b(what|how many)\b[^?]*\b(considered|counts? as|is|for)\b[^?]*\bhalf[- ]?time\b/i, /^Enrollment Status$/, /loan|pell|r2t4/i],
+  [/\bpost[- ]?withdrawal disbursement/i, /^Part 1.Post-Withdrawal Disbursements/, /die|death|dead/i],
+  [/\bassets?\b[^?]*\bfafsa\b|\bfafsa\b[^?]*\bassets?\b/i, /^Student Assets \(22\)$/, /parent/i],
+  [/\bdebit cards?\b/i, /^Direct Disbursement to the Student or Parent$/, /book/i],
+  [/\bbachelor'?s?\b[^?]*\b(aid|loan)|\b(aid|loans?)\b[^?]*\bbachelor'?s?\b/i, /^General Eligibility Requirements for Federal Pell Grants$/, /workforce|teach|limit/i],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
