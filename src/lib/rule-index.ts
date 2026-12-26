@@ -14,6 +14,13 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/^\s*(what is (a |the )?(federal )?pell grant|who (is eligible|qualifies) for (a |the )?(federal )?pell( grant)?)\s*\??$/i, "general eligibility requirements federal pell grants"],
+  [/\bfsa id\b/i, "studentaid.gov account username password"],
+  [/\bfile (my |a )?tax(es)?( return)?\b[^?]*\b(aid|fafsa)\b/i, "student tax filing status"],
+  [/\bparents?\b[^?]*\b(get|take out|borrow) a loan for me\b/i, "parent plus loans"],
+  [/^\s*what is a clock[- ]hour( program)?\s*\??$/i, "definition of a clock hour"],
+  [/\btransfer my (financial )?aid\b/i, "transfers between schools financial aid history transfer students"],
+  [/\bparents?'?\b[^?]*\bif (i'?m|i am|a student is|the student is) married\b|\bif (i'?m|i am) married\b[^?]*\bparents?\b|\bmarried\b[^?]*\bindependent\b/i, "independent criteria married student personal circumstances"],
   [/\b(pause|postpone|stop)\b[^?]*\b(loan|payments?)\b|\bdeferment\b[^?]*\bforbearance\b|\bforbearance\b[^?]*\bdeferment\b/i, "deferment forbearance general"],
   [/\breturn\b[^?]*\bloan money\b|\bgive back\b[^?]*\bloan\b/i, "right to cancel direct loan teach grant notification"],
   [/\bforgive\w*\b[^?]*\bteachers?\b|\bteachers?\b[^?]*\bforgive\w*\b/i, "teacher loan forgiveness program general"],
@@ -349,6 +356,13 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/^\s*what is verification\b/i, /^Verification, Updates, and Corrections$/],
   [/\bparents are (divorced|separated)\b/i, /^Who Counts as a Parent on the FAFSA/],
   [/^\s*what happens if i withdraw\s*\??$/i, /^Withdrawals$/],
+  [/\bparents?'?\b[^?]*\bif (i'?m|i am|a student is|the student is) married\b|\bif (i'?m|i am) married\b[^?]*\bparents?\b|\bmarried\b[^?]*\bindependent\b/i, /^Student Personal Circumstances \(5\)/, /tax|verif/i],
+  [/^\s*(what is (a |the )?(federal )?pell grant|who (is eligible|qualifies) for (a |the )?(federal )?pell( grant)?)\s*\??$/i, /^General Eligibility Requirements for Federal Pell Grants$/],
+  [/\bfsa id\b/i, /^StudentAid\.gov Account Username and Password$/],
+  [/\bfile (my |a )?tax(es)?( return)?\b[^?]*\b(aid|fafsa)\b/i, /^Student Tax Filing Status \(19\)$/],
+  [/\bparents?\b[^?]*\b(get|take out|borrow) a loan for me\b/i, /^Parent PLUS Loans$/],
+  [/^\s*what is a clock[- ]hour( program)?\s*\??$/i, /^Definition of a Clock Hour$/],
+  [/\btransfer my (financial )?aid\b/i, /^(Checking the Financial Aid History of Transfer Students|Transfers Between Schools)$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
