@@ -33,6 +33,12 @@ export const NOTICES: Notice[] = [
     quote: "for all loans where the first disbursement is made on or after Oct. 1, 2020, and before Oct. 1, 2027, the loan fees are as follows:\n1.057% for Direct Subsidized Loans and Direct Unsubsidized Loans.\n4.228% for Direct PLUS Loans (for both parent borrowers and graduate and professional student borrowers).",
     url: `${LIB}electronic-announcements/2026-05-13/fy27-sequester-required-changes-title-iv-student-aid-programs`, date: "2026-05-13", checked: "2026-12-26",
   },
+  {
+    match: /\brepayment assistance plan\b|\brap (plan|payment)/i,
+    label: "Federal Register, May 1, 2026 (91 FR 23768)", title: "Federal Student Loan Program Final Regulations: the Repayment Assistance Plan, effective July 1, 2026",
+    quote: "Any Direct Loan borrower may repay under the Repayment Assistance Plan if the borrower has loans eligible for repayment under the plan.",
+    url: "https://www.federalregister.gov/documents/2026/05/01/2026-08556/reimagining-and-improving-student-education-federal-student-loan-program-final-regulations", date: "2026-05-01", checked: "2026-12-27",
+  },
 ];
 export const noticesFor = (q: string) => NOTICES.filter((n) => n.match.test(q) && !n.not?.test(q));
 

@@ -14,6 +14,9 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\brepayment assistance plan\b|\brap (plan|payment)/i, "income-driven repayment plans monthly payment amounts"],
+  [/\bappeal\b[^?]*\b(aid|fafsa)\b/i, "special circumstances professional judgment"],
+  [/\broommates?\b/i, "contributors fafsa"],
   [/\bcan i get a teach grant\b/i, "eligibility for teach grants"],
   [/\bmistakes?\b[^?]*\bfafsa\b|\bfafsa\b[^?]*\bmistakes?\b/i, "how to submit corrections and updates"],
   [/\bhow long\b[^?]*\bto get\b[^?]*\b(aid|loan|money)\b/i, "disbursement timing term-based programs credit hours"],
@@ -327,6 +330,9 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bpell\b[^?]*\b(paid|pay) (it )?back\b|\b(repay|pay back)\b[^?]*\bpell\b/i, /^Overpayments for Which the Student Is Responsible$/, /withdr|drop/i],
   [/\bwhat is (a )?borrower defense\b/i, /^Borrower defense-general$/],
   [/\bcan i get a teach grant\b/i, /^Eligibility for TEACH Grants$/],
+  [/\brepayment assistance plan\b|\brap (plan|payment)/i, /^Income-driven repayment plans: (Monthly payment amounts|General)$/],
+  [/\bappeal\b[^?]*\b(aid|fafsa)\b/i, /^Special Circumstances$/, /\bsap\b|progress|academic|grades|gpa|suspen|probation/i],
+  [/\broommates?\b/i, /^Contributors$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
