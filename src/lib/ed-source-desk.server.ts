@@ -147,6 +147,9 @@ const realName = (a: string, b: string) => !NOT_A_NAME.has(a.toLowerCase()) && !
 function namesPerson(q: string) {
   const frame = q.match(/\b(?:is|will|can|does|did)\s+([a-z]+)\s+([a-z]+)\s+(?:be\s+)?(?:eligible|get|receive|qualify)\b/i);
   if (frame && realName(frame[1], frame[2])) return true;
+  // "How much can Maria Lopez borrow?": capitals needed, so "can medical residents borrow" still works.
+  const borrower = q.match(/\b(?:can|will|does|did)\s+([A-Z][a-z]+)\s+([A-Z][a-z]+)\s+(?:borrow|owe|have)\b/);
+  if (borrower && realName(borrower[1], borrower[2])) return true;
   // "Student Maria Lopez …" at the start of a sentence (capital S); both name words capitalised.
   const labelled = q.match(/\b[Ss]tudent\s+([A-Z][a-z]+)\s+([A-Z][a-z]+)\b/);
   if (labelled && realName(labelled[1], labelled[2])) return true;
@@ -160,12 +163,12 @@ const AID_PAPERWORK = /\b(verif\w*|fafsa|isir|sai|student aid index|data exchang
 const OWN_TAXES = /\b(deduct\w*|tax credit|file (my|his|her|their|our) taxes|tax advice)\b|\b(my|his|her|their|our|i|we)\b[^?.]{0,60}\b(1040|tax return|w-?2|taxes)\b/i;
 // "Can I get Pell if I am less than half time?" asks for the general rule, unless it gives personal facts.
 // "If I drop my classes, do I pay back Pell?" is the same question the other way round.
-const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?)\b|^\s*if\s+i\b[^?]*\b(do|can|will|would|could|am)\s+i\b/i;
+const GENERAL_IF = /^\s*(can|will|am)\s+i\b[^?]*\b(if|when|while|with|without|as an?|less than|below|under)\b|^\s*if\s+i\b[^?]*\b(do|can|will|would|could|am)\s+i\b/i;
 // "Can I get Pell at two schools at the same time?" describes a situation the rules cover, not a person.
 const GENERAL_CAN_I = /^\s*can\s+i\s+(still\s+)?(get|receive|qualify)\b[^?]*\b(at|after|during|twice|again|from|for)\b/i;
 // "How does an outside scholarship affect my aid?" and "What happens to my aid if I stop going to class?" ask how the rules work.
 // "Can I increase my loan in the spring?" asks when the rules allow a change.
-const GENERAL_CHANGE = /^\s*how (many|long|much|often)\b[^?]*\bcan\s+i\s+(get|have|receive|take|borrow|use|keep)\b|^\s*(can|may|how (can|do))\s+i\s+(still\s+)?(increase|correct|update|fix|lower|reduce|change|cancel|return|use|keep|lose|appeal)\b/i;
+const GENERAL_CHANGE = /^\s*(when|how (soon|long))?\s*(does|must|do)\s+(a|the|my)\s+schools?\s+(have to|need to|notify|tell)\b|^\s*how (many|long|much|often)\b[^?]*\bcan\s+i\s+(get|have|receive|take|borrow|use|keep)\b|^\s*(can|may|how (can|do))\s+i\s+(still\s+)?(increase|correct|update|fix|lower|reduce|change|cancel|return|use|keep|lose|appeal)\b/i;
 const GENERAL_EFFECT = /^\s*(what happens (to|with)\b|(how )?(does|do|will|would|can|could)\b[^?]*\b(affect|change|impact|hurt|reduce|lower|count (for|against|toward))\b)(?![^?]*\b(his|her)\b)/i;
 // "My FAFSA got picked for verification, what do I turn in?" asks how verification works.
 const PICKED_FOR_VERIFICATION = /\bmy\s+(fafsa|isir|application)\b[^?.]{0,20}\b(picked|selected|chosen|flagged)\b[^?.]{0,12}\bverif\w*[^]*\b(what|how|when|why|do i|which)\b/i;

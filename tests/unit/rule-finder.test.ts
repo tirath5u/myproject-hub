@@ -246,6 +246,14 @@ describe("round 5 questions, students and aid office staff", () => {
       ["what is loan proration for graduating seniors?", /Prorating Loan Limits for Remaining Periods/],
       ["can i increase my loan in the spring?", /Increasing the Loan Amount/],
       ["can i get my loans forgiven if my school closes?", /Closed school discharge/],
+      ["what is satisfactory academic progress?", /Satisfactory Academic Progress \(SAP\)$/],
+      ["what is the teach grant?", /Eligibility for TEACH Grants$/],
+      ["what is the deadline to submit a fafsa?", /Chapter 1 Deadlines$/],
+      ["can i get pell less than half time?", /Enrollment Intensity/],
+      ["is it too late to file the fafsa?", /Chapter 1 Deadlines$/],
+      ["how is pell calculated for less than full time?", /Enrollment Intensity/],
+      ["what is a subsidized loan?", /William D/],
+      ["when does a school have to notify me about my loan?", /Direct Loan and TEACH Grant Notification$/],
     ];
     for (const [q, section] of right) expect([q, detectRefuse(q), section.test(first(q)) || first(q)]).toEqual([q, null, true]);
   });
@@ -257,5 +265,8 @@ describe("round 5 questions, students and aid office staff", () => {
   test("a change question with someone's facts is still refused", () => {
     expect(detectRefuse("can i increase my loan? my SAI is 3200")).toBe("student-specific");
     expect(detectRefuse("can i lower my son's loan?")).toBe("student-specific");
+    expect(detectRefuse("how much can John Smith borrow?")).toBe("student-specific");
+    expect(detectRefuse("how much can Graduate Students borrow?")).toBe(null);
+    expect(detectRefuse("does my school have to notify me? my SAI is 3200")).toBe("student-specific");
   });
 });
