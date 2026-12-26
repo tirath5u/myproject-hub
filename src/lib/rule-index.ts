@@ -14,6 +14,14 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\b(pause|postpone|stop)\b[^?]*\b(loan|payments?)\b|\bdeferment\b[^?]*\bforbearance\b|\bforbearance\b[^?]*\bdeferment\b/i, "deferment forbearance general"],
+  [/\breturn\b[^?]*\bloan money\b|\bgive back\b[^?]*\bloan\b/i, "right to cancel direct loan teach grant notification"],
+  [/\bforgive\w*\b[^?]*\bteachers?\b|\bteachers?\b[^?]*\bforgive\w*\b/i, "teacher loan forgiveness program general"],
+  [/\bloans?\b[^?]*\b(if|when) (i|the borrower|a borrower|someone) (die|dies)\b/i, "discharge of a loan obligation death"],
+  [/\baid\b[^?]*\bsummer (class|classes|school|courses?)\b/i, "summer terms crossover payment periods year-round pell"],
+  [/^\s*what is verification\b/i, "verification updates corrections"],
+  [/\bparents are (divorced|separated)\b/i, "who counts as a parent"],
+  [/^\s*what happens if i withdraw\s*\??$/i, "withdrawals withdrawn title iv funds earned"],
   [/\brepayment assistance plan\b|\brap (plan|payment)/i, "income-driven repayment plans monthly payment amounts"],
   [/\bappeal\b[^?]*\b(aid|fafsa)\b/i, "special circumstances professional judgment"],
   [/\broommates?\b/i, "contributors fafsa"],
@@ -333,6 +341,14 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\brepayment assistance plan\b|\brap (plan|payment)/i, /^Income-driven repayment plans: (Monthly payment amounts|General)$/],
   [/\bappeal\b[^?]*\b(aid|fafsa)\b/i, /^Special Circumstances$/, /\bsap\b|progress|academic|grades|gpa|suspen|probation/i],
   [/\broommates?\b/i, /^Contributors$/],
+  [/\b(pause|postpone|stop)\b[^?]*\b(loan|payments?)\b|\bdeferment\b[^?]*\bforbearance\b|\bforbearance\b[^?]*\bdeferment\b/i, /^(Deferment|Forbearance): General$/, /perkins|garnish|school/i],
+  [/\breturn\b[^?]*\bloan money\b|\bgive back\b[^?]*\bloan\b/i, /^Direct Loan and TEACH Grant Notification$/, /school|withdr/i],
+  [/\bforgive\w*\b[^?]*\bteachers?\b|\bteachers?\b[^?]*\bforgive\w*\b/i, /^Teacher loan forgiveness program: (General|Forgiveness amount)$/, /perkins/i],
+  [/\bloans?\b[^?]*\b(if|when) (i|the borrower|a borrower|someone) (die|dies)\b/i, /^Discharge of a loan obligation: Death$/, /perkins/i],
+  [/\baid\b[^?]*\bsummer (class|classes|school|courses?)\b/i, /^Summer Terms, Crossover Payment Periods/, /full[- ]?time|reduc/i],
+  [/^\s*what is verification\b/i, /^Verification, Updates, and Corrections$/],
+  [/\bparents are (divorced|separated)\b/i, /^Who Counts as a Parent on the FAFSA/],
+  [/^\s*what happens if i withdraw\s*\??$/i, /^Withdrawals$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
