@@ -14,6 +14,10 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\bpell\b[^?]*\b(less than|not|under|below) (full|half)[- ]?time\b|\b(less than|not|under|below) (full|half)[- ]?time\b[^?]*\bpell\b/i, "pell grants enrollment intensity"],
+  [/\bfafsa\b[^?]*\b(due|late|last day)\b|\b(due|late|last day)\b[^?]*\bfafsa\b/i, "deadlines application processing cycle"],
+  [/^(?![^?]*\b(limit|max|aggregate|parent|refus|withdr|difference|how much|year))[^?]*\b(what is|what's)\b[^?]*\b(un)?sub(sidized)?\b[^?]*\bloans?\b/i, "william ford federal direct loan program secretary subsidizes interest"],
+  [/\bschool\b[^?]*\bnotif\w*\b[^?]*\bloans?\b/i, "direct loan teach grant notification"],
   [/schedule of reductions|\bsor\b/i, "reducing annual loan limits less-than-full-time enrollment"],
   [/(schedule of reductions|\bsor\b|reduc\w*)[^?]*(clock|non-?term|nonstandard|bbay|calendar|quarter|trimester)/i, "academic calendar programs require reduced less-than-full-time"],
   [/^(?!.*\bpell\b).*(less than|below|under) half[- ]time[^?]*\b(term|semester|quarter|fall|spring|summer)\b/i, "existing awarding disbursement rules reducing annual loan less-than-full-time disbursement methods"],
@@ -207,6 +211,12 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\b(package|award|originate|disburse|pay|paid|release)\w*\b[^?]*\bbefore\b[^?]*\bverification\b/i, /^Interim Disbursements$/i],
   [/\bhow (many|long)\b[^?]*\bpell\b/i, /^Duration of Eligibility$/, /workforce|process|take/i],
   [/\bchild support\b[^?]*\b(income|count|fafsa|received?)\b/i, /^Annual Child Support Received \(21\)$/, /\bpaid\b|\bi pay\b|parent/i],
+  [/\bwhat (is|are|does)\b[^?]*\b(satisfactory academic progress|sap)\b/i, /^Satisfactory Academic Progress \(SAP\)$/, /appeal|probation|warning|max|pace|gpa|150|polic/i],
+  [/\b(what is|who (can|is)|how (do|can)|qualify|eligib\w*)\b[^?]*\bteach grants?\b/i, /^Eligibility for TEACH Grants$/, /repay|convert|loan|obligation|packag|program|cancel|withdr/i],
+  [/\bfafsa\b[^?]*\b(deadline|due|last day|late|by when)\b|\b(deadline|due|last day|late|by when)\b[^?]*\bfafsa\b/i, /^Deadlines$/, /verif|correct|married/i],
+  [/\bpell\b[^?]*\b(less than|not|under|below) (full|half)[- ]?time\b|\b(less than|not|under|below) (full|half)[- ]?time\b[^?]*\bpell\b/i, /^(Pell Grants and Enrollment Intensity|Pell Grant Enrollment Intensity for Term-Based Programs)$/, /clock|non-?term|consortium|correspondence|summer|transfer/i],
+  [/\b(what is|what's)\b[^?]*\b(un)?sub(sidized)?\b[^?]*\bloans?\b/i, /^The William D\. Ford Federal Direct Loan Program: Under/, /limit|max|aggregate|parent|refus|withdr|difference/i],
+  [/\bschool\b[^?]*\bnotif\w*\b[^?]*\bloans?\b/i, /^Direct Loan and TEACH Grant Notification$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
