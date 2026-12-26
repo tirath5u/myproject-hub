@@ -265,6 +265,26 @@ describe("round 5 questions, students and aid office staff", () => {
       ["are assets counted on the fafsa?", / Student Assets \(22\)$/],
       ["can a school give my refund on a debit card?", / Direct Disbursement to the Student or Parent$/],
       ["can i get aid if i already have a bachelors degree?", / General Eligibility Requirements for Federal Pell Grants$/],
+      ["what is the difference between cost of attendance and tuition?", / Cost of Attendance \(Budget\)$/],
+      ["can i get a pell grant and a loan at the same time?", / Packaging Overview$/],
+      ["what is a special circumstance?", / Special Circumstances$/],
+      ["what is a correspondence course?", / Correspondence Courses$/],
+      ["can i get work study as a grad student?", / Federal Work-Study \(FWS\) Program$/],
+      ["what is a school code?", / Colleges \(23\)$/],
+      ["who signs the fafsa?", / Signatures$/],
+      ["what is consent for tax information?", / Consent and Approval$/],
+      ["what is a nonterm program?", / Non-Term Characteristics$/],
+      ["how do i apply for financial aid?", / Filling Out the FAFSA Form$/],
+      ["what is a clock hour?", / Definition of a Clock Hour$/],
+      ["when does my school have to give me my refund?", / Title IV Credit Balances$/],
+      ["how much is the pell grant?", / Scheduled Award, Award Year, and Annual Award$/],
+      ["what is an fseog grant?", / Federal Supplemental Educational Opportunity Grant \(FSEOG\) Program$/],
+      ["can my loan be discharged if my school closes?", / Closed school discharge: Borrower qualification for discharge$/],
+      ["what is a deferment?", / Deferment: General$/],
+      ["what is forbearance?", / Forbearance: General$/],
+      ["how many credits do i need for financial aid?", / Enrollment Status$/],
+      ["what is attendance taking?", / Date of Determination at Institutions Required to Take Attendance$/],
+      ["i lost my job can i get more aid?", / Special Circumstances$/],
       ["what is satisfactory academic progress?", /Satisfactory Academic Progress \(SAP\)$/],
       ["what is the teach grant?", /Eligibility for TEACH Grants$/],
       ["what is the deadline to submit a fafsa?", /Chapter 1 Deadlines$/],
@@ -275,7 +295,8 @@ describe("round 5 questions, students and aid office staff", () => {
       ["when does a school have to notify me about my loan?", /Direct Loan and TEACH Grant Notification$/],
     ];
     for (const [q, section] of right) expect([q, detectRefuse(q), section.test(first(q)) || first(q)]).toEqual([q, null, true]);
-  });
+    // Well over a hundred questions, so it needs more than the default five seconds on a busy machine.
+  }, 30_000);
   test("Selective Service rules that no longer decide aid are not offered as the answer", () => {
     const q = "is selective service still required for aid?";
     expect(noticesFor(q).some((n) => /GEN-21-04/.test(n.label))).toBe(true);
