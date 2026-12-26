@@ -133,6 +133,7 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\b(jail|prison|incarcerat\w*|inmate)\b/i, /^Confined or Incarcerated Individuals and Prison Education Programs$/, /pell|cost|\bcoa\b|verif/i],
   [/\b(dreamers?|daca|undocumented)\b/i, /^Ineligible Statuses and Documents$/],
   [/\bage limit\b|\btoo old\b|\bhow old\b/i, /^No Minimum Age To Receive a Direct Loan$/],
+  [/\b(how|steps?)\b[^?]*\b(calculat\w*|do|figure)\b[^?]*\b(r2t4|return of title iv)\b/i, /^The Steps in a Return of Title IV Aid Calculation/, /module|clock|round|correct|chang|grant|fund\w* to include/i],
   [/\b60 ?(%|percent)/i, /^Withdrawals$/, /calculat|round/i],
   [/\bgrad(uate)?\b[^?]*\bpell\b/i, /^General Eligibility Requirements for Federal Pell Grants$/, /teach|graduate early/i],
   [/\bwhat is\b[^?]*\bwork[- ]study\b/i, /^The Federal Work-Study Program$/],
