@@ -8,8 +8,16 @@ export type UsageRow = {
 export type FeedbackRow = { created_at: string; helpful: boolean; lookup_mode: string | null; citation_id: string | null; question: string | null; comment: string | null };
 
 export const QUESTION_MAX = 300;
-/** Question text kept for monitoring: trimmed and truncated, and never for refused questions (they may describe a person). */
-export const storableQuestion = (q: string | null | undefined, refused: boolean) => (refused || !q ? null : q.trim().slice(0, QUESTION_MAX) || null);
+/** Links, emails, phone numbers, dates, and long numbers never reach the saved copy. */
+export const redact = (q: string) => q
+  .replace(/\bhttps?:\/\/\S+|\bwww\.\S+/gi, "[removed]")
+  .replace(/\S+@\S+/g, "[removed]")
+  .replace(/\b\d{3}-\d{2}-\d{4}\b/g, "[removed]")
+  .replace(/\+?\(?\d{3}\)?[ .-]?\d{3}[ .-]\d{4}\b/g, "[removed]")
+  .replace(/\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/g, "[removed]")
+  .replace(/\b\d{7,}\b/g, "[removed]");
+/** Question text kept for monitoring: contact details removed, truncated, and never for refused questions (they may describe a person). */
+export const storableQuestion = (q: string | null | undefined, refused: boolean) => (refused || !q ? null : redact(q.trim()).slice(0, QUESTION_MAX) || null);
 
 /** Daily limits (UTC day), overridable by env. Lookups are cheap; AI tokens are what costs money. */
 export const DEFAULT_CAPS = { lookups: 1000, ai_tokens: 300_000, feedback: 200 } as const;

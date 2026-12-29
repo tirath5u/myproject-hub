@@ -15,6 +15,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as QueryRegRouteImport } from './routes/query-reg'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiEdSourceDeskExplainRouteImport } from './routes/api/ed-source-desk/explain'
+import { Route as ApiEdSourceDeskExportRouteImport } from './routes/api/ed-source-desk/export'
 import { Route as ApiEdSourceDeskFeedbackRouteImport } from './routes/api/ed-source-desk/feedback'
 import { Route as ApiEdSourceDeskGoldensRouteImport } from './routes/api/ed-source-desk/goldens'
 import { Route as ApiEdSourceDeskLookupRouteImport } from './routes/api/ed-source-desk/lookup'
@@ -50,6 +51,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ApiEdSourceDeskExplainRoute = ApiEdSourceDeskExplainRouteImport.update({
   id: '/api/ed-source-desk/explain',
   path: '/api/ed-source-desk/explain',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiEdSourceDeskExportRoute = ApiEdSourceDeskExportRouteImport.update({
+  id: '/api/ed-source-desk/export',
+  path: '/api/ed-source-desk/export',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiEdSourceDeskFeedbackRoute = ApiEdSourceDeskFeedbackRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/query-reg': typeof QueryRegRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
+  '/api/ed-source-desk/export': typeof ApiEdSourceDeskExportRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
   '/api/ed-source-desk/goldens': typeof ApiEdSourceDeskGoldensRoute
   '/api/ed-source-desk/lookup': typeof ApiEdSourceDeskLookupRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/query-reg': typeof QueryRegRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
+  '/api/ed-source-desk/export': typeof ApiEdSourceDeskExportRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
   '/api/ed-source-desk/goldens': typeof ApiEdSourceDeskGoldensRoute
   '/api/ed-source-desk/lookup': typeof ApiEdSourceDeskLookupRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/query-reg': typeof QueryRegRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
+  '/api/ed-source-desk/export': typeof ApiEdSourceDeskExportRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
   '/api/ed-source-desk/goldens': typeof ApiEdSourceDeskGoldensRoute
   '/api/ed-source-desk/lookup': typeof ApiEdSourceDeskLookupRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/query-reg'
     | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
+    | '/api/ed-source-desk/export'
     | '/api/ed-source-desk/feedback'
     | '/api/ed-source-desk/goldens'
     | '/api/ed-source-desk/lookup'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/query-reg'
     | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
+    | '/api/ed-source-desk/export'
     | '/api/ed-source-desk/feedback'
     | '/api/ed-source-desk/goldens'
     | '/api/ed-source-desk/lookup'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/query-reg'
     | '/sitemap.xml'
     | '/api/ed-source-desk/explain'
+    | '/api/ed-source-desk/export'
     | '/api/ed-source-desk/feedback'
     | '/api/ed-source-desk/goldens'
     | '/api/ed-source-desk/lookup'
@@ -181,6 +193,7 @@ export interface RootRouteChildren {
   QueryRegRoute: typeof QueryRegRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiEdSourceDeskExplainRoute: typeof ApiEdSourceDeskExplainRoute
+  ApiEdSourceDeskExportRoute: typeof ApiEdSourceDeskExportRoute
   ApiEdSourceDeskFeedbackRoute: typeof ApiEdSourceDeskFeedbackRoute
   ApiEdSourceDeskGoldensRoute: typeof ApiEdSourceDeskGoldensRoute
   ApiEdSourceDeskLookupRoute: typeof ApiEdSourceDeskLookupRoute
@@ -231,6 +244,13 @@ declare module '@tanstack/react-router' {
       path: '/api/ed-source-desk/explain'
       fullPath: '/api/ed-source-desk/explain'
       preLoaderRoute: typeof ApiEdSourceDeskExplainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ed-source-desk/export': {
+      id: '/api/ed-source-desk/export'
+      path: '/api/ed-source-desk/export'
+      fullPath: '/api/ed-source-desk/export'
+      preLoaderRoute: typeof ApiEdSourceDeskExportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ed-source-desk/feedback': {
@@ -285,6 +305,7 @@ const rootRouteChildren: RootRouteChildren = {
   QueryRegRoute: QueryRegRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiEdSourceDeskExplainRoute: ApiEdSourceDeskExplainRoute,
+  ApiEdSourceDeskExportRoute: ApiEdSourceDeskExportRoute,
   ApiEdSourceDeskFeedbackRoute: ApiEdSourceDeskFeedbackRoute,
   ApiEdSourceDeskGoldensRoute: ApiEdSourceDeskGoldensRoute,
   ApiEdSourceDeskLookupRoute: ApiEdSourceDeskLookupRoute,
