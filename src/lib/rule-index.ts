@@ -14,6 +14,12 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\baid\b[^?]*\bfail(ed)? (a|one|my) (class|course)\b/i, "quantitative qualitative sap standards"],
+  [/^\s*what happens if i drop below half[- ]?time\s*\??$/i, "obligation to repay direct subsidized unsubsidized loan repayment in-school grace"],
+  [/\bpay\b[^?]*\bloans?\b[^?]*\b(while|when) (i'?m |i am )?(still )?in school\b/i, "obligation to repay direct subsidized unsubsidized loan repayment in-school grace"],
+  [/\bhow much can (i|a student) borrow (in total|altogether|overall)\b/i, "aggregate loan limit overview"],
+  [/\baid\b[^?]*\balready have a (degree|bachelor\w*)\b/i, "second baccalaureate degree general eligibility pell"],
+  [/^\s*(what is an independent student|who is an? independent student|am i an independent student)\s*\??$/i, "independent criteria student personal circumstances"],
   [/^\s*(what is (a |the )?(federal )?pell grant|who (is eligible|qualifies) for (a |the )?(federal )?pell( grant)?)\s*\??$/i, "general eligibility requirements federal pell grants"],
   [/\bfsa id\b/i, "studentaid.gov account username password"],
   [/\bfile (my |a )?tax(es)?( return)?\b[^?]*\b(aid|fafsa)\b/i, "student tax filing status"],
@@ -363,6 +369,12 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bparents?\b[^?]*\b(get|take out|borrow) a loan for me\b/i, /^Parent PLUS Loans$/],
   [/^\s*what is a clock[- ]hour( program)?\s*\??$/i, /^Definition of a Clock Hour$/],
   [/\btransfer my (financial )?aid\b/i, /^(Checking the Financial Aid History of Transfer Students|Transfers Between Schools)$/],
+  [/\baid\b[^?]*\bfail(ed)? (a|one|my) (class|course)\b/i, /^Quantitative and Qualitative SAP Standards$/],
+  [/^\s*what happens if i drop below half[- ]?time\s*\??$/i, /^Obligation to repay: Direct (Subsidized|Unsubsidized) Loan repayment$/],
+  [/\bpay\b[^?]*\bloans?\b[^?]*\b(while|when) (i'?m |i am )?(still )?in school\b/i, /^Obligation to repay: Direct (Subsidized|Unsubsidized) Loan repayment$/],
+  [/\bhow much can (i|a student) borrow (in total|altogether|overall)\b/i, /^Aggregate Loan Limit Overview$/],
+  [/\baid\b[^?]*\balready have a (degree|bachelor\w*)\b/i, /^(Students Returning for a Second Baccalaureate Degree|General Eligibility Requirements for Federal Pell Grants)$/],
+  [/^\s*(what is an independent student|who is an? independent student|am i an independent student)\s*\??$/i, /^Student Personal Circumstances \(5\)/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
