@@ -14,6 +14,16 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\bhow much can (my |the |a )?parents? borrow\b|\bparent plus\b[^?]*\b(max\w*|annual limit|limit)\b/i, "annual loan limits direct plus loans parent borrowers"],
+  [/^\s*what (is|are) the (annual )?(grad|graduate)( student| school)? loan limits?\s*\??$/i, "annual loan limit graduate professional students"],
+  [/\b(aid|loans?)\b[^?]*\bfor (a |my )?(phd|ph\.d\.?|doctorate|doctoral|masters?|master's)( degree| program)?\s*\??$/i, "annual loan limit graduate professional students"],
+  [/\borphan\b|^\s*what if i have (a child|kids|children)\s*\??$/i, "student personal circumstances independent orphan dependents"],
+  [/\b(last|prior|previous) year'?s?\b[^?]*\b(balance|bill|charges)\b/i, "paying prior-year charges"],
+  [/\bhow\b[^?]*\b(r2t4|return of title iv( funds)?)\b[^?]*\bcalculated\b/i, "steps in a return of title iv aid calculation"],
+  [/\bconsolidat\w*\b[^?]*\bparent plus\b|\bparent plus\b[^?]*\bconsolidat\w*\b/i, "consolidation loans eligible for consolidation"],
+  [/\badd (a|another) (school|college)\b[^?]*\bfafsa\b/i, "colleges federal school code list"],
+  [/\btwo pells?\b( grants?)?/i, "prohibition receiving two pell grant payments concurrent enrollment"],
+  [/\bhow is (my|the|a) (sai|student aid index) calculated\b/i, "student aid index sai formulas"],
   [/\baid\b[^?]*\bfail(ed)? (a|one|my) (class|course)\b/i, "quantitative qualitative sap standards"],
   [/^\s*what happens if i drop below half[- ]?time\s*\??$/i, "obligation to repay direct subsidized unsubsidized loan repayment in-school grace"],
   [/\bpay\b[^?]*\bloans?\b[^?]*\b(while|when) (i'?m |i am )?(still )?in school\b/i, "obligation to repay direct subsidized unsubsidized loan repayment in-school grace"],
@@ -375,6 +385,16 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\bhow much can (i|a student) borrow (in total|altogether|overall)\b/i, /^Aggregate Loan Limit Overview$/],
   [/\baid\b[^?]*\balready have a (degree|bachelor\w*)\b/i, /^(Students Returning for a Second Baccalaureate Degree|General Eligibility Requirements for Federal Pell Grants)$/],
   [/^\s*(what is an independent student|who is an? independent student|am i an independent student)\s*\??$/i, /^Student Personal Circumstances \(5\)/],
+  [/\bhow much can (my |the |a )?parents? borrow\b|\bparent plus\b[^?]*\b(max\w*|annual limit|limit)\b/i, /^Annual Loan Limits for Direct PLUS Loans$/, /other aid|both|each parent|life|aggregate|total|independent/i],
+  [/^\s*what (is|are) the (annual )?(grad|graduate)( student| school)? loan limits?\s*\??$/i, /^Annual Loan Limit for Graduate and Professional Students$/],
+  [/\b(aid|loans?)\b[^?]*\bfor (a |my )?(phd|ph\.d\.?|doctorate|doctoral|masters?|master's)( degree| program)?\s*\??$/i, /^Annual Loan Limit for Graduate and Professional Students$/, /teach|pell|already/i],
+  [/\borphan\b|^\s*what if i have (a child|kids|children)\s*\??$/i, /^Student Personal Circumstances \(5\)/],
+  [/\b(last|prior|previous) year'?s?\b[^?]*\b(balance|bill|charges)\b/i, /^Paying Prior-Year Charges$/, /credit balance/i],
+  [/\bhow\b[^?]*\b(r2t4|return of title iv( funds)?)\b[^?]*\bcalculated\b/i, /^The Steps in a Return of Title IV Aid Calculation/, /module|clock|round/i],
+  [/\bconsolidat\w*\b[^?]*\bparent plus\b|\bparent plus\b[^?]*\bconsolidat\w*\b/i, /^Consolidation: Loans eligible for consolidation$/],
+  [/\badd (a|another) (school|college)\b[^?]*\bfafsa\b/i, /^Colleges \(23\)$/],
+  [/\btwo pells?\b( grants?)?/i, /^Prohibition on Receiving Two Pell Grant Payments for Concurrent Enrollment$/],
+  [/\bhow is (my|the|a) (sai|student aid index) calculated\b/i, /^Student Aid Index \(SAI\) Formulas$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
