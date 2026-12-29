@@ -194,7 +194,9 @@ function EdCanHelp() {
       <img src="/ed/ed.webp" alt="" width={190} height={235} className="h-24 w-auto shrink-0 pt-3" />
       <p className="self-center py-4">
         <strong>Asking about fewer credits and loans?</strong> Ed can explain it in plain words and do the math.{" "}
-        <a href={withHubUtm("https://sor.myproduct.life/ask")} className="font-bold underline underline-offset-4">Ask Ed</a>
+        <a href={withHubUtm("https://sor.myproduct.life/ask")} className="font-bold underline underline-offset-4">Ask Ed</a>{" "}
+        or go straight to the{" "}
+        <a href={withHubUtm("https://sor.myproduct.life/student")} className="font-bold underline underline-offset-4">student estimate</a>.
       </p>
     </div>
   );
