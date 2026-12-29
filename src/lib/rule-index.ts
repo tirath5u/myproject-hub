@@ -14,6 +14,13 @@ export function words(s: string): string[] {
 
 /** Everyday words, and the words the official text uses for the same idea. */
 const ALSO: [RegExp, string][] = [
+  [/\b(coa|cost of attendance)\b[^?]*\b(increas\w*|rais\w*|adjust\w*|chang\w*)\b|\b(increas\w*|rais\w*|adjust\w*)\b[^?]*\b(coa|cost of attendance)\b/i, "adjustments special circumstances professional judgment cost of attendance"],
+  [/^\s*what is (a )?(direct )?loan origination\s*\??$/i, "origination overview direct loan"],
+  [/\bwhen (does|will|did)\b[^?]*\bfafsa\b[^?]*\b(open|come out|available|start)\w*\b/i, "deadlines application processing cycle fafsa form opening october"],
+  [/^\s*when (is|are|will) (my|the|a) (student )?loans? (be )?(disbursed|paid( out)?|released)\s*\??$/i, "direct loan disbursement requirements timing of disbursements"],
+  [/\bhow (fast|soon|quickly)\b[^?]*\bschools?\b[^?]*\brefund me\b/i, "title iv credit balances pay student 14 days"],
+  [/\b(decline|turn down|cancel|reject)\b[^?]*\b(part of|some of|all of)?\s*(my|a|the) (student )?loans?\b/i, "direct loan teach grant notification right to cancel loan disbursement"],
+  [/\bhigh school students?\b|\bstill in high school\b/i, "elementary or secondary enrollment prohibition"],
   [/\bhow much can (my |the |a )?parents? borrow\b|\bparent plus\b[^?]*\b(max\w*|annual limit|limit)\b/i, "annual loan limits direct plus loans parent borrowers"],
   [/^\s*what (is|are) the (annual )?(grad|graduate)( student| school)? loan limits?\s*\??$/i, "annual loan limit graduate professional students"],
   [/\b(aid|loans?)\b[^?]*\bfor (a |my )?(phd|ph\.d\.?|doctorate|doctoral|masters?|master's)( degree| program)?\s*\??$/i, "annual loan limit graduate professional students"],
@@ -395,6 +402,13 @@ const ANSWERED_IN: [RegExp, RegExp, RegExp?][] = [
   [/\badd (a|another) (school|college)\b[^?]*\bfafsa\b/i, /^Colleges \(23\)$/],
   [/\btwo pells?\b( grants?)?/i, /^Prohibition on Receiving Two Pell Grant Payments for Concurrent Enrollment$/],
   [/\bhow is (my|the|a) (sai|student aid index) calculated\b/i, /^Student Aid Index \(SAI\) Formulas$/],
+  [/\b(coa|cost of attendance)\b[^?]*\b(increas\w*|rais\w*|adjust\w*|chang\w*)\b|\b(increas\w*|rais\w*|adjust\w*)\b[^?]*\b(coa|cost of attendance)\b/i, /^Adjustments for Special Circumstances$/, /pell|recalculat/i],
+  [/^\s*what is (a )?(direct )?loan origination\s*\??$/i, /^Origination Overview$/],
+  [/\bwhen (does|will|did)\b[^?]*\bfafsa\b[^?]*\b(open|come out|available|start)\w*\b/i, /^Deadlines$/],
+  [/^\s*when (is|are|will) (my|the|a) (student )?loans? (be )?(disbursed|paid( out)?|released)\s*\??$/i, /^(Timing of Disbursements|Direct Loan Disbursement Requirements)$/],
+  [/\bhow (fast|soon|quickly)\b[^?]*\bschools?\b[^?]*\brefund me\b/i, /^Title IV Credit Balances$/, /withdr|perkins|work/i],
+  [/\b(decline|turn down|cancel|reject)\b[^?]*\b(part of|some of|all of)?\s*(my|a|the) (student )?loans?\b/i, /^Direct Loan and TEACH Grant Notification$/, /forgiv|discharg|perkins|closes|die|disab/i],
+  [/\bhigh school students?\b|\bstill in high school\b/i, /^Elementary or Secondary Enrollment Prohibition$/],
   [/\bfraud\b/i, /^Referral of Fraud Cases$/, /ring|identity/i],
 ];
 /** Long paragraphs where the answer is a numbered part further down. */
