@@ -1,10 +1,10 @@
 # SEO review
 
-1 finding is failing.
+0 findings are failing.
 
 | Finding | Level | State |
 | --- | --- | --- |
-| A page heading needs more detail | mid | failing |
+| A page heading needs more detail | mid | fixed |
 | Pass: no additional search action supported | low | passing |
 | Search metadata describes the pages | low | passing |
 | Shared-link previews describe each page | low | passing |

@@ -120,7 +120,7 @@ function QueryRegPage() {
 
   return (
     <main className="mx-auto max-w-[860px] px-5 pb-4 pt-10 text-[17px] leading-[27px] sm:px-8 sm:pt-16">
-      <h1 className="text-[34px] leading-[38px] sm:text-[52px] sm:leading-[56px]">Query Reg</h1>
+      <h1 className="text-[34px] leading-[38px] sm:text-[52px] sm:leading-[56px]">Search Federal Student Aid Rules and Sources</h1>
       <p className="mt-4 max-w-[60ch] text-lg sm:text-xl sm:leading-[30px]">
         Find a federal student aid rule in its official words, with a link to the source.
       </p>
