@@ -32,13 +32,15 @@ export const Route = createFileRoute("/api/ed-source-desk/lookup")({
         }
         const started = Date.now();
         const result = (await lookup(parsed.data, { includeStaged })) as {
-          ok: boolean; http_status?: number; mode?: string; refuse?: boolean; general_rule_only?: boolean; handbook_embedding_tokens?: number | null;
+          ok: boolean; http_status?: number; mode?: string; refuse?: boolean; handbook_embedding_tokens?: number | null;
         };
+        // The site owner's own checks send this header, so saved questions come from visitors. Checks are counted without their text.
+        const isTest = request.headers.get("x-ask-test") === "1";
         await logUsage({
-          kind: "lookup", ok: result.ok, mode: result.mode ?? null, refused: !!result.refuse, staged: includeStaged,
+          kind: "lookup", ok: result.ok, mode: result.mode ?? null, refused: !!result.refuse, staged: includeStaged || isTest,
           latency_ms: Date.now() - started, embedding_tokens: result.handbook_embedding_tokens ?? null,
-          // "Can I get ... if ...": the general rule is shown, but the question may describe the visitor, so it is not kept.
-          question: storableQuestion(question, !!result.refuse || !!result.general_rule_only),
+          // Refused questions may describe a person, so their text is never kept.
+          question: storableQuestion(question, isTest || !!result.refuse),
         });
         // Which build and address answered, so a reviewer can tell a preview from the published site.
         Object.assign(result, { served_by: { build_mode: import.meta.env.MODE, host, staged_included: includeStaged } });

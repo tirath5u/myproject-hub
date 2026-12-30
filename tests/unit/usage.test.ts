@@ -13,6 +13,10 @@ describe("storableQuestion", () => {
     expect(storableQuestion("x".repeat(400), false)!.length).toBe(300);
     expect(storableQuestion("", false)).toBeNull();
   });
+  test("removes contact details and long numbers, and keeps rule numbers and years", () => {
+    expect(storableQuestion("Email me at a@b.edu or 555-123-4567 about 34 CFR 668.22 in 2026-27", false)).toBe("Email me at [removed] or [removed] about 34 CFR 668.22 in 2026-27");
+    expect(storableQuestion("ID 123456789, see https://x.test/me", false)).toBe("ID [removed], see [removed]");
+  });
 });
 
 describe("caps", () => {
