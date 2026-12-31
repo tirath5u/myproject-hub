@@ -40,15 +40,15 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
     topic: "paid",
     slug: "when-does-financial-aid-disburse",
     question: "When does financial aid disburse for spring 2027?",
-    title: "When Does Financial Aid Disburse for Spring 2027?",
-    description: "Schools set their own dates, but many can't pay federal aid more than 10 days before classes start. See the rule, sample dates, and what can hold yours up.",
+    title: "Financial Aid Disbursement Dates, Spring 2027: The 10-Day Rule",
+    description: "Each school sets its own disbursement dates, but many can't pay federal aid more than 10 days before classes. See sample dates and what can hold yours up.",
     answer: "Your school picks the date, so there is no single national one. If its terms are about the same length, the earliest it can pay federal aid is 10 days before the first day of classes. Some first-time borrowers wait longer for their loan.",
     official: [
       { section: "668.164", cite: "34 CFR 668.164(i)(1)(i)", text: "If the student is enrolled in a credit-hour program offered in terms that are substantially equal in length that is not a subscription-based program, 10 days before the first day of classes of a payment period;" },
     ],
     blocks: [
       {
-        heading: "The earliest date, by when your classes start",
+        heading: "Earliest disbursement dates, by when your classes start",
         table: {
           caption: "Schools with terms of about the same length. Your school can pay later than this.",
           head: ["First day of classes", "Earliest federal aid can be paid"],
@@ -58,8 +58,15 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
             ["Monday, January 25, 2027", "January 15, 2027"],
           ],
         },
-        paragraphs: ["\"Paid\" usually means credited to your school account first. If money is left after your school charges, it comes to you as a refund."],
+      },
+      {
+        heading: "What does disbursement mean?",
+        paragraphs: ["It is the day your school credits federal aid to your student account or pays you directly. Most of the time the money goes to your account first. If any is left after your school charges, it comes to you as a refund, which can be days later."],
         link: { label: "How long a refund takes", href: "/rules/how-long-does-a-financial-aid-refund-take" },
+      },
+      {
+        heading: "When is the next disbursement?",
+        paragraphs: ["Federal aid is paid one payment period at a time. At a school with regular terms, that means your next payment normally comes with your next term. Some schools split a term's aid into more than one payment, so check your award notice."],
       },
       {
         heading: "First loan ever? You may wait 30 days",
@@ -85,7 +92,7 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
         link: { label: "What verification asks for", href: "/rules/fafsa-verification" },
       },
       {
-        heading: "How to find your date",
+        heading: "How to find your school's disbursement dates",
         paragraphs: ["Your school has to tell you how much federal aid to expect, and how and when it will be paid, before it pays you. Look for that notice in your student portal or email. If you can't find it, ask the aid office: \"What date will my spring aid be credited, and is anything holding it?\""],
       },
     ],
@@ -95,7 +102,8 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
       { label: "34 CFR 685.303: Processing loan proceeds (the 30-day wait)", href: cfr("685.303") },
       DISBURSING,
     ],
-    ...REVIEWED,
+    reviewed: "January 1, 2027",
+    reviewedIso: "2027-01-01",
     reviewBy: "2027-05-01",
   },
   {
