@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { RULE_QUESTIONS } from "@/lib/rule-questions";
 
 const BASE_URL = "https://myproduct.life";
 
@@ -7,7 +8,7 @@ const BASE_URL = "https://myproduct.life";
 //   git log -1 --format=%cs -- src/routes/index.tsx
 // Hardcoded because git history is not available in the build. Change the date
 // when the page changes.
-const HOME_LAST_UPDATED = "2026-12-23";
+const HOME_LAST_UPDATED = "2026-12-31";
 const QUERY_REG_LAST_UPDATED = "2026-12-23";
 // New page, first added on this date.
 const MCP_LAST_UPDATED = "2026-12-23";
@@ -17,6 +18,7 @@ export const entries: { path: string; lastmod: string }[] = [
   { path: "/", lastmod: HOME_LAST_UPDATED },
   { path: "/query-reg", lastmod: QUERY_REG_LAST_UPDATED },
   { path: "/mcp", lastmod: MCP_LAST_UPDATED },
+  ...RULE_QUESTIONS.map((r) => ({ path: `/rules/${r.slug}`, lastmod: r.reviewedIso })),
 ];
 
 export function buildXml(): string {
