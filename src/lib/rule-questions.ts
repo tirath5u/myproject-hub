@@ -7,14 +7,17 @@
  */
 import { SOR } from "@/components/site/nav";
 
+/** `id` puts the section in the page's jump list and lets other pages link straight to it. `after` follows the bullets. */
 export type Block = {
+  id?: string;
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  after?: string;
   table?: { caption: string; head: string[]; rows: string[][] };
   link?: { label: string; href: string };
 };
-export type Topic = "paid" | "change" | "fafsa";
+export type Topic = "paid" | "change" | "fafsa" | "pell";
 export type RuleQuestion = {
   topic: Topic;
   slug: string;
@@ -372,6 +375,125 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
     ...REVIEWED,
     reviewBy: "2027-06-15",
   },
+  {
+    topic: "pell",
+    slug: "pell-grant",
+    question: "How does the Pell Grant work?",
+    title: "Pell Grant 2026-27: Who Gets It and When You Pay It Back",
+    description: "Plain answers on the federal Pell Grant: how much, why you may not qualify, paying it back, graduate students, Workforce Pell, and the lifetime limit.",
+    answer: "A Pell Grant is federal money for college that you usually don't pay back. It is mostly for students working on a first bachelor's degree, and the amount depends on your FAFSA and how many credits you take. For 2026-27, the most a student can get for a full year is $7,395.",
+    official: [
+      { section: "690.6", cite: "34 CFR 690.6(a)", text: "Except as provided in paragraphs (c), (d), and (f) of this section, a student is eligible to receive a Federal Pell Grant for the period of time required to complete his or her first undergraduate baccalaureate course of study." },
+      { section: "690.6", cite: "34 CFR 690.6(e)", text: "A student may receive no more than six Scheduled Awards, as determined by the Secretary." },
+    ],
+    blocks: [
+      {
+        id: "pay-back",
+        heading: "Do you have to pay back a Pell Grant?",
+        paragraphs: ["Usually no. You may have to return part of it if:"],
+        bullets: [
+          "You leave school early. You keep only the share you earned by attending.",
+          "You never started a class your grant was based on. Your school has to refigure the grant without it.",
+          "A FAFSA correction lowers your grant after it was paid.",
+        ],
+        after: "If your school says you owe Pell money, act on it. Until you repay it or set up a plan, you can't get more federal aid.",
+        link: { label: "What happens to aid if you withdraw", href: "/rules/withdraw-from-college-financial-aid" },
+      },
+      {
+        id: "not-eligible",
+        heading: "Why am I not eligible for a Pell Grant?",
+        paragraphs: ["Common reasons:"],
+        bullets: [
+          "Your Student Aid Index (SAI) is too high. For 2026-27, an SAI of $14,790 or more rules out a Pell Grant for almost everyone. That is twice the largest grant. You can also miss out below that number.",
+          "You already have a bachelor's degree, or your FAFSA says you do. If that answer is wrong, correct it.",
+          "You have used up your lifetime limit.",
+          "Your grades or finished credits are below your school's standard.",
+          "Your grants and scholarships from other sources cover your full cost of attendance. This rule is new for 2026-27.",
+        ],
+        link: { label: "Lost aid for grades? How a SAP appeal works", href: `${SOR}/guides/financial-aid-suspension-sap-appeal` },
+      },
+      {
+        id: "how-much",
+        heading: "How much Pell Grant can I get if I take fewer credits?",
+        table: {
+          caption: "Example: a $6,000 full-year grant, at a school where 12 credits is full time. Same credits in fall and spring.",
+          head: ["Credits each term", "Share of full time", "Pell for the year"],
+          rows: [
+            ["12 or more", "100%", "$6,000"],
+            ["9", "75%", "$4,500"],
+            ["7", "58%", "$3,480"],
+            ["6", "50%", "$3,000"],
+            ["3", "25%", "$1,500"],
+          ],
+        },
+        paragraphs: ["Your full-year amount comes from your FAFSA. The smallest full-year grant for 2026-27 is $740. You can get a Pell Grant below half time, which isn't true of a federal Direct Loan."],
+        link: { label: "Estimate a 2027-28 grant on StudentAid.gov", href: "https://studentaid.gov/aid-estimator/" },
+      },
+      {
+        id: "graduate",
+        heading: "Can graduate students get a Pell Grant?",
+        table: {
+          caption: "By the degree you have or are working on.",
+          head: ["Your situation", "Pell Grant?"],
+          rows: [
+            ["In a master's, doctoral, or professional program", "No"],
+            ["Already earned a graduate or professional degree", "No"],
+            ["Have a bachelor's, taking a second one", "No"],
+            ["Have a bachelor's, in certain teacher certification programs", "Possible, at half time or more"],
+            ["Have a bachelor's, in an approved workforce program", "Possible, if you aren't enrolled in or accepted to a graduate program"],
+          ],
+        },
+      },
+      {
+        id: "workforce",
+        heading: "What is Workforce Pell?",
+        paragraphs: ["Since July 1, 2026, a Pell Grant can pay for some short job-training programs. A program has to:"],
+        bullets: [
+          "Run at least 8 weeks but less than 15.",
+          "Be 150 to 599 clock hours, or at least 4 but less than 16 semester credits (at least 6 but less than 24 quarter credits).",
+          "Be approved by the state's governor and by the U.S. Department of Education.",
+        ],
+        after: "The FAFSA doesn't ask about this. Fill it out as usual, then ask the school: \"Is this program approved for Workforce Pell?\" These programs qualify for Pell only, not federal student loans, and you can't get two Pell Grants for overlapping programs.",
+      },
+      {
+        id: "lifetime-limit",
+        heading: "Is there a lifetime limit?",
+        paragraphs: [
+          "Yes, the equal of six full-year grants, shown as 600%. A full-year grant uses 100%. If you take fewer credits, you use less.",
+          "Example: you have used 533%. You have 67% of one year's grant left. If your full-year grant is $6,000, that is $4,020.",
+        ],
+      },
+      {
+        id: "summer",
+        heading: "Can I use a Pell Grant in summer?",
+        paragraphs: ["Yes, if you still have some of this year's grant left. If you already used all of it, you may be able to get up to half a year's grant more in the same award year. You need to be at least half time for that extra money, and it counts toward your lifetime limit."],
+      },
+      {
+        heading: "Schools with other calendars",
+        bullets: [
+          "Standard terms: your grant follows your credits, as in the table above.",
+          "Other term lengths: it still follows your credits, but full time may be a different number for each term.",
+          "Clock-hour programs and programs without terms: you count as full time for Pell. You are paid as you finish each part of the program.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "34 CFR 690.6: How long you can get a Pell Grant", href: cfr("690.6") },
+      { label: "34 CFR 690.5: Grants and scholarships that cover your costs", href: cfr("690.5") },
+      { label: "34 CFR 690.67: Extra Pell in the same year", href: cfr("690.67") },
+      { label: "34 CFR 690.79: Paying back a Pell Grant", href: cfr("690.79") },
+      { label: "34 CFR 690.80: When a grant is refigured", href: cfr("690.80") },
+      { label: "34 CFR 690.92: Workforce programs", href: cfr("690.92") },
+      { label: "ED letter GEN-26-01: 2026-27 Pell Grant amounts", href: "https://fsapartners.ed.gov/knowledge-center/library/dear-colleague-letters/2026-01-30/2026-27-federal-pell-grant-maximum-and-minimum-award-amounts" },
+      { label: "2026-27 FSA Handbook, Volume 7, Chapter 1: Who can get a Pell Grant", href: `${HB}/vol7/ch1-student-eligibility-pell-grants` },
+      { label: "2026-27 FSA Handbook, Volume 7, Chapter 2: Calculating Pell Grants", href: `${HB}/vol7/ch2-calculating-pell-grants` },
+      { label: "2026-27 FSA Handbook, Volume 7, Chapter 3: Credits and your grant", href: `${HB}/vol7/ch3-pell-grant-enrollment-intensity-and-cost-attendance` },
+      { label: "2026-27 FSA Handbook, Volume 7, Chapter 8: Lifetime limit", href: `${HB}/vol7/ch8-pell-grant-lifetime-eligibility-used-leu` },
+    ],
+    reviewed: "January 1, 2027",
+    reviewedIso: "2027-01-01",
+    reviewBy: "2027-06-15",
+  },
 ];
 
 export const ruleUrl = (slug: string) => `https://myproduct.life/rules/${slug}`;
@@ -402,6 +524,14 @@ export const QUESTION_TOPICS: { heading: string; entries: Entry[] }[] = [
       guide("parent-plus-loan-limits-2026-27", "How much can a parent borrow with a Parent PLUS Loan?"),
       guide("nursing-professional-degree-loan-limits", "Is nursing a professional degree for loan limits?"),
       guide("before-a-private-student-loan", "What should I check before a private student loan?"),
+    ],
+  },
+  {
+    // One Pell page with sections, not one page per question. A section moves to its own page only if searches for it hold up.
+    heading: "Pell Grant",
+    entries: [
+      ...here("pell"),
+      ...findRuleQuestion("pell-grant")!.blocks.flatMap((b) => (b.id ? [{ label: b.heading, href: `/rules/pell-grant#${b.id}` }] : [])),
     ],
   },
   { heading: "Your FAFSA", entries: here("fafsa") },

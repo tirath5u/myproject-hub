@@ -35,6 +35,29 @@ describe("rule question pages", () => {
       expect(listed).toContain(`/rules/${r.slug}`);
     }
   });
+  test("every section link in the topic list goes to a real section, and section names are unique on a page", () => {
+    for (const r of RULE_QUESTIONS) {
+      const ids = r.blocks.flatMap((b) => (b.id ? [b.id] : []));
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+    for (const e of QUESTION_TOPICS.flatMap((t) => t.entries).filter((x) => x.href.includes("#"))) {
+      const [path, id] = e.href.split("#");
+      const page = RULE_QUESTIONS.find((r) => `/rules/${r.slug}` === path);
+      expect([e.href, page?.blocks.some((b) => b.id === id)]).toEqual([e.href, true]);
+    }
+  });
+  test("Pell sample amounts add up", () => {
+    const pell = RULE_QUESTIONS.find((r) => r.slug === "pell-grant")!;
+    const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+    const rows = pell.blocks.find((b) => b.id === "how-much")!.table!.rows;
+    expect(rows).toEqual([12, 9, 7, 6, 3].map((c) => {
+      const share = Math.round((c / 12) * 100);
+      return [c === 12 ? "12 or more" : String(c), `${share}%`, money((6000 * share) / 100)];
+    }));
+    const all = JSON.stringify(pell);
+    expect(all).toContain(money(7395 * 2));
+    expect(all).toContain(money((6000 * (600 - 533)) / 100));
+  });
   test("wording rules: no long dashes, no \"part-time\"", () => {
     const all = JSON.stringify(RULE_QUESTIONS);
     expect(all).not.toMatch(/[\u2013\u2014]/);
