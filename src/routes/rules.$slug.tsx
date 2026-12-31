@@ -56,7 +56,7 @@ const out = (href: string) => (href.startsWith("https://sor.myproduct.life") ? w
 
 function BlockView({ b }: { b: Block }) {
   return (
-    <section>
+    <section id={b.id} className="scroll-mt-20">
       <h2 className={h2}>{b.heading}</h2>
       {b.table && (
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={b.table.caption}>
@@ -78,6 +78,7 @@ function BlockView({ b }: { b: Block }) {
       )}
       {b.paragraphs?.map((x) => <p key={x} className="mt-3">{x}</p>)}
       {b.bullets && <ul className="mt-3 list-disc space-y-2 pl-5">{b.bullets.map((x) => <li key={x}>{x}</li>)}</ul>}
+      {b.after && <p className="mt-3">{b.after}</p>}
       {b.link && <p className="mt-3"><a href={out(b.link.href)} className={link}>{b.link.label}</a></p>}
     </section>
   );
@@ -85,11 +86,19 @@ function BlockView({ b }: { b: Block }) {
 
 function RulePage() {
   const r = Route.useLoaderData();
+  const jumps = r.blocks.filter((b) => b.id);
   return (
     <main className="mx-auto max-w-[760px] px-5 pb-12 pt-10 text-[17px] leading-[27px] sm:px-8 sm:pt-14">
       <nav aria-label="Breadcrumb" className="mb-4 text-[15px]"><a href="/rules" className={link}>All aid questions</a></nav>
       <h1 className="text-[32px] leading-[37px] sm:text-[44px] sm:leading-[49px]">{r.question}</h1>
       <p className="mt-5 text-lg sm:text-xl sm:leading-[31px]">{r.answer}</p>
+
+      {jumps.length > 2 && (
+        <nav aria-label="On this page" className="mt-7">
+          <p className="font-semibold">On this page</p>
+          <ul className="mt-2 space-y-2">{jumps.map((b) => <li key={b.id}><a href={`#${b.id}`} className={link}>{b.heading}</a></li>)}</ul>
+        </nav>
+      )}
 
       <section className="mt-8 rounded-lg border border-[#7c8698]" aria-labelledby="official">
         <h2 id="official" className="rounded-t-lg bg-[#faf4f4] px-6 py-4 text-xl">In the official words</h2>

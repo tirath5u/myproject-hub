@@ -46,7 +46,7 @@ export const GUIDES: Item[] = [
 
 /** A short list on purpose. Every question page is on /rules; swap these for whatever people need this season. */
 const QUESTIONS: Entry[] = [
-  ...RULE_QUESTIONS.slice(0, 5).map((r) => ({ label: r.question, href: `/rules/${r.slug}` })),
+  ...["when-does-financial-aid-disburse", "how-long-does-a-financial-aid-refund-take", "pell-grant", "withdraw-from-college-financial-aid", "fafsa-verification"].flatMap((s) => RULE_QUESTIONS.filter((r) => r.slug === s)).map((r) => ({ label: r.question, href: `/rules/${r.slug}` })),
   { label: "Will I lose financial aid if I fail a class?", href: `${SOR}/guides/failed-class-student-loan` },
 ];
 
