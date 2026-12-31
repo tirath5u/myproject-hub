@@ -5,6 +5,7 @@ import { CreditBar } from "@/components/site/CreditBar";
 import { QuestionBox } from "@/components/QuestionBox";
 import { holdQuestion } from "@/lib/pendingQuestion";
 import { withHubUtm } from "@/lib/sorLink";
+import { RULE_QUESTIONS, type Entry } from "@/lib/rule-questions";
 
 const SOR = "https://sor.myproduct.life";
 const TITLE = "myproduct.life | Federal student aid rules and loan limits, made easier to use";
@@ -41,6 +42,12 @@ export const GUIDES: Item[] = [
   { label: "How the reduction works", desc: "The rule, the steps, and examples", href: `${SOR}/guides/schedule-of-reductions-calculator-2026-27` },
   { label: "2026-27 loan limits", desc: "What changed on July 1, 2026", href: `${SOR}/guides/federal-student-loan-limits-2026-27` },
   { label: "Worked examples", desc: "Real questions with every step of the math", href: `${SOR}/examples` },
+];
+
+/** A short list on purpose. Every question page is on /rules; swap these for whatever people need this season. */
+const QUESTIONS: Entry[] = [
+  ...RULE_QUESTIONS.slice(0, 5).map((r) => ({ label: r.question, href: `/rules/${r.slug}` })),
+  { label: "Will I lose financial aid if I fail a class?", href: `${SOR}/guides/failed-class-student-loan` },
 ];
 
 const AI_TOOLS: Item[] = [
@@ -151,6 +158,21 @@ function HomePage() {
             <a href={withHubUtm(`${SOR}/`)} className={text}>All calculators</a>
           </div>
         </div>
+      </section>
+
+      <section id="questions" className={`${wrap} pt-12 sm:pt-20`}>
+        <h2 className={h2}>Common aid questions</h2>
+        <ul className="mt-5 grid gap-x-14 border-t border-border md:grid-cols-2">
+          {QUESTIONS.map((q) => (
+            <li key={q.href} className="border-b border-border">
+              <a href={out(q.href)} className={`group flex min-h-14 items-center justify-between gap-4 py-3 ${focus}`}>
+                <span className="min-w-0 text-[17px] font-semibold leading-6 group-hover:text-primary">{q.label}</span>
+                <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5"><a href="/rules" className={text}>All aid questions</a></p>
       </section>
 
       <section className={`${wrap} pt-12 sm:pt-20`}>
