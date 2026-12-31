@@ -18,6 +18,7 @@ export const entries: { path: string; lastmod: string }[] = [
   { path: "/", lastmod: HOME_LAST_UPDATED },
   { path: "/query-reg", lastmod: QUERY_REG_LAST_UPDATED },
   { path: "/mcp", lastmod: MCP_LAST_UPDATED },
+  { path: "/rules", lastmod: RULE_QUESTIONS.map((r) => r.reviewedIso).sort().at(-1)! },
   ...RULE_QUESTIONS.map((r) => ({ path: `/rules/${r.slug}`, lastmod: r.reviewedIso })),
 ];
 

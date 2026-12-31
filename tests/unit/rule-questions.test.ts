@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { savedSection } from "../../src/data/ed-source-desk/saved-regulations";
-import { RULE_QUESTIONS } from "../../src/lib/rule-questions";
+import { QUESTION_TOPICS, RULE_QUESTIONS } from "../../src/lib/rule-questions";
 import { entries } from "../../src/routes/sitemap[.]xml";
 
 const flat = (s: string) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
@@ -24,6 +24,15 @@ describe("rule question pages", () => {
     for (const r of RULE_QUESTIONS) {
       expect(paths).toContain(`/rules/${r.slug}`);
       for (const b of r.blocks) if (b.link?.href.startsWith("/")) expect(paths).toContain(b.link.href);
+    }
+  });
+  test("pages can last: no year in the address, a review date after the last check, and a place in the topic list", () => {
+    const listed = QUESTION_TOPICS.flatMap((t) => t.entries.map((e) => e.href));
+    expect(new Set(listed).size).toBe(listed.length);
+    for (const r of RULE_QUESTIONS) {
+      expect(r.slug).not.toMatch(/20\d\d/);
+      expect(r.reviewBy > r.reviewedIso).toBe(true);
+      expect(listed).toContain(`/rules/${r.slug}`);
     }
   });
   test("wording rules: no long dashes, no \"part-time\"", () => {

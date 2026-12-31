@@ -5,7 +5,7 @@ import { CreditBar } from "@/components/site/CreditBar";
 import { QuestionBox } from "@/components/QuestionBox";
 import { holdQuestion } from "@/lib/pendingQuestion";
 import { withHubUtm } from "@/lib/sorLink";
-import { RULE_QUESTIONS } from "@/lib/rule-questions";
+import { RULE_QUESTIONS, type Entry } from "@/lib/rule-questions";
 
 const SOR = "https://sor.myproduct.life";
 const TITLE = "myproduct.life | Federal student aid rules and loan limits, made easier to use";
@@ -44,11 +44,10 @@ export const GUIDES: Item[] = [
   { label: "Worked examples", desc: "Real questions with every step of the math", href: `${SOR}/examples` },
 ];
 
-/** Pages that answer one common question each, here and on the loan limit site. */
-const QUESTIONS: { label: string; href: string }[] = [
-  ...RULE_QUESTIONS.map((r) => ({ label: r.question, href: `/rules/${r.slug}` })),
+/** A short list on purpose. Every question page is on /rules; swap these for whatever people need this season. */
+const QUESTIONS: Entry[] = [
+  ...RULE_QUESTIONS.slice(0, 5).map((r) => ({ label: r.question, href: `/rules/${r.slug}` })),
   { label: "Will I lose financial aid if I fail a class?", href: `${SOR}/guides/failed-class-student-loan` },
-  { label: "I lost my aid because of my grades. How does an appeal work?", href: `${SOR}/guides/financial-aid-suspension-sap-appeal` },
 ];
 
 const AI_TOOLS: Item[] = [
@@ -173,6 +172,7 @@ function HomePage() {
             </li>
           ))}
         </ul>
+        <p className="mt-5"><a href="/rules" className={text}>All aid questions</a></p>
       </section>
 
       <section className={`${wrap} pt-12 sm:pt-20`}>

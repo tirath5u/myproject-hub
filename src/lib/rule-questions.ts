@@ -1,7 +1,9 @@
 /**
  * Short pages that each answer one common federal student aid question, at /rules/<slug>.
  * Every `official.text` must match the saved regulation word for word (tests/unit/rule-questions.test.ts checks it).
- * When a rule changes, update the page, its `reviewed` date, and the date in the sitemap together.
+ * Addresses never contain a year or a term, so a page keeps its place in search when the text is updated.
+ * `reviewBy` is the day the page needs a fresh look even if no rule changed. The daily rule watch reads this file:
+ * it reports a page when a source linked here changes, or when `reviewBy` arrives. Then update `reviewed` too.
  */
 import { SOR } from "@/components/site/nav";
 
@@ -12,7 +14,9 @@ export type Block = {
   table?: { caption: string; head: string[]; rows: string[][] };
   link?: { label: string; href: string };
 };
+export type Topic = "paid" | "change" | "fafsa";
 export type RuleQuestion = {
+  topic: Topic;
   slug: string;
   question: string;
   title: string;
@@ -23,6 +27,7 @@ export type RuleQuestion = {
   sources: { label: string; href: string }[];
   reviewed: string;
   reviewedIso: string;
+  reviewBy: string;
 };
 
 const REVIEWED = { reviewed: "December 31, 2026", reviewedIso: "2026-12-31" };
@@ -32,7 +37,8 @@ const DISBURSING = { label: "2026-27 FSA Handbook, Volume 4, Chapter 2: Disbursi
 
 export const RULE_QUESTIONS: RuleQuestion[] = [
   {
-    slug: "when-does-financial-aid-disburse-spring-2027",
+    topic: "paid",
+    slug: "when-does-financial-aid-disburse",
     question: "When does financial aid disburse for spring 2027?",
     title: "When Does Financial Aid Disburse for Spring 2027?",
     description: "Schools set their own dates, but many can't pay federal aid more than 10 days before classes start. See the rule, sample dates, and what can hold yours up.",
@@ -76,7 +82,7 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
           "You are enrolled less than half time. A Direct Loan needs at least half-time enrollment.",
           "Your school chose a later date than the earliest one the rule allows.",
         ],
-        link: { label: "What verification asks for", href: "/rules/fafsa-verification-2026-27" },
+        link: { label: "What verification asks for", href: "/rules/fafsa-verification" },
       },
       {
         heading: "How to find your date",
@@ -90,8 +96,10 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
       DISBURSING,
     ],
     ...REVIEWED,
+    reviewBy: "2027-05-01",
   },
   {
+    topic: "paid",
     slug: "how-long-does-a-financial-aid-refund-take",
     question: "How long does a financial aid refund take?",
     title: "How Long Does a Financial Aid Refund Take? The 14-Day Rule",
@@ -150,8 +158,10 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
       DISBURSING,
     ],
     ...REVIEWED,
+    reviewBy: "2027-07-01",
   },
   {
+    topic: "change",
     slug: "withdraw-from-college-financial-aid",
     question: "What happens to my financial aid if I withdraw from college?",
     title: "What Happens to Financial Aid If I Withdraw From College?",
@@ -217,8 +227,10 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
       { label: "2026-27 FSA Handbook, Volume 5, Chapter 1: Withdrawals and the Return of Title IV Funds", href: `${HB}/vol5/ch1-general-requirements-withdrawals-and-return-title-iv-funds` },
     ],
     ...REVIEWED,
+    reviewBy: "2027-07-01",
   },
   {
+    topic: "paid",
     slug: "return-student-loan-money",
     question: "Can I return student loan money I don't need?",
     title: "Can You Return Student Loan Money You Don't Need?",
@@ -278,9 +290,11 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
       DISBURSING,
     ],
     ...REVIEWED,
+    reviewBy: "2027-07-01",
   },
   {
-    slug: "fafsa-verification-2026-27",
+    topic: "fafsa",
+    slug: "fafsa-verification",
     question: "What is FAFSA verification, and what do I have to send?",
     title: "FAFSA Verification 2026-27: What to Send and What Happens If You Don't",
     description: "Selected for verification on your 2026-27 FAFSA? See what groups V1, V4, and V5 have to prove, which documents work, and what you lose by missing the deadline.",
@@ -337,7 +351,7 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
           "Did you get what I sent, and is it complete?",
           "Can any of my aid be paid while you review it?",
         ],
-        link: { label: "When aid can be paid for spring", href: "/rules/when-does-financial-aid-disburse-spring-2027" },
+        link: { label: "When aid can be paid for spring", href: "/rules/when-does-financial-aid-disburse" },
       },
     ],
     sources: [
@@ -348,8 +362,47 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
       { label: "2026-27 FSA Handbook, Application and Verification Guide, Chapter 4", href: `${HB}/application-and-verification-guide/ch4-verification-updates-and-corrections` },
     ],
     ...REVIEWED,
+    reviewBy: "2027-06-15",
   },
 ];
 
 export const ruleUrl = (slug: string) => `https://myproduct.life/rules/${slug}`;
 export const findRuleQuestion = (slug: string) => RULE_QUESTIONS.find((r) => r.slug === slug);
+
+export type Entry = { label: string; href: string };
+const here = (t: Topic): Entry[] => RULE_QUESTIONS.filter((r) => r.topic === t).map((r) => ({ label: r.question, href: `/rules/${r.slug}` }));
+const guide = (slug: string, label: string): Entry => ({ label, href: `${SOR}/guides/${slug}` });
+
+/** Every question page on both sites, grouped by what the reader is dealing with. */
+export const QUESTION_TOPICS: { heading: string; entries: Entry[] }[] = [
+  { heading: "Getting your aid money", entries: here("paid") },
+  {
+    heading: "If your classes or grades change",
+    entries: [
+      ...here("change"),
+      guide("failed-class-student-loan", "Will I lose financial aid if I fail a class?"),
+      guide("financial-aid-suspension-sap-appeal", "I lost my aid because of my grades. How does an appeal work?"),
+      guide("less-than-full-time-student-loan-reduction", "Why is my loan smaller when I take fewer credits?"),
+      guide("what-is-half-time-enrollment", "What counts as half-time enrollment?"),
+    ],
+  },
+  {
+    heading: "How much you can borrow",
+    entries: [
+      guide("federal-student-loan-limits-2026-27", "What are the 2026-27 federal student loan limits?"),
+      guide("graduate-student-loans-2026-27", "What can graduate students borrow in 2026-27?"),
+      guide("parent-plus-loan-limits-2026-27", "How much can a parent borrow with a Parent PLUS Loan?"),
+      guide("nursing-professional-degree-loan-limits", "Is nursing a professional degree for loan limits?"),
+      guide("before-a-private-student-loan", "What should I check before a private student loan?"),
+    ],
+  },
+  { heading: "Your FAFSA", entries: here("fafsa") },
+  {
+    heading: "For financial aid offices",
+    entries: [
+      guide("schedule-of-reductions-calculator-2026-27", "How does the schedule of reductions work?"),
+      guide("sor-calculation-formula", "What is the formula for a reduced loan limit?"),
+      guide("fsa-conference-december-2026", "What did ED clarify at the December 2026 conference?"),
+    ],
+  },
+];

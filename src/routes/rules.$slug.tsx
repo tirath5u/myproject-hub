@@ -19,7 +19,8 @@ export const Route = createFileRoute("/rules/$slug")({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: "https://myproduct.life/" },
-            { "@type": "ListItem", position: 2, name: r.question, item: url },
+            { "@type": "ListItem", position: 2, name: "Aid questions", item: "https://myproduct.life/rules" },
+            { "@type": "ListItem", position: 3, name: r.question, item: url },
           ],
         },
       ],
@@ -86,6 +87,7 @@ function RulePage() {
   const r = Route.useLoaderData();
   return (
     <main className="mx-auto max-w-[760px] px-5 pb-12 pt-10 text-[17px] leading-[27px] sm:px-8 sm:pt-14">
+      <nav aria-label="Breadcrumb" className="mb-4 text-[15px]"><a href="/rules" className={link}>All aid questions</a></nav>
       <h1 className="text-[32px] leading-[37px] sm:text-[44px] sm:leading-[49px]">{r.question}</h1>
       <p className="mt-5 text-lg sm:text-xl sm:leading-[31px]">{r.answer}</p>
 

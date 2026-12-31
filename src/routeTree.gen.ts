@@ -14,6 +14,7 @@ import { Route as AskRegsRouteImport } from './routes/ask-regs'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as QueryRegRouteImport } from './routes/query-reg'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RulesIndexRouteImport } from './routes/rules.index'
 import { Route as RulesSlugRouteImport } from './routes/rules.$slug'
 import { Route as ApiEdSourceDeskExplainRouteImport } from './routes/api/ed-source-desk/explain'
 import { Route as ApiEdSourceDeskExportRouteImport } from './routes/api/ed-source-desk/export'
@@ -47,6 +48,11 @@ const QueryRegRoute = QueryRegRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RulesIndexRoute = RulesIndexRouteImport.update({
+  id: '/rules/',
+  path: '/rules/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RulesSlugRoute = RulesSlugRouteImport.update({
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/query-reg': typeof QueryRegRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/rules/$slug': typeof RulesSlugRoute
+  '/rules/': typeof RulesIndexRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/export': typeof ApiEdSourceDeskExportRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/query-reg': typeof QueryRegRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/rules/$slug': typeof RulesSlugRoute
+  '/rules': typeof RulesIndexRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/export': typeof ApiEdSourceDeskExportRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/query-reg': typeof QueryRegRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/rules/$slug': typeof RulesSlugRoute
+  '/rules/': typeof RulesIndexRoute
   '/api/ed-source-desk/explain': typeof ApiEdSourceDeskExplainRoute
   '/api/ed-source-desk/export': typeof ApiEdSourceDeskExportRoute
   '/api/ed-source-desk/feedback': typeof ApiEdSourceDeskFeedbackRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/query-reg'
     | '/sitemap.xml'
     | '/rules/$slug'
+    | '/rules/'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/export'
     | '/api/ed-source-desk/feedback'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/query-reg'
     | '/sitemap.xml'
     | '/rules/$slug'
+    | '/rules'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/export'
     | '/api/ed-source-desk/feedback'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/query-reg'
     | '/sitemap.xml'
     | '/rules/$slug'
+    | '/rules/'
     | '/api/ed-source-desk/explain'
     | '/api/ed-source-desk/export'
     | '/api/ed-source-desk/feedback'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   QueryRegRoute: typeof QueryRegRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   RulesSlugRoute: typeof RulesSlugRoute
+  RulesIndexRoute: typeof RulesIndexRoute
   ApiEdSourceDeskExplainRoute: typeof ApiEdSourceDeskExplainRoute
   ApiEdSourceDeskExportRoute: typeof ApiEdSourceDeskExportRoute
   ApiEdSourceDeskFeedbackRoute: typeof ApiEdSourceDeskFeedbackRoute
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rules/': {
+      id: '/rules/'
+      path: '/rules'
+      fullPath: '/rules/'
+      preLoaderRoute: typeof RulesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rules/$slug': {
@@ -325,6 +345,7 @@ const rootRouteChildren: RootRouteChildren = {
   QueryRegRoute: QueryRegRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   RulesSlugRoute: RulesSlugRoute,
+  RulesIndexRoute: RulesIndexRoute,
   ApiEdSourceDeskExplainRoute: ApiEdSourceDeskExplainRoute,
   ApiEdSourceDeskExportRoute: ApiEdSourceDeskExportRoute,
   ApiEdSourceDeskFeedbackRoute: ApiEdSourceDeskFeedbackRoute,
