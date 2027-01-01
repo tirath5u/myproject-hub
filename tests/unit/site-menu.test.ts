@@ -11,7 +11,7 @@ describe("shared menu", () => {
   });
   test("every address on this site is a real page", () => {
     const here = all.filter((l) => l.href.startsWith(HUB)).map((l) => l.href.slice(HUB.length));
-    for (const p of here) expect(["/query-reg", "/mcp", "/rules"]).toContain(p);
+    for (const p of here) expect(["/query-reg", "/mcp", "/rules", "/rules/pell-grant"]).toContain(p);
     for (const l of all) expect(l.href).toMatch(/^https:\/\//);
   });
   test("news is newest first", () => {

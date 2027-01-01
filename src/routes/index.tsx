@@ -52,17 +52,17 @@ const QUESTIONS: Entry[] = [
 
 const AI_TOOLS: Item[] = [
   { label: "Loan limits in ChatGPT", desc: "Ask about a loan scenario in a chat", href: `${SOR}/mcp-guide` },
-  { label: "1098-T and COD answers for AI apps", desc: "Add cited answers to your own AI app", href: "/mcp" },
+  { label: "Connect your own AI app", desc: "Get cited answers inside the AI you use", href: "/mcp" },
   { label: "Public API", desc: "Use the calculator in your own software", href: `${SOR}/api-docs` },
 ];
 
 /** Newest first. Update this list when something ships. */
 export const NEWS: { date: string; iso: string; text: string; href: string }[] = [
+  { date: "January 1", iso: "2027-01-01", text: "New answers on payment dates, refunds, withdrawing, FAFSA verification, and the Pell Grant.", href: "https://myproduct.life/rules" },
   { date: "December 23", iso: "2026-12-23", text: "Ask Ed answers questions about reduced loan limits, with the math and the source.", href: `${SOR}/ask` },
   { date: "December 23", iso: "2026-12-23", text: "Ask Regs is now Query Reg, and it searches the whole 2026-27 FSA Handbook.", href: "https://myproduct.life/query-reg" },
   { date: "December 23", iso: "2026-12-23", text: "Aid Rule Watch adds 12 recent federal notices and their deadlines.", href: `${SOR}/updates` },
   { date: "December 22", iso: "2026-12-22", text: "Aid offices can choose the FAQ or Handbook method for a reduced Grad PLUS loan.", href: `${SOR}/changes` },
-  { date: "December 19", iso: "2026-12-19", text: "The bulk calculator handles a whole list of students from one file.", href: `${SOR}/bulk` },
 ];
 
 const focus = "outline-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary";
@@ -175,6 +175,17 @@ function HomePage() {
         <p className="mt-5"><a href="/rules" className={text}>All aid questions</a></p>
       </section>
 
+      <section id="guides" className={`${wrap} grid gap-x-14 gap-y-12 pt-12 sm:pt-20 md:grid-cols-2`}>
+        <div>
+          <h2 className={h2}>Rules and guides</h2>
+          <Rows items={GUIDES} />
+        </div>
+        <div id="ai-work">
+          <h2 className={h2}>Use it with AI or your own software</h2>
+          <Rows items={AI_TOOLS} />
+        </div>
+      </section>
+
       <section className={`${wrap} pt-12 sm:pt-20`}>
         <h2 className={h2}>What's new</h2>
         <ol className="mt-5 border-t border-border">
@@ -187,17 +198,6 @@ function HomePage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section id="guides" className={`${wrap} grid gap-x-14 gap-y-12 pt-12 sm:pt-20 md:grid-cols-2`}>
-        <div>
-          <h2 className={h2}>Rules and guides</h2>
-          <Rows items={GUIDES} />
-        </div>
-        <div id="ai-work">
-          <h2 className={h2}>Use it with AI or your own software</h2>
-          <Rows items={AI_TOOLS} />
-        </div>
       </section>
 
       <section id="about" className={`${wrap} pt-12 sm:pt-20`}>
