@@ -1,8 +1,17 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { useEffect } from "react";
+import {
+  Outlet,
+  Link,
+  createRootRoute,
+  HeadContent,
+  Scripts,
+  useRouterState,
+} from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { startAnalytics } from "@/lib/siteAnalytics";
 
 function NotFoundComponent() {
   return (
@@ -82,6 +91,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  useEffect(() => {
+    void startAnalytics(pathname);
+  }, [pathname]);
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
