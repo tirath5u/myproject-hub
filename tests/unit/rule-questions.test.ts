@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { savedSection } from "../../src/data/ed-source-desk/saved-regulations";
 import { QUESTION_TOPICS, RULE_QUESTIONS } from "../../src/lib/rule-questions";
+import { aidDates, longDate } from "../../src/lib/aid-dates";
 import { entries } from "../../src/routes/sitemap[.]xml";
 
 const flat = (s: string) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
@@ -62,6 +63,14 @@ describe("rule question pages", () => {
     const all = JSON.stringify(RULE_QUESTIONS);
     expect(all).not.toMatch(/[\u2013\u2014]/);
     expect(all).not.toMatch(/part[- ]time/i);
+  });
+  test("the date box matches the sample dates and ignores unfinished dates", () => {
+    expect(aidDates("2027-01-11")).toEqual({ earliest: "2027-01-01", refundBy: "2027-01-25" });
+    expect(aidDates("2027-01-19")?.earliest).toBe("2027-01-09");
+    expect(aidDates("2028-02-25")).toEqual({ earliest: "2028-02-15", refundBy: "2028-03-10" });
+    for (const bad of ["", "2027-01", "2027-02-30", "0202-01-11"]) expect(aidDates(bad)).toBeNull();
+    expect(longDate("2027-01-01")).toBe("Friday, January 1, 2027");
+    expect(RULE_QUESTIONS.filter((r) => r.dateCheck).map((r) => r.slug)).toEqual(["when-does-financial-aid-disburse", "how-long-does-a-financial-aid-refund-take"]);
   });
   test("sample dates and amounts add up", () => {
     const add = (d: string, n: number) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);

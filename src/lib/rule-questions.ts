@@ -25,6 +25,8 @@ export type RuleQuestion = {
   title: string;
   description: string;
   answer: string;
+  /** Shows the "check your dates" box under the answer. */
+  dateCheck?: boolean;
   official: { section: string; cite: string; text: string }[];
   blocks: Block[];
   sources: { label: string; href: string }[];
@@ -44,8 +46,9 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
     slug: "when-does-financial-aid-disburse",
     question: "When does financial aid disburse for spring 2027?",
     title: "Financial Aid Disbursement Dates, Spring 2027: The 10-Day Rule",
-    description: "Each school sets its own disbursement dates, but many can't pay federal aid more than 10 days before classes. See sample dates and what can hold yours up.",
+    description: "Each school sets its own disbursement dates, but many can't pay federal aid more than 10 days before classes. Enter your first day of classes to see your dates.",
     answer: "Your school picks the date, so there is no single national one. If its terms are about the same length, the earliest it can pay federal aid is 10 days before the first day of classes. Some first-time borrowers wait longer for their loan.",
+    dateCheck: true,
     official: [
       { section: "668.164", cite: "34 CFR 668.164(i)(1)(i)", text: "If the student is enrolled in a credit-hour program offered in terms that are substantially equal in length that is not a subscription-based program, 10 days before the first day of classes of a payment period;" },
     ],
@@ -95,6 +98,11 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
         link: { label: "What verification asks for", href: "/rules/fafsa-verification" },
       },
       {
+        heading: "Can I still get financial aid for spring 2027?",
+        paragraphs: ["Maybe. Spring 2027 is covered by the 2026-27 FAFSA form, and the federal deadline is 11:59 p.m. Central time on June 30, 2027. Don't wait for it: your school and state can have earlier deadlines, and some aid runs out. Ask your aid office what is still open."],
+        link: { label: "FAFSA deadlines on StudentAid.gov", href: "https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines" },
+      },
+      {
         heading: "How to find your school's disbursement dates",
         paragraphs: ["Your school has to tell you how much federal aid to expect, and how and when it will be paid, before it pays you. Look for that notice in your student portal or email. If you can't find it, ask the aid office: \"What date will my spring aid be credited, and is anything holding it?\""],
       },
@@ -116,6 +124,7 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
     title: "How Long Does a Financial Aid Refund Take? The 14-Day Rule",
     description: "When federal aid is more than your school charges, your school generally has 14 days to pay you the rest. See when the clock starts, with sample dates.",
     answer: "Your school generally has 14 days to pay you. The clock starts on the first day of class if the extra money was already on your account by then. If it showed up later, the clock starts that day.",
+    dateCheck: true,
     official: [
       { section: "668.164", cite: "34 CFR 668.164(h)(2)(i)", text: "Fourteen (14) days after the balance occurred if the credit balance occurred after the first day of class of a payment period; or" },
       { section: "668.164", cite: "34 CFR 668.164(h)(2)(ii)", text: "Fourteen (14) days after the first day of class of a payment period if the credit balance occurred on or before the first day of class of that payment period." },
