@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { aidDates, longDate } from "@/lib/aid-dates";
+import { countTool } from "@/lib/siteAnalytics";
 
 /** Type the first day of classes, see the two federal dates that follow from it. Nothing is saved or sent. */
 export function AidDateCheck() {
   const [firstDay, setFirstDay] = useState("");
   const dates = aidDates(firstDay);
+  const answered = Boolean(dates);
+  useEffect(() => {
+    if (answered) countTool("date_check");
+  }, [answered]);
   return (
     <section
       className="mt-8 rounded-lg border border-[#7c8698] px-6 py-5"

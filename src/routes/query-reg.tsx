@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { QuestionBox } from "@/components/QuestionBox";
 import { isForEd, takeQuestion } from "@/lib/pendingQuestion";
 import { withHubUtm } from "@/lib/sorLink";
+import { countTool } from "@/lib/siteAnalytics";
 
 const TITLE = "Query Reg: Find the Federal Student Aid Rule and Its Source";
 const DESC = "Type a federal student aid question or a section number. See the official words from the regulations, the 2026-27 FSA Handbook, and ED's FAQs, with a link to each source.";
@@ -98,6 +99,7 @@ function QueryRegPage() {
     setResult(null);
     let next: Result;
     try {
+      countTool("query_reg");
       const res = await fetch("/api/ed-source-desk/lookup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -119,7 +121,7 @@ function QueryRegPage() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-[860px] px-5 pb-4 pt-10 text-[17px] leading-[27px] sm:px-8 sm:pt-16">
+    <main className="ph-no-capture mx-auto max-w-[860px] px-5 pb-4 pt-10 text-[17px] leading-[27px] sm:px-8 sm:pt-16">
       <h1 className="text-[34px] leading-[38px] sm:text-[52px] sm:leading-[56px]">Search Federal Student Aid Rules and Sources</h1>
       <p className="mt-4 max-w-[60ch] text-lg sm:text-xl sm:leading-[30px]">
         Find a federal student aid rule in its official words, with a link to the source.
