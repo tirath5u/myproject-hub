@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { RULE_QUESTIONS, findRuleQuestion, ruleUrl, type Block } from "@/lib/rule-questions";
 import { withHubUtm } from "@/lib/sorLink";
+import { AidDateCheck } from "@/components/AidDateCheck";
 
 export const Route = createFileRoute("/rules/$slug")({
   loader: ({ params }) => {
@@ -92,6 +93,8 @@ function RulePage() {
       <nav aria-label="Breadcrumb" className="mb-4 text-[15px]"><a href="/rules" className={link}>All aid questions</a></nav>
       <h1 className="text-[32px] leading-[37px] sm:text-[44px] sm:leading-[49px]">{r.question}</h1>
       <p className="mt-5 text-lg sm:text-xl sm:leading-[31px]">{r.answer}</p>
+
+      {r.dateCheck && <AidDateCheck />}
 
       {jumps.length > 2 && (
         <nav aria-label="On this page" className="mt-7">
